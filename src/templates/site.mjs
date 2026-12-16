@@ -562,7 +562,8 @@ export function qualityPage(lang, v) {
     [L("Supervision des analyses et recommandations", "Supervising analysis and recommendations"), "x", "", ""],
     [L("Transmission des informations", "Providing information"), "", "x", ""],
     [L("Décisions, validations et signatures", "Decisions, approvals and signatures"), "", "x", ""],
-    [L("Missions réservées (comptes annuels, certification, conseil juridique)", "Reserved engagements (annual accounts, audit, legal advice)"), "", "", "x"],
+    [L("Production comptable (saisie, TVA, états financiers)", "Accounting production (entries, VAT, financial statements)"), "x", "", ""],
+    [L("Validation des comptes et des déclarations, certification, conseil juridique", "Validation of accounts and returns, audit, legal advice"), "", "", "x"],
   ];
   const body = `
 ${pageHero(lang, { crumbs, title: fr ? "Rien ne part sans avoir été relu" : "Nothing goes out without being checked",
