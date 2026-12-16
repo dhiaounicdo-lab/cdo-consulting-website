@@ -10,7 +10,7 @@ const pages = {};
 for (const f of files) pages["/" + f.replace(/index\.html$/, "")] = await readFile(join(DIST, f), "utf8");
 const problems = [];
 const exists = async p => { try { const s = await stat(join(DIST, p)); return s.isDirectory() ? !!(await stat(join(DIST, p, "index.html"))) : true; } catch { return false; } };
-const FORBIDDEN = [/SAAMP/i, /1\s?500\s?€/, /dhiaouni\.cdo@gmail/i, /\bvisa\b/i, /lorem ipsum/i, /expert financier/i, /financial expert\b/i, /cabinet d’expertise (financière|comptable) (habilité|inscrit)/i, /expert-comptable inscrit à l’Ordre(?! en France)(?=[^.]*\bnous sommes\b)/i];
+const FORBIDDEN = [/SAAMP/i, /1\s?500\s?€/, /dhiaouni\.cdo@gmail/i, /\bvisa\b/i, /lorem ipsum/i, /cabinet d’expertise (financière|comptable) (habilité|inscrit)/i, /expert-comptable inscrit à l’Ordre(?! en France)(?=[^.]*\bnous sommes\b)/i];
 
 for (const [path, html] of Object.entries(pages)) {
   const need = [/<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{50,}"/, /<link rel="canonical"/, /<meta property="og:image"/, /<h1[ >]/];

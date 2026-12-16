@@ -25,7 +25,7 @@ const pad = n => String(n).padStart(2, "0");
 const head = (title, intro = "", id = "", cls = "") => `<header class="x-head ${cls}"><h2${id ? ` id="${id}"` : ""}>${title}</h2>${intro ? `<p>${intro}</p>` : ""}</header>`;
 const arrow = (href, label, cls = "") => `<a class="link-arrow ${cls}" href="${href}">${label} ${icon("arrowRight")}</a>`;
 
-const PERSON = { "@type": "Person", name: "Dhia Ouni", jobTitle: "Gérant / Managing director" };
+const PERSON = { "@type": "Person", name: "Dhia Ouni", jobTitle: "Expert financier, gérant / Financial expert, managing director" };
 function orgLd(lang) {
   return {
     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": abs("/#organization"),
@@ -97,7 +97,7 @@ export function home(lang, v) {
     <aside class="h-note" aria-label="${fr ? "Un mot de Dhia Ouni" : "A word from Dhia Ouni"}">
       <p class="h-note__kicker">${fr ? "Un mot avant de commencer" : "A word before we start"}</p>
       <p class="h-note__text">${fr ? "« Derrière chaque chiffre, il y a une décision à prendre. Notre travail consiste à rendre vos chiffres fiables, lisibles et utiles, puis à vous aider à agir. Écrivez-nous : j’étudie personnellement chaque demande. »" : "“Behind every figure, there is a decision to make. Our job is to make your figures reliable, readable and useful, then to help you act. Write to us: I personally review every request.”"}</p>
-      <p class="h-note__sign"><span class="h-note__name">Dhia Ouni</span><span class="h-note__role">${fr ? "Gérant de CDO Consulting" : "Managing director of CDO Consulting"}</span></p>
+      <p class="h-note__sign"><span class="h-note__name">Dhia Ouni</span><span class="h-note__role">${fr ? "Expert financier, gérant de CDO Consulting" : "Financial expert, managing director of CDO Consulting"}</span></p>
     </aside>
   </div>
   <div class="container">
@@ -538,12 +538,12 @@ ${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, straté
     <div class="x-person__card">
       <div class="profile__mono" aria-hidden="true">DO</div>
       <p class="x-person__name">Dhia Ouni</p>
-      <p class="x-person__role">${fr ? "Gérant" : "Managing director"}<br>${fr ? "Certifié RGPD" : "GDPR certified"}</p>
+      <p class="x-person__role">${fr ? "Expert financier · Gérant" : "Financial expert · Managing director"}<br>${fr ? "Certifié RGPD" : "GDPR certified"}</p>
       <a class="btn btn--outline btn--block" href="${contactUrl(lang)}">${fr ? "Écrire à Dhia Ouni" : "Write to Dhia Ouni"}</a>
     </div>
     <div>
       <h2 id="direction">${fr ? "La direction du cabinet" : "Leadership"}</h2>
-      <p class="x-lead">${fr ? "Dhia Ouni dirige CDO Consulting. Son approche est celle d’un financier : partir des données, structurer le raisonnement, mesurer les risques, et ramener chaque analyse à une décision concrète." : "Dhia Ouni leads CDO Consulting. Dhia Ouni’s approach is that of a finance professional: start from the data, structure the reasoning, measure the risks, and bring every analysis back to a concrete decision."}</p>
+      <p class="x-lead">${fr ? "Dhia Ouni, expert financier, dirige CDO Consulting. Son approche est celle d’un financier : partir des données, structurer le raisonnement, mesurer les risques, et ramener chaque analyse à une décision concrète." : "Dhia Ouni, a financial expert, leads CDO Consulting. Dhia Ouni’s approach is that of a finance professional: start from the data, structure the reasoning, measure the risks, and bring every analysis back to a concrete decision."}</p>
       <p>${fr ? "Dhia Ouni est également certifié en protection des données personnelles (RGPD) : une compétence utile dès qu’une mission touche à des données de salariés, de clients ou de fournisseurs." : "Dhia Ouni also holds a GDPR (personal data protection) certification, a useful skill whenever an engagement involves employee, customer or supplier data."}</p>
       <p>${fr ? "Dhia Ouni étudie personnellement chaque nouvelle demande, définit le périmètre des missions avec les clients et supervise les travaux qui engagent une analyse ou une recommandation." : "Dhia Ouni personally reviews every new request, defines the scope of engagements with clients and supervises work that involves analysis or recommendations."}</p>
     </div>
@@ -647,7 +647,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Rien ne part sans avoir été relu" : "N
     <h2 id="gdpr" class="x-intro__title">${fr ? "Données personnelles et transferts" : "Personal data and transfers"}</h2>
     <div class="x-intro__body">
       <p class="x-lead">${fr ? "Notre équipe est basée en Tunisie : si vous nous écrivez depuis la France ou un autre pays de l’Union européenne, vos données sont reçues et traitées depuis la Tunisie, hors de l’Union européenne." : "Our team is based in Tunisia: if you write to us from France or another EU country, your data is received and processed from Tunisia, outside the European Union."}</p>
-      <p>${fr ? "Dhia Ouni, gérant du cabinet, est certifié en protection des données personnelles (RGPD). Cette compétence guide notre organisation, nos procédures internes et les clauses contractuelles convenues avec chaque client." : "Dhia Ouni, managing director of the firm, holds a GDPR (personal data protection) certification. This expertise shapes our organisation, our internal procedures and the contractual clauses agreed with each client."}</p>
+      <p>${fr ? "Dhia Ouni, expert financier et gérant du cabinet, est certifié en protection des données personnelles (RGPD). Cette compétence guide notre organisation, nos procédures internes et les clauses contractuelles convenues avec chaque client." : "Dhia Ouni, financial expert and managing director of the firm, holds a GDPR (personal data protection) certification. This expertise shapes our organisation, our internal procedures and the contractual clauses agreed with each client."}</p>
       <p>${fr ? "Notre politique de confidentialité décrit ce traitement, nos prestataires techniques et vos droits. Pour les missions impliquant des données personnelles, les garanties applicables sont prévues au contrat ; vous pouvez nous interroger à tout moment sur ces garanties." : "Our privacy policy describes this processing, our technical providers and your rights. For engagements involving personal data, the applicable safeguards are set out in the contract; you can ask us about them at any time."}</p>
       ${arrow(url("privacy", lang), fr ? "Politique de confidentialité" : "Privacy policy")}
     </div>
