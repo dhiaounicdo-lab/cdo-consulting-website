@@ -25,15 +25,15 @@ export const services = [
     chips: [L("Clôture selon les normes françaises ou IFRS", "Closing under French GAAP or IFRS"), L("Plan Comptable Général", "French GAAP (PCG)"), L("Clôture mensuelle rapide", "Fast monthly close"), L("TVA · IS · liasse", "VAT · CIT · tax return"), L("FEC", "FEC")],
     cardChips: 4,
     purpose: [
-      L("La comptabilité est le socle de toutes vos décisions. Encore faut-il qu’elle soit à jour, justifiée et disponible au bon moment. Le département Comptabilité & Fiscalité de CDO Consulting assure la production comptable courante, la révision des comptes et la préparation des éléments fiscaux, avec une méthode structurée et un contrôle systématique. Nous travaillons selon les normes comptables françaises (PCG) comme selon les normes internationales IFRS, en fonction du référentiel de votre entreprise ou de votre groupe.", "Accounting is the foundation of every business decision — provided it is up to date, supported by evidence and available at the right time. CDO Consulting’s Accounting & Tax department handles day-to-day accounting production, account review and the preparation of tax data, with a structured method and systematic checks. We work under French accounting standards (PCG) as well as International Financial Reporting Standards (IFRS), depending on the framework used by your company or group."),
-      L("Nous travaillons aussi bien pour des entreprises qui souhaitent externaliser tout ou partie de leur comptabilité que pour des cabinets d’expertise comptable qui recherchent un renfort de production fiable, notamment en période de forte activité.", "We work both for businesses that want to outsource all or part of their accounting and for accounting firms looking for reliable extra production capacity, especially during peak periods."),
+      L("Une comptabilité à jour, c’est ce qui vous permet de répondre sans hésiter quand votre banquier vous demande où vous en êtes. Encore faut-il que quelqu’un s’en occupe vraiment, chaque semaine, et pas seulement au moment de la clôture. C’est notre travail : la saisie courante, les rapprochements, la révision des comptes et la préparation des éléments fiscaux, selon les normes françaises (PCG) ou IFRS, suivant le référentiel de votre entreprise ou de votre groupe.", "Up-to-date books are what let you answer without hesitating when your banker asks where you stand. That only works if someone really looks after them, every week, not just at year-end. That is our job: day-to-day bookkeeping, reconciliations, account review and tax data, under French GAAP (PCG) or IFRS, depending on your company’s or group’s framework."),
+      L("Certains clients nous confient toute leur comptabilité, d’autres seulement une partie. Et des cabinets d’expertise comptable font appel à nous quand la saison fiscale arrive et que leurs équipes ne suffisent plus.", "Some clients hand us all of their accounting, others only part of it. And accounting firms call on us when tax season arrives and their teams are stretched."),
     ],
     forWhom: [L("TPE et PME françaises", "French small and medium-sized businesses"), L("Cabinets d’expertise comptable", "Accounting firms"), L("Dirigeants et entrepreneurs", "Business owners and entrepreneurs"), L("Directions financières à renforcer", "Finance teams needing extra capacity")],
     problems: [
-      { icon: "clock", t: L("Comptabilité en retard", "Accounting backlog"), d: L("Les pièces s’accumulent et la situation n’est connue qu’à la clôture annuelle.", "Documents pile up and the real position is only known at year-end.") },
-      { icon: "search", t: L("Comptes non justifiés", "Unsupported balances"), d: L("Comptes d’attente, écarts bancaires et soldes inexpliqués compliquent la révision.", "Suspense accounts, bank differences and unexplained balances make the review harder.") },
-      { icon: "calendar", t: L("Échéances fiscales sous tension", "Pressure on tax deadlines"), d: L("TVA, acomptes d’IS et liasse sont préparés dans l’urgence.", "VAT, corporate tax instalments and returns are prepared in a rush.") },
-      { icon: "users", t: L("Pics d’activité en cabinet", "Peak periods in firms"), d: L("Les équipes manquent de capacité de production pendant la saison fiscale.", "Teams lack production capacity during tax season.") },
+      { icon: "clock", t: L("« On ne sait jamais vraiment où on en est »", "“We never really know where we stand”"), d: L("Les pièces s’accumulent, et la situation réelle n’apparaît qu’à la clôture annuelle.", "Documents pile up, and the real picture only appears at year-end.") },
+      { icon: "search", t: L("« Ce compte d’attente, plus personne ne sait ce qu’il contient »", "“Nobody remembers what’s in that suspense account”"), d: L("Écarts bancaires et soldes inexpliqués rendent chaque révision plus longue.", "Bank differences and unexplained balances make every review longer.") },
+      { icon: "calendar", t: L("« La TVA, on la fait toujours la veille »", "“VAT always gets done the night before”"), d: L("TVA, acomptes d’IS et liasse sont préparés dans l’urgence, avec le risque d’erreur qui va avec.", "VAT, corporate tax instalments and the return are prepared in a rush, with the risk of error that comes with it.") },
+      { icon: "users", t: L("« En saison fiscale, on n’a plus assez de bras »", "“In tax season, we run out of hands”"), d: L("Les cabinets manquent de capacité au moment précis où tous les dossiers arrivent en même temps.", "Firms lack capacity just when every file lands at once.") },
     ],
     categories: [
       { icon: "folder", t: L("Gestion comptable courante", "Day-to-day bookkeeping"), items: [
@@ -78,7 +78,7 @@ export const services = [
     ],
     process: {
       title: L("Le cycle de clôture mensuelle", "The monthly closing cycle"),
-      intro: L("Chaque mois suit le même rythme, défini ensemble dans la lettre de mission. L’objectif : une balance fiable quelques jours après la fin du mois.", "Each month follows the same rhythm, agreed together in the engagement letter. The goal: a reliable trial balance a few days after month-end."),
+      intro: L("Chaque mois suit le même rythme, convenu ensemble au départ. Le but est simple : que vous ayez une balance fiable quelques jours seulement après la fin du mois.", "Every month follows the same rhythm, agreed together at the start. The aim is simple: a reliable trial balance in your hands just a few days after month-end."),
       steps: [
         { when: L("Au fil du mois", "During the month"), t: L("Collecte des pièces", "Document collection"), d: L("Réception des factures, relevés et justificatifs via le canal convenu, contrôle de complétude.", "Invoices, statements and receipts received through the agreed channel; completeness check.") },
         { when: L("Au fil du mois", "During the month"), t: L("Saisie et imputation", "Recording"), d: L("Enregistrement des opérations selon le PCG et votre plan de comptes.", "Transactions recorded under the PCG and your chart of accounts.") },
@@ -100,12 +100,12 @@ export const services = [
       { when: L("Annuelle", "Annual"), what: L("Dossier de clôture, comptes annuels, liasse", "Closing file, annual accounts, tax return") },
     ],
     deliverables: [
-      { icon: "doc", t: L("Écritures comptables préparées", "Prepared accounting entries"), d: L("Saisies et imputées dans votre logiciel.", "Recorded in your software.") },
-      { icon: "scale", t: L("Balance mensuelle", "Monthly trial balance"), d: L("Accompagnée des points d’attention.", "With key points highlighted.") },
-      { icon: "refresh", t: L("Rapprochements bancaires", "Bank reconciliations"), d: L("Écarts identifiés et documentés.", "Differences identified and documented.") },
-      { icon: "users", t: L("États de suivi des tiers", "Customer/supplier reports"), d: L("Balances âgées et soldes à traiter.", "Aged balances and items to clear.") },
-      { icon: "folder", t: L("Dossier de révision", "Review file"), d: L("Justification des comptes, organisée et traçable.", "Account support, organised and traceable.") },
-      { icon: "calendar", t: L("Calendrier fiscal à jour", "Up-to-date tax calendar"), d: L("Échéances anticipées, éléments prêts avant la date légale.", "Deadlines anticipated, data ready before the legal date.") },
+      { icon: "doc", t: L("Écritures comptables préparées", "Prepared accounting entries"), d: L("Saisies directement dans votre logiciel, prêtes à être consultées.", "Recorded straight into your software, ready to look at.") },
+      { icon: "scale", t: L("Balance mensuelle", "Monthly trial balance"), d: L("Avec quelques lignes sur ce qui mérite votre attention.", "With a few lines on what deserves your attention.") },
+      { icon: "refresh", t: L("Rapprochements bancaires", "Bank reconciliations"), d: L("Chaque écart expliqué, rien laissé en suspens.", "Every difference explained, nothing left hanging.") },
+      { icon: "users", t: L("États de suivi des tiers", "Customer/supplier reports"), d: L("Qui vous doit quoi, depuis quand, et ce qu’il reste à régler.", "Who owes what, since when, and what is left to settle.") },
+      { icon: "folder", t: L("Dossier de révision", "Review file"), d: L("Chaque compte justifié, de façon à pouvoir le retrouver dans un an.", "Every account supported, so you can find it again a year from now.") },
+      { icon: "calendar", t: L("Calendrier fiscal à jour", "Up-to-date tax calendar"), d: L("Les échéances vues à l’avance, les éléments prêts avant la date.", "Deadlines seen coming, data ready before the date.") },
     ],
     quality: [
       L("Contrôle de complétude des pièces avant saisie", "Completeness check of documents before recording"),
@@ -136,15 +136,15 @@ export const services = [
     heroLead: L("Vos salariés attendent leur bulletin, et ils ont raison. Nous collectons et vérifions les variables, établissons les fiches de paie, préparons la DSN et calculons les charges sociales, en travaillant main dans la main avec votre responsable paie, RH ou finance.", "Your staff are waiting for their payslips, and rightly so. We collect and check the variables, prepare the payslips, the DSN data and social contributions, working hand in hand with your payroll, HR or finance lead."),
     chips: [L("Établissement des fiches de paie", "Payslip production"), L("DSN mensuelle", "Monthly DSN"), L("URSSAF & cotisations", "URSSAF & contributions"), L("Règles DOM", "Overseas (DOM) rules")],
     purpose: [
-      L("La paie ne tolère ni retard ni approximation : chaque bulletin engage l’entreprise vis-à-vis de ses salariés et des organismes sociaux. Le département Paie & Social prend en charge la préparation opérationnelle de la paie, de la collecte des variables jusqu’aux éléments de la Déclaration Sociale Nominative.", "Payroll tolerates neither delays nor approximations: every payslip commits the company towards its employees and social security bodies. The Payroll & HR Administration department handles operational payroll preparation, from collecting variables to Déclaration Sociale Nominative (DSN) data."),
-      L("Nous intervenons dans votre logiciel de paie ou selon l’organisation convenue, en coordination avec votre payroll manager. Les spécificités de vos établissements, y compris les règles applicables dans les départements d’outre-mer, sont intégrées au paramétrage et aux contrôles.", "We work in your payroll software or according to the agreed organisation, in coordination with your payroll manager. The specifics of your sites, including rules applicable in French overseas departments (DOM), are built into set-up and controls."),
+      L("Un bulletin de paie, c’est le salaire de quelqu’un. Une erreur, et c’est un salarié qui s’inquiète, un appel de plus, parfois une régularisation compliquée. Nous prenons en charge la préparation de la paie de bout en bout : la collecte des variables, les bulletins, les charges sociales et les éléments de la Déclaration Sociale Nominative (DSN).", "A payslip is someone’s salary. One mistake, and an employee worries, there is another phone call, sometimes a tricky adjustment. We handle payroll preparation end to end: collecting variables, payslips, social contributions and Déclaration Sociale Nominative (DSN) data."),
+      L("Nous travaillons dans votre logiciel de paie ou selon l’organisation convenue, en lien direct avec votre responsable paie. Les particularités de vos établissements, y compris les règles propres aux départements d’outre-mer, sont prises en compte dès le paramétrage et vérifiées chaque mois.", "We work in your payroll software or according to the agreed organisation, in direct contact with your payroll manager. The particulars of your sites, including rules specific to French overseas departments (DOM), are built in from set-up and checked every month."),
     ],
     forWhom: [L("TPE et PME employeuses", "Employers of all sizes"), L("Entreprises multi-établissements", "Multi-site companies"), L("Cabinets qui gèrent des portefeuilles de paie", "Firms managing payroll portfolios"), L("Responsables RH ou finance", "HR and finance managers")],
     problems: [
-      { icon: "alert", t: L("Variables incomplètes", "Incomplete variables"), d: L("Absences, primes ou heures supplémentaires remontent tard ou partiellement.", "Absences, bonuses or overtime arrive late or incomplete.") },
-      { icon: "calendar", t: L("Échéances DSN", "DSN deadlines"), d: L("La DSN mensuelle et les signalements d’événements exigent une grande régularité.", "The monthly DSN and event reports require strict regularity.") },
-      { icon: "calculator", t: L("Complexité des cotisations", "Complex contributions"), d: L("Taux, plafonds, exonérations et règles locales évoluent constamment.", "Rates, ceilings, exemptions and local rules change constantly.") },
-      { icon: "folder", t: L("Dossiers du personnel dispersés", "Scattered HR files"), d: L("Entrées, sorties et justificatifs ne sont pas centralisés.", "Hires, leavers and supporting documents are not centralised.") },
+      { icon: "alert", t: L("« Les absences nous arrivent le 28 »", "“Absences reach us on the 28th”"), d: L("Primes, heures supplémentaires et absences remontent tard, ou à moitié.", "Bonuses, overtime and absences come in late, or half-complete.") },
+      { icon: "calendar", t: L("« La DSN, c’est tous les mois, sans exception »", "“The DSN is every month, no exceptions”"), d: L("La DSN mensuelle et les signalements d’événements demandent une régularité sans faille.", "The monthly DSN and event reports demand flawless regularity.") },
+      { icon: "calculator", t: L("« Les taux ont encore changé »", "“The rates have changed again”"), d: L("Taux, plafonds, exonérations et règles locales bougent sans arrêt.", "Rates, ceilings, exemptions and local rules keep moving.") },
+      { icon: "folder", t: L("« Le contrat de cette salariée, il est où ? »", "“Where is that employee’s contract?”"), d: L("Entrées, sorties et justificatifs sont éparpillés entre plusieurs personnes et plusieurs dossiers.", "Hires, leavers and supporting documents are scattered across people and folders.") },
     ],
     categories: [
       { icon: "message", t: L("Collecte des données de paie", "Payroll data collection"), items: [
@@ -183,7 +183,7 @@ export const services = [
     ],
     process: {
       title: L("Le mois de paie, étape par étape", "The payroll month, step by step"),
-      intro: L("Un calendrier social partagé fixe les dates de remontée des variables, de contrôle et de validation. Chacun sait ce qu’il doit transmettre, et quand.", "A shared payroll calendar sets the dates for variables, checks and approval. Everyone knows what to send, and when."),
+      intro: L("Un calendrier partagé fixe les dates : quand les variables arrivent, quand nous vérifions, quand vous validez. Chacun sait ce qu’il doit envoyer, et pour quand.", "A shared calendar sets the dates: when variables come in, when we check, when you approve. Everyone knows what to send, and by when."),
       steps: [
         { when: L("Avant le cut-off", "Before cut-off"), t: L("Remontée des variables", "Variables collected"), d: L("Votre payroll manager transmet absences, primes, entrées et sorties.", "Your payroll manager sends absences, bonuses, hires and leavers.") },
         { when: L("Cut-off", "Cut-off"), t: L("Contrôle de complétude", "Completeness check"), d: L("Les informations manquantes sont identifiées et demandées immédiatement.", "Missing information is identified and requested immediately.") },
@@ -205,12 +205,12 @@ export const services = [
       { when: L("Annuelle", "Annual"), what: L("Régularisations, synthèses annuelles", "Year-end adjustments and annual summaries") },
     ],
     deliverables: [
-      { icon: "payroll", t: L("Bulletins de paie préparés", "Prepared payslips"), d: L("Contrôlés, puis validés par votre direction.", "Checked, then approved by your management.") },
-      { icon: "fileCheck", t: L("Éléments de DSN", "DSN data"), d: L("Préparés avant l’échéance déclarative.", "Prepared before the filing deadline.") },
-      { icon: "calculator", t: L("États de contrôle de paie", "Payroll control reports"), d: L("Variations et anomalies expliquées.", "Variations and anomalies explained.") },
-      { icon: "layers", t: L("Synthèse des variables", "Variables summary"), d: L("Vue claire de ce qui a changé ce mois-ci.", "A clear view of what changed this month.") },
-      { icon: "ledger", t: L("Écritures de paie", "Payroll entries"), d: L("Intégrées dans la clôture mensuelle.", "Integrated into the monthly close.") },
-      { icon: "calendar", t: L("Calendrier social à jour", "Up-to-date payroll calendar"), d: L("Toutes les échéances anticipées.", "All deadlines anticipated.") },
+      { icon: "payroll", t: L("Bulletins de paie préparés", "Prepared payslips"), d: L("Vérifiés par nos soins, puis validés par vous.", "Checked by us, then approved by you.") },
+      { icon: "fileCheck", t: L("Éléments de DSN", "DSN data"), d: L("Prêts avant l’échéance, jamais à la dernière minute.", "Ready before the deadline, never at the last minute.") },
+      { icon: "calculator", t: L("États de contrôle de paie", "Payroll control reports"), d: L("Ce qui a bougé d’un mois sur l’autre, et pourquoi.", "What moved from one month to the next, and why.") },
+      { icon: "layers", t: L("Synthèse des variables", "Variables summary"), d: L("D’un coup d’œil, ce qui a changé ce mois-ci.", "At a glance, what changed this month.") },
+      { icon: "ledger", t: L("Écritures de paie", "Payroll entries"), d: L("Intégrées directement dans la clôture du mois.", "Fed straight into the month-end close.") },
+      { icon: "calendar", t: L("Calendrier social à jour", "Up-to-date payroll calendar"), d: L("Toutes les échéances vues à l’avance.", "Every deadline seen coming.") },
     ],
     quality: [
       L("Check-list de complétude des variables avant traitement", "Variables completeness checklist before processing"),
@@ -241,15 +241,15 @@ export const services = [
     heroLead: L("Trésorerie, budget, tableau de bord du mois, soldes intermédiaires de gestion, analyse financière : nous transformons votre comptabilité en informations que vous lisez en quelques minutes, livrées à date fixe.", "Cash, budget, the monthly dashboard, intermediate management balances, financial analysis: we turn your accounts into information you can read in a few minutes, delivered on a fixed date."),
     chips: [L("Soldes intermédiaires de gestion (SIG)", "Intermediate management balances (SIG)"), L("Analyse verticale, horizontale & ratios", "Vertical, horizontal & ratio analysis"), L("Trésorerie à 13 semaines", "13-week cash forecast"), L("Budget & écarts", "Budget & variances"), L("Tableau de bord mensuel", "Monthly dashboard"), L("Financement", "Financing")],
     purpose: [
-      L("Une comptabilité à jour ne suffit pas pour décider. Le dirigeant a besoin de savoir où se crée la marge, comment évoluera sa trésorerie dans les prochaines semaines et si l’activité suit le budget. Le département Finance & Contrôle de gestion apporte cette vision, avec des outils simples et des rendez-vous réguliers.", "Up-to-date books are not enough to make decisions. Business owners need to know where margin is created, how cash will evolve in the coming weeks and whether the business is on budget. The Finance & Management Control department provides that view, with simple tools and regular check-ins."),
-      L("Nous partons de vos données existantes — comptabilité, paie, ventes — pour construire des reportings fiables, par activité et par établissement, et préparer les échanges avec vos partenaires financiers.", "We start from your existing data — accounting, payroll, sales — to build reliable reporting by activity and by site, and to prepare discussions with your financial partners."),
+      L("Des comptes à jour, c’est bien. Mais pour décider, il vous faut autre chose : savoir quelle activité gagne vraiment de l’argent, à quoi ressemblera votre trésorerie dans deux mois, et si l’année suit le budget. C’est ce que nous vous apportons, avec des outils simples et un rendez-vous régulier.", "Up-to-date books are good. But to decide, you need something else: knowing which activity really makes money, what your cash will look like in two months, and whether the year is on budget. That is what we give you, with simple tools and a regular check-in."),
+      L("Nous partons de ce que vous avez déjà (comptabilité, paie, ventes) pour construire des reportings fiables, par activité et par établissement, et préparer vos rendez-vous avec vos partenaires financiers.", "We start from what you already have (accounting, payroll, sales) to build reliable reporting by activity and by site, and to prepare your meetings with financial partners."),
     ],
     forWhom: [L("Dirigeants de PME", "SME owners and executives"), L("Entreprises multi-activités ou multi-sites", "Multi-activity or multi-site businesses"), L("Entreprises en croissance", "Growing businesses"), L("Directions financières sans contrôleur de gestion", "Finance teams without a management accountant")],
     problems: [
-      { icon: "wallet", t: L("Trésorerie subie", "Cash under pressure"), d: L("Les tensions sont découvertes trop tard pour être anticipées.", "Tight spots are discovered too late to be anticipated.") },
-      { icon: "target", t: L("Budget sans suivi", "Budget without follow-up"), d: L("Le budget est établi une fois par an puis rarement comparé au réel.", "The budget is drawn up once a year and rarely compared with actuals.") },
-      { icon: "pie", t: L("Marges peu lisibles", "Unclear margins"), d: L("Impossible de savoir quelle activité ou quel site est réellement rentable.", "It is impossible to tell which activity or site is really profitable.") },
-      { icon: "building", t: L("Relations bancaires à préparer", "Bank discussions to prepare"), d: L("Les demandes de financement manquent de chiffres structurés.", "Financing requests lack structured figures.") },
+      { icon: "wallet", t: L("« On découvre les tensions de trésorerie trop tard »", "“We spot cash crunches too late”"), d: L("Quand le problème apparaît sur le compte, il est déjà trop tard pour l’anticiper.", "By the time the problem shows on the account, it is too late to anticipate it.") },
+      { icon: "target", t: L("« Le budget, on le fait en janvier, et puis on l’oublie »", "“We do the budget in January, then forget it”"), d: L("Il n’est presque jamais comparé au réel en cours d’année.", "It is hardly ever compared with actuals during the year.") },
+      { icon: "pie", t: L("« Quel site est vraiment rentable ? Difficile à dire »", "“Which site really makes money? Hard to say”"), d: L("Les marges se mélangent et personne ne sait vraiment où se crée la valeur.", "Margins blur together and no one really knows where value is created.") },
+      { icon: "building", t: L("« La banque nous demande des chiffres, on n’est pas prêts »", "“The bank wants figures, and we’re not ready”"), d: L("Les demandes de financement manquent de chiffres structurés et cohérents.", "Financing requests lack structured, consistent figures.") },
     ],
     categories: [
       { icon: "wallet", t: L("Trésorerie et BFR", "Cash and working capital"), items: [
@@ -293,7 +293,7 @@ export const services = [
     ],
     process: {
       title: L("De la donnée à la décision", "From data to decision"),
-      intro: L("Un circuit court et répété chaque mois : vos données entrent, une information de pilotage contrôlée en sort.", "A short circuit repeated every month: your data comes in, controlled management information comes out."),
+      intro: L("Chaque mois, le même circuit court : vos données arrivent, nous les mettons en forme et les vérifions, et vous recevez une information claire sur laquelle vous appuyer.", "Every month, the same short circuit: your data comes in, we shape and check it, and you receive clear information you can lean on."),
       steps: [
         { when: L("Collecte", "Collect"), t: L("Données sources", "Source data"), d: L("Comptabilité, paie, ventes, banque : extraction selon un format défini.", "Accounting, payroll, sales, bank: extracted in an agreed format.") },
         { when: L("Structuration", "Structure"), t: L("Retraitements", "Adjustments"), d: L("Affectation par activité et par site, retraitements de gestion.", "Allocation by activity and site, management adjustments.") },
@@ -314,12 +314,12 @@ export const services = [
       { when: L("Annuelle", "Annual"), what: L("Construction du budget de l’exercice suivant", "Next year’s budget") },
     ],
     deliverables: [
-      { icon: "chart", t: L("Tableau de bord mensuel", "Monthly dashboard"), d: L("Indicateurs clés et commentaires.", "Key indicators and commentary.") },
-      { icon: "wallet", t: L("Prévisionnel de trésorerie", "Cash forecast"), d: L("Glissant à 13 semaines.", "Rolling over 13 weeks.") },
-      { icon: "target", t: L("Budget annuel", "Annual budget"), d: L("Construit à partir de vos hypothèses.", "Built from your assumptions.") },
-      { icon: "trending", t: L("Analyse des écarts", "Variance analysis"), d: L("Réel vs budget, expliqué.", "Actual vs budget, explained.") },
-      { icon: "pie", t: L("Résultat par activité et par site", "Results by activity and site"), d: L("Pour savoir où se crée la marge.", "To see where margin is created.") },
-      { icon: "building", t: L("Revue du financement", "Financing review"), d: L("Trimestrielle, prête pour vos banques.", "Quarterly, ready for your banks.") },
+      { icon: "chart", t: L("Tableau de bord mensuel", "Monthly dashboard"), d: L("Les chiffres clés du mois, avec nos commentaires en clair.", "The month’s key figures, with our comments in plain words.") },
+      { icon: "wallet", t: L("Prévisionnel de trésorerie", "Cash forecast"), d: L("Vos 13 prochaines semaines, mises à jour chaque semaine.", "Your next 13 weeks, updated every week.") },
+      { icon: "target", t: L("Budget annuel", "Annual budget"), d: L("Construit avec vous, à partir de vos propres hypothèses.", "Built with you, from your own assumptions.") },
+      { icon: "trending", t: L("Analyse des écarts", "Variance analysis"), d: L("Ce qui s’écarte du budget, et pourquoi.", "What differs from budget, and why.") },
+      { icon: "pie", t: L("Résultat par activité et par site", "Results by activity and site"), d: L("Pour voir enfin où se crée votre marge.", "To finally see where your margin is made.") },
+      { icon: "building", t: L("Revue du financement", "Financing review"), d: L("Chaque trimestre, un dossier prêt pour vos banques.", "Every quarter, a file ready for your banks.") },
     ],
     quality: [
       L("Rapprochement systématique des reportings avec la comptabilité", "Systematic reconciliation of reporting with the books"),
@@ -346,15 +346,15 @@ export const services = [
     heroLead: L("Business plan, modélisation financière, diagnostic, projet de croissance : nous vous aidons à voir clair, puis à présenter votre projet avec des chiffres qui tiennent devant votre direction, votre banquier ou vos investisseurs.", "Business plans, financial modelling, diagnosis, growth projects: we help you see clearly, then present your project with figures that hold up in front of your board, your banker or your investors."),
     chips: [L("Business plan chiffré", "Costed business plan"), L("Scénarios", "Scenarios"), L("Diagnostic financier", "Financial diagnosis"), L("Plan de financement", "Financing plan")],
     purpose: [
-      L("Lancer une activité, financer un investissement, racheter une entreprise ou accélérer sa croissance : ces décisions engagent l’avenir et méritent une analyse rigoureuse. Le département Consulting & Stratégie construit les modèles financiers, teste les hypothèses et produit des synthèses claires pour décider en connaissance de cause.", "Launching an activity, financing an investment, acquiring a company or accelerating growth: these decisions shape the future and deserve rigorous analysis. The Consulting & Strategy department builds financial models, tests assumptions and produces clear summaries so you can decide with full knowledge."),
-      L("Chaque mission est pilotée avec l’expert financier (gérant), Dhia Ouni, dont l’expérience couvre la finance d’entreprise, la comptabilité, le contrôle de gestion et le conseil.", "Each engagement is led with the financial expert (managing director), Dhia Ouni, whose experience covers corporate finance, accounting, management control and consulting."),
+      L("Lancer une activité, financer un investissement, racheter une entreprise, accélérer : ce sont des décisions qu’on ne prend pas sur un coup de tête. Nous construisons avec vous le modèle financier, nous testons vos hypothèses, et nous résumons le tout clairement, pour que vous décidiez en sachant où vous allez.", "Starting an activity, financing an investment, buying a company, speeding up: these are not decisions you make on a whim. We build the financial model with you, test your assumptions and sum it all up clearly, so you decide knowing where you are going."),
+      L("Chaque mission est menée avec Dhia Ouni, expert financier (gérant), dont l’expérience couvre la finance d’entreprise, la comptabilité, le contrôle de gestion et le conseil.", "Every engagement is led with Dhia Ouni, financial expert (managing director), whose experience covers corporate finance, accounting, management control and consulting."),
     ],
     forWhom: [L("Créateurs et repreneurs d’entreprise", "Founders and business buyers"), L("Dirigeants de PME en croissance", "Owners of growing SMEs"), L("Porteurs de projets d’investissement", "Companies planning an investment"), L("Entreprises en recherche de financement", "Businesses seeking financing")],
     problems: [
-      { icon: "flag", t: L("Projet difficile à chiffrer", "A project hard to quantify"), d: L("L’idée est claire, mais les hypothèses et les besoins de financement ne le sont pas.", "The idea is clear, but assumptions and funding needs are not.") },
-      { icon: "building", t: L("Financeurs exigeants", "Demanding funders"), d: L("Banques et investisseurs attendent un dossier structuré et cohérent.", "Banks and investors expect a structured, consistent file.") },
-      { icon: "search", t: L("Performance à comprendre", "Performance to understand"), d: L("Les marges, la trésorerie ou les coûts évoluent sans que les causes soient claires.", "Margins, cash or costs are shifting without clear causes.") },
-      { icon: "trending", t: L("Croissance à piloter", "Growth to manage"), d: L("Le développement exige un suivi financier régulier des plans d’action.", "Growth requires regular financial monitoring of action plans.") },
+      { icon: "flag", t: L("« L’idée est là, mais les chiffres ne suivent pas encore »", "“The idea is there, but the figures aren’t yet”"), d: L("Hypothèses et besoins de financement restent flous.", "Assumptions and funding needs are still vague.") },
+      { icon: "building", t: L("« La banque veut un dossier solide »", "“The bank wants a solid file”"), d: L("Banques et investisseurs attendent un projet structuré et cohérent.", "Banks and investors expect a structured, consistent project.") },
+      { icon: "search", t: L("« Nos marges bougent, et on ne sait pas pourquoi »", "“Our margins are moving and we don’t know why”"), d: L("Marges, trésorerie ou coûts évoluent sans que les causes soient claires.", "Margins, cash or costs shift without clear causes.") },
+      { icon: "trending", t: L("« On grandit vite, il faut suivre »", "“We’re growing fast and need to keep up”"), d: L("La croissance demande un suivi financier régulier des plans d’action.", "Growth calls for regular financial follow-up of action plans.") },
     ],
     categories: [
       { icon: "calculator", t: L("Business plans et modélisation", "Business plans and modelling"), items: [
@@ -384,7 +384,7 @@ export const services = [
     ],
     process: {
       title: L("Une mission en quatre phases", "An engagement in four phases"),
-      intro: L("Chaque mission de conseil a un début, une fin et des jalons clairs. La durée dépend de la nature du projet et est précisée dans la proposition.", "Every consulting engagement has a clear start, end and milestones. Duration depends on the project and is set out in the proposal."),
+      intro: L("Chaque mission a un début, une fin et des étapes claires. Sa durée dépend de votre projet ; elle est précisée dans la proposition.", "Every engagement has a beginning, an end and clear stages. How long it takes depends on your project; it is set out in the proposal."),
       steps: [
         { when: L("Phase 1", "Phase 1"), t: L("Cadrage", "Scoping"), d: L("Compréhension du projet, des objectifs et des questions à trancher. Liste des informations nécessaires.", "Understanding the project, objectives and decisions to be made. List of information required.") },
         { when: L("Phase 2", "Phase 2"), t: L("Analyse", "Analysis"), d: L("Collecte et analyse des données, entretiens avec la direction, construction du modèle.", "Data collection and analysis, interviews with management, model building.") },
@@ -403,12 +403,12 @@ export const services = [
       { when: L("À la demande", "On request"), what: L("Mise à jour du modèle, nouveaux scénarios", "Model updates, new scenarios") },
     ],
     deliverables: [
-      { icon: "calculator", t: L("Business plan chiffré", "Costed business plan"), d: L("Hypothèses, comptes prévisionnels, financement.", "Assumptions, forecast accounts, financing.") },
-      { icon: "layers", t: L("Modèle financier", "Financial model"), d: L("Paramétrable, avec scénarios.", "Configurable, with scenarios.") },
-      { icon: "search", t: L("Diagnostic financier", "Financial diagnosis"), d: L("Rentabilité, trésorerie et axes d’amélioration.", "Profitability, cash and areas for improvement.") },
-      { icon: "doc", t: L("Synthèse pour la direction et les financeurs", "Summary for management and funders"), d: L("Claire, structurée, présentable.", "Clear, structured, presentable.") },
-      { icon: "target", t: L("Plan d’action", "Action plan"), d: L("Priorités et indicateurs de suivi.", "Priorities and tracking indicators.") },
-      { icon: "calendar", t: L("Suivi mensuel", "Monthly follow-up"), d: L("Point régulier avec l’expert financier.", "Regular check-in with the financial expert.") },
+      { icon: "calculator", t: L("Business plan chiffré", "Costed business plan"), d: L("Vos hypothèses, vos comptes prévisionnels, votre financement.", "Your assumptions, your forecast accounts, your financing.") },
+      { icon: "layers", t: L("Modèle financier", "Financial model"), d: L("Que vous pouvez faire varier vous-même, avec plusieurs scénarios.", "One you can adjust yourself, with several scenarios.") },
+      { icon: "search", t: L("Diagnostic financier", "Financial diagnosis"), d: L("Ce qui va bien, ce qui inquiète, et par où commencer.", "What is going well, what is worrying, and where to start.") },
+      { icon: "doc", t: L("Synthèse pour la direction et les financeurs", "Summary for management and funders"), d: L("Un document clair, que vous pouvez présenter tel quel.", "A clear document you can present as it is.") },
+      { icon: "target", t: L("Plan d’action", "Action plan"), d: L("Les priorités, et comment suivre leur avancement.", "The priorities, and how to track progress.") },
+      { icon: "calendar", t: L("Suivi mensuel", "Monthly follow-up"), d: L("Un point régulier avec l’expert financier.", "A regular check-in with the financial expert.") },
     ],
     quality: [
       L("Hypothèses sourcées, documentées et validées avec vous", "Assumptions sourced, documented and agreed with you"),

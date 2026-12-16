@@ -437,7 +437,7 @@ export function servicePage(lang, s, v) {
 
   const sTasks = `<section class="section section--light" aria-labelledby="tasks-${s.id}">
   <div class="container">
-    ${sectionHead(fr ? "Missions détaillées" : "Detailed tasks", fr ? "Ce que notre équipe prend en charge" : "What our team takes care of", fr ? "Le périmètre exact est défini avec vous dans la lettre de mission : vous retenez les tâches utiles à votre organisation." : "The exact scope is agreed with you in the engagement letter: you choose the tasks that fit your organisation.", "", "tasks-" + s.id)}
+    ${sectionHead(fr ? "Missions détaillées" : "Detailed tasks", fr ? "Ce que notre équipe prend en charge" : "What our team takes care of", fr ? "Voici tout ce que nous savons faire dans ce domaine. Vous ne retenez que ce qui vous est utile, et nous l’écrivons noir sur blanc dans la lettre de mission." : "Here is everything we can do in this area. You keep only what is useful to you, and we put it in writing in the engagement letter.", "", "tasks-" + s.id)}
     <div class="task-grid task-grid--${s.categories.length}">${s.categories.map((c, n) => `<article class="task-cat reveal" style="--i:${n}">
       <header><span class="task-cat__icon">${icon(c.icon)}</span><h3>${t(c.t)}</h3></header>
       <ul>${c.items.map(it => `<li>${icon("check")}<span>${t(it)}</span></li>`).join("")}</ul></article>`).join("")}</div>
@@ -477,10 +477,10 @@ export function servicePage(lang, s, v) {
     <div>
       ${sectionHead(fr ? "Équipe dédiée" : "Dedicated team", fr ? "Les personnes qui s’occupent de votre dossier" : "The people looking after your file", fr ? "Une équipe est affectée à votre entreprise et à votre mission. Sa composition dépend de votre volume, de la complexité et du niveau d’accompagnement attendu." : "A team is assigned to your company and engagement. Its composition depends on your volume, complexity and expected level of support.", "", "team-" + s.id)}
       <ul class="roles">
-        <li class="reveal"><span class="roles__icon">${icon("workflow")}</span><div><h3>${fr ? "Le senior" : "The senior"}</h3><p>${fr ? "Réalise la mission au quotidien et reste votre interlocuteur opérationnel." : "Carries out the work day to day and is your operational contact."}</p></div></li>
-        <li class="reveal"><span class="roles__icon">${icon("eye")}</span><div><h3>${fr ? "Le contrôleur" : "The controller"}</h3><p>${fr ? "Contrôle chaque livrable avant transmission." : "Checks every deliverable before it is sent."}</p></div></li>
-        <li class="reveal"><span class="roles__icon roles__icon--gold">${icon("shield")}</span><div><h3>Dhia Ouni, ${fr ? "expert financier (gérant)" : "financial expert (managing director)"}</h3><p>${fr ? "Confirme et signe les travaux ; interlocuteur pour les sujets de fond." : "Confirms and signs off the work; your contact for key matters."}</p></div></li>
-        <li class="reveal"><span class="roles__icon">${icon("userCheck")}</span><div><h3>${fr ? "Votre interlocuteur" : "Your contact"}</h3><p>${fr ? "Transmet les informations et valide les livrables pour votre entreprise." : "Provides information and approves deliverables for your company."}</p></div></li>
+        <li class="reveal"><span class="roles__icon">${icon("workflow")}</span><div><h3>${fr ? "Le senior" : "The senior"}</h3><p>${fr ? "La personne qui travaille sur votre dossier au quotidien, et celle que vous appelez pour les questions courantes." : "The person who works on your file day to day, and the one you call for everyday questions."}</p></div></li>
+        <li class="reveal"><span class="roles__icon">${icon("eye")}</span><div><h3>${fr ? "Le contrôleur" : "The controller"}</h3><p>${fr ? "Relit tout ce que le senior a préparé, avant que cela parte chez vous." : "Reviews everything the senior has prepared before it goes to you."}</p></div></li>
+        <li class="reveal"><span class="roles__icon roles__icon--gold">${icon("shield")}</span><div><h3>Dhia Ouni, ${fr ? "expert financier (gérant)" : "financial expert (managing director)"}</h3><p>${fr ? "Valide et signe les travaux, et reste votre interlocuteur pour les sujets importants." : "Signs off the work, and remains your contact for the important matters."}</p></div></li>
+        <li class="reveal"><span class="roles__icon">${icon("userCheck")}</span><div><h3>${fr ? "Votre interlocuteur" : "Your contact"}</h3><p>${fr ? "C’est vous, ou la personne que vous désignez : vous nous envoyez les informations, et vous validez." : "That is you, or the person you choose: you send us the information, and you approve."}</p></div></li>
       </ul>
     </div>
     <div class="collab reveal">
@@ -518,7 +518,7 @@ export function servicePage(lang, s, v) {
 
   const sRelated = `<section class="section section--light" aria-labelledby="rel-${s.id}">
   <div class="container">
-    ${sectionHead(fr ? "Départements complémentaires" : "Related departments", fr ? "Aller plus loin" : "Go further", fr ? "Les départements se combinent librement, avec le même interlocuteur." : "Departments combine freely, with the same point of contact.", "", "rel-" + s.id)}
+    ${sectionHead(fr ? "Départements complémentaires" : "Related departments", fr ? "Souvent demandé avec" : "Often requested with", fr ? "Les départements se combinent librement, avec le même interlocuteur." : "Departments combine freely, with the same point of contact.", "", "rel-" + s.id)}
     <ul class="related">${s.related.map(id => { const r = byId[id]; return `<li class="reveal"><a href="${url("svc-" + id, lang)}"><span class="related__icon">${icon(r.icon)}</span><span><strong>${t(r.name)}</strong><small>${t(r.short)}</small></span>${icon("arrowRight")}</a></li>`; }).join("")}
     <li class="reveal"><a href="${url("quality", lang)}"><span class="related__icon">${icon("shield")}</span><span><strong>${t(UI.nav.quality)}</strong><small>${fr ? "Notre méthode de contrôle et de protection des données." : "Our control method and data protection."}</small></span>${icon("arrowRight")}</a></li></ul>
     ${shareBar(lang, url("svc-" + s.id, lang), name + " — CDO Consulting")}
