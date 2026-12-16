@@ -65,7 +65,7 @@ export function logo(lang = "fr", place = "header") {
 // ---------------------------------------------------------------- social
 export function socialLinks(lang, cls = "") {
   const t = T(lang);
-  const items = [["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"]];
+  const items = [["linkedin", "LinkedIn"], ["facebook", "Facebook"], ["instagram", "Instagram"], ["tiktok", "TikTok"]];
   return `<ul class="social ${cls}">${items.map(([k, n]) => {
     const href = config.social[k];
     return href

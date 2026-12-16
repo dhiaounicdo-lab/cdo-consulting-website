@@ -1874,3 +1874,6 @@ h1 { font-weight: 800; letter-spacing: -.03em; }
   .i-facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .i-card a, .i-card__media img, .i-tile { transition: none !important; transform: none !important; } }
+.i-person__li { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 10px; font-weight: 600; font-size: .9rem; color: var(--navy); text-decoration: none; border: 1px solid var(--line); }
+.i-person__li .ic { width: 18px; height: 18px; color: #0A66C2; }
+.i-person__li:hover { border-color: var(--gold); }
