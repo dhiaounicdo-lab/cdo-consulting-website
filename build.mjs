@@ -4,9 +4,10 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "./src/config.mjs";
-import { services } from "./src/content/services.mjs";
+import { OFFER } from "./src/content/offer.mjs";
 import { ROUTES, abs } from "./src/templates/layout.mjs";
-import * as P from "./src/templates/pages.mjs";
+import * as S from "./src/templates/site.mjs";
+import * as P from "./src/templates/legal.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, "dist");
@@ -29,11 +30,9 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await cp(join(ROOT, "static"), OUT, { recursive: true });
-  await cp(join(ROOT, "shared/form-schema.js"), join(OUT, "assets/js/form-schema.js"));
   await cp(join(ROOT, "shared/contact-schema.js"), join(OUT, "assets/js/contact-schema.js"));
 
   const h = await hashDir(join(ROOT, "static/assets"));
-  h.update(await readFile(join(ROOT, "shared/form-schema.js")));
   h.update(await readFile(join(ROOT, "shared/contact-schema.js")));
   h.update(JSON.stringify(config));
   const v = h.digest("hex").slice(0, 10);
@@ -43,14 +42,18 @@ async function main() {
   await write("assets/js/site-config.js", `window.CDO_CONFIG=${JSON.stringify(pub)};\n`);
 
   const pages = [];
+  const articleUrls = [];
   for (const lang of ["fr", "en"]) {
-    pages.push([ROUTES.home[lang], P.home(lang, v)]);
-    pages.push([ROUTES.services[lang], P.servicesPage(lang, v)]);
-    for (const s of services) pages.push([ROUTES["svc-" + s.id][lang], P.servicePage(lang, s, v)]);
-    pages.push([ROUTES.firm[lang], P.firmPage(lang, v)]);
-    pages.push([ROUTES.quality[lang], P.qualityPage(lang, v)]);
-    pages.push([ROUTES.request[lang], P.requestPage(lang, v)]);
-    pages.push([ROUTES.contact[lang], P.contactPage(lang, v)]);
+    pages.push([ROUTES.home[lang], S.home(lang, v)]);
+    pages.push([ROUTES.expertises[lang], S.expertisesPage(lang, v)]);
+    pages.push([ROUTES.bpo[lang], S.bpoPage(lang, v)]);
+    for (const s of OFFER) pages.push([ROUTES["x-" + s.id][lang], S.offerPage(lang, s, v)]);
+    pages.push([ROUTES.sectors[lang], S.sectorsPage(lang, v)]);
+    pages.push([ROUTES.firm[lang], S.firmPage(lang, v)]);
+    pages.push([ROUTES.quality[lang], S.qualityPage(lang, v)]);
+    pages.push([ROUTES.resources[lang], S.resourcesPage(lang, v)]);
+    for (const a of S.publishedArticles()) { pages.push([S.articlePath(a, lang), S.articlePage(lang, a, v)]); if (lang === "fr") articleUrls.push({ fr: S.articlePath(a, "fr"), en: S.articlePath(a, "en") }); }
+    pages.push([ROUTES.contact[lang], S.contactPage(lang, v)]);
     pages.push([ROUTES.legal[lang], P.legalPage(lang, v)]);
     pages.push([ROUTES.privacy[lang], P.privacyPage(lang, v)]);
     pages.push([ROUTES.cookies[lang], P.cookiesPage(lang, v)]);
@@ -91,7 +94,7 @@ async function main() {
 
   // Sitemap with hreflang alternates
   const lastmod = new Date().toISOString().slice(0, 10);
-  const urls = Object.entries(ROUTES).flatMap(([, r]) => ["fr", "en"].map(l => `  <url>
+  const urls = [...Object.values(ROUTES), ...articleUrls].flatMap(r => ["fr", "en"].map(l => `  <url>
     <loc>${abs(r[l])}</loc><lastmod>${lastmod}</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="${abs(r.fr)}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${abs(r.en)}"/>
@@ -104,7 +107,7 @@ ${urls.join("\n")}
 `);
   await write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${abs("/sitemap.xml")}\n`);
   await write("site.webmanifest", JSON.stringify({
-    name: "CDO Consulting", short_name: "CDO", start_url: "/", display: "browser", background_color: "#10243A", theme_color: "#10243A",
+    name: "CDO Consulting", short_name: "CDO", start_url: "/", display: "browser", background_color: "#14283F", theme_color: "#14283F",
     icons: [{ src: "/assets/img/favicon.svg", sizes: "any", type: "image/svg+xml" }, { src: "/assets/img/icon-512.png", sizes: "512x512", type: "image/png" }],
   }, null, 2));
 

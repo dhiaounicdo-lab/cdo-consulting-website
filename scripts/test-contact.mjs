@@ -1,10 +1,14 @@
-// Tests for functions/api/contact.js (quick contact form). Resend is mocked: these tests check
-// validation, payload and error handling — not real delivery (that needs a live API key).
+// Tests for functions/api/contact.js (contact form). The email provider (Resend) is mocked: these tests
+// check validation, payload and error handling — not real delivery (that needs live credentials).
 import assert from "node:assert/strict";
 import { onRequestPost, onRequest } from "../functions/api/contact.js";
-import { validateContact, contactText } from "../shared/contact-schema.js";
+import { validateContact, validateContactField, contactText } from "../shared/contact-schema.js";
 
-const base = { firstName: "Camille", lastName: "Martin", services: ["paie", "finance"], description: "Nous souhaitons externaliser la paie de 12 salariés.", contactMethod: "email", email: "camille@exemple.fr", consentPrivacy: true };
+const base = {
+  fullName: "Camille Martin", company: "Atelier Martin SAS", email: "camille@exemple.fr", phone: "+33 6 12 34 56 78", role: "Directrice générale",
+  companySize: "10-49", services: ["performance", "rh"], description: "Nous voulons un tableau de bord mensuel et un prévisionnel de trésorerie.",
+  budget: "5-15k", consentPrivacy: true,
+};
 const env = { RESEND_API_KEY: "re_test", MAIL_FROM: "CDO <site@consulting-cdo.com>" };
 const req = (body, headers = {}) => new Request("https://consulting-cdo.com/api/contact", {
   method: "POST", headers: { "content-type": "application/json", origin: "https://consulting-cdo.com", ...headers }, body: JSON.stringify(body),
@@ -23,30 +27,32 @@ let n = 0; const ok = m => console.log(`  ✓ ${++n}. ${m}`);
 
 console.log("Contact function tests");
 let r = await run(req(payload()));
-assert.equal(r.status, 200); assert.equal(r.body.ok, true); assert.equal(r.body.id, "email_456");
+assert.equal(r.status, 200); assert.equal(r.body.ok, true); assert.ok(r.body.id);
 const m = sent[0];
 assert.deepEqual(m.to, ["dhiaouni@consulting-cdo.com"]); assert.equal(m.reply_to, "camille@exemple.fr");
-for (const s of ["Camille", "Martin", "Paie & Social, Finance & Contrôle de gestion", "Par email", "externaliser la paie"]) assert.ok(m.text.includes(s), s);
-assert.ok(m.subject.includes("Camille Martin")); ok("valid email request (2 services) → email with name, service, description, reply-to");
+for (const s of ["Camille Martin", "Atelier Martin SAS", "Directrice générale", "10 à 49 salariés", "Direction financière & performance", "RH & paie", "De 5 000 à 15 000 €", "tableau de bord mensuel"]) assert.ok(m.text.includes(s), s);
+assert.ok(m.subject.includes("Camille Martin") && m.subject.includes("Atelier Martin SAS")); ok("valid request → email with all fields, labels, reply-to");
 
-sent = []; await run(req(payload({ ...base, firstName: "<img src=x onerror=1>" })));
+sent = []; r = await run(req(payload({ ...base, phone: "", role: "", budget: "" })));
+assert.equal(r.status, 200); ok("optional fields (phone, role, budget) may be empty");
+
+sent = []; await run(req(payload({ ...base, fullName: "<img src=x onerror=1>" })));
 assert.ok(!sent[0].html.includes("<img src=x")); ok("HTML is escaped");
 
-for (const [field, value, code] of [["firstName", "", "required"], ["lastName", "", "required"], ["services", [], "services"], ["services", ["audit"], "option"], ["services", "paie", "services"], ["description", "trop court", "minlength"], ["email", "", "required"], ["email", "pas-un-email", "email"], ["consentPrivacy", false, "consentPrivacy"]]) {
+for (const [field, value, code] of [["fullName", "", "required"], ["company", "", "required"], ["email", "", "required"], ["email", "pas-un-email", "email"],
+  ["phone", "abc", "phone"], ["companySize", "", "required"], ["companySize", "9999", "option"], ["services", [], "services"], ["services", ["audit-legal"], "option"],
+  ["services", "rh", "services"], ["description", "trop court", "minlength"], ["budget", "1M", "option"], ["consentPrivacy", false, "consentPrivacy"]]) {
   r = await run(req(payload({ ...base, [field]: value })));
-  assert.equal(r.status, 422, field); assert.equal(r.body.errors[field], code, field);
+  assert.equal(r.status, 422, field); assert.equal(r.body.errors[field], code, `${field}=${JSON.stringify(value)}`);
 }
 ok("missing/invalid fields rejected (422) with field codes");
-
-r = await run(req(payload({ ...base, contactMethod: "whatsapp", email: "" })));
-assert.equal(r.status, 422); assert.equal(r.body.errors.contactMethod, "option"); ok("WhatsApp choice is never sent by the server");
-assert.deepEqual(validateContact({ ...base, contactMethod: "whatsapp", email: "" }), {}); ok("client schema: email optional when WhatsApp is chosen");
-assert.ok(contactText({ ...base, contactMethod: "whatsapp", email: "" }, "en").includes("Payroll & HR Administration")); ok("WhatsApp prefill text is bilingual");
+assert.deepEqual(validateContact(base), {}); assert.equal(validateContactField("email", "x@y"), "email"); ok("client schema mirrors server validation");
+assert.ok(contactText(base, "en").includes("HR & payroll support")); ok("summary text is bilingual");
 
 sent = []; r = await run(req(payload(base, { hp: "bot" }))); assert.equal(r.status, 400); assert.equal(sent.length, 0); ok("honeypot blocks");
 r = await run(req(payload(base, { elapsedMs: 500 }))); assert.equal(r.body.code, "too_fast"); ok("too-fast submissions blocked");
 r = await run(req(payload(), { origin: "https://evil.example" }), { ...env, ALLOWED_ORIGINS: "https://consulting-cdo.com" }); assert.equal(r.status, 403); ok("foreign origin blocked when configured");
-r = await run(req(payload()), {}); assert.equal(r.status, 503); assert.equal(r.body.code, "not_configured"); ok("no API key → 503 not_configured (never fake success)");
+r = await run(req(payload()), {}); assert.equal(r.status, 503); assert.equal(r.body.code, "not_configured"); ok("no provider → 503 not_configured (never fake success)");
 providerStatus = 500; r = await run(req(payload())); assert.equal(r.status, 502); assert.equal(r.body.ok, false); providerStatus = 200; ok("provider error → 502, no success");
 r = await run(new Request("https://consulting-cdo.com/api/contact", { method: "POST", headers: { "content-type": "text/plain", origin: "https://consulting-cdo.com" }, body: "x" })); assert.equal(r.status, 415); ok("non-JSON rejected");
 r = await run(req(payload(), { origin: "https://evil.example" })); assert.equal(r.status, 403); ok("foreign origin blocked by default");

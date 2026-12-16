@@ -46,7 +46,7 @@ const inquiry = {
   description: "Nous cherchons un partenaire pour externaliser la comptabilité.", startDate: "asap", engagementType: "recurrent",
   contactMethod: "email", language: "fr", consentPrivacy: true,
 };
-const contact = { firstName: "=HYPERLINK(1)", lastName: "Durand", services: ["paie"], description: "Nous souhaitons externaliser la paie de 12 salariés.", contactMethod: "email", email: "jean@exemple.fr", consentPrivacy: true };
+const contact = { fullName: "=HYPERLINK(1) Durand", company: "Durand SARL", companySize: "10-49", services: ["rh"], description: "Nous souhaitons confier la préparation des variables de paie de 12 salariés.", email: "jean@exemple.fr", consentPrivacy: true };
 const post = (path, data, elapsedMs) => new Request(O + path, { method: "POST", headers: { "content-type": "application/json", origin: O }, body: JSON.stringify({ data, hp: "", elapsedMs, page: path, siteLang: "fr" }) });
 const call = async (fn, r, env) => { const res = await fn({ request: r, env }); return { status: res.status, body: await res.json() }; };
 
@@ -61,14 +61,14 @@ ok("database only (email not set up) → stored with reference, reported as rece
 r = await call(contactPost, post("/contact/", contact, 20000), { DB, RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
 assert.equal(r.status, 200); assert.equal(r.body.stored, true); assert.equal(r.body.emailed, true);
 row = await DB.prepare("SELECT * FROM leads WHERE id = ?").bind(r.body.id).first();
-assert.equal(row.email_status, "sent"); assert.equal(row.form, "contact"); assert.equal(row.services, "Paie & Social");
+assert.equal(row.email_status, "sent"); assert.equal(row.form, "contact"); assert.equal(row.services, "RH & paie");
 const year = new Date().toISOString().slice(0, 4);
 assert.match(r.body.ref, new RegExp(`^CDO-${year}-0002$`)); assert.equal(row.ref, r.body.ref);
 assert.ok(lastMail.subject.startsWith(`[${r.body.ref}] `)); assert.ok(lastMail.html.includes(`Référence ${r.body.ref}`));
 ok("database + email → stored and emailed; reference CDO-YYYY-NNNN in subject and body");
 
 resendStatus = 500;
-r = await call(contactPost, post("/contact/", { ...contact, firstName: "Léa" }, 20000), { DB, RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
+r = await call(contactPost, post("/contact/", { ...contact, fullName: "Léa Durand" }, 20000), { DB, RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
 assert.equal(r.status, 200); assert.equal(r.body.emailed, false);
 row = await DB.prepare("SELECT email_status FROM leads WHERE id = ?").bind(r.body.id).first();
 assert.equal(row.email_status, "failed"); ok("email fails but database stores → success, marked 'email failed'");
@@ -92,7 +92,7 @@ const DB2 = createD1(); // separate database: the admin tests below count the le
 let mailerFails = false;
 const MAILER = { async send(msg) { if (mailerFails) throw new Error("destination address not verified"); sent.push(msg); } };
 const before = resendCalls;
-r = await call(contactPost, post("/contact/", { ...contact, firstName: "Zoé" }, 20000), { DB: DB2, MAILER, MAIL_TO: "owner@example.com", RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
+r = await call(contactPost, post("/contact/", { ...contact, fullName: "Zoé Durand" }, 20000), { DB: DB2, MAILER, MAIL_TO: "owner@example.com", RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
 assert.equal(r.status, 200); assert.equal(r.body.emailed, true); assert.equal(resendCalls, before);
 assert.equal(sent.length, 1); assert.equal(sent[0].from, "site@consulting-cdo.com"); assert.equal(sent[0].to, "owner@example.com");
 const mimeRaw = sent[0].raw;
@@ -108,7 +108,7 @@ ok("Cloudflare Email: MIME message with encoded subject, reply-to and reference;
 r = await call(contactPost, post("/contact/", { ...contact, email: "x@y.z\r\nBcc: evil@x.y" }, 20000), { DB: DB2, MAILER, MAIL_TO: "owner@example.com" });
 if (r.status === 200) assert.ok(!/\r\nBcc:/i.test(sent.at(-1).raw));
 mailerFails = true; console.error = () => {};
-r = await call(contactPost, post("/contact/", { ...contact, firstName: "Inès" }, 20000), { DB: DB2, MAILER, MAIL_TO: "owner@example.com" });
+r = await call(contactPost, post("/contact/", { ...contact, fullName: "Inès Durand" }, 20000), { DB: DB2, MAILER, MAIL_TO: "owner@example.com" });
 console.error = errLog; mailerFails = false;
 assert.equal(r.status, 200); assert.equal(r.body.emailed, false);
 row = await DB2.prepare("SELECT email_status FROM leads WHERE id = ?").bind(r.body.id).first();

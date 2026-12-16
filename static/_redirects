@@ -2,3 +2,17 @@
 /fr/*          /:splat     301
 /index.html    /           301
 /en/index.html /en/        301
+
+# 2026-12 restructuring: old service and form URLs → new architecture
+/demande/                                   /contact/                                              301
+/services/                                  /expertises/                                           301
+/services/comptabilite-fiscalite/           /externalisation/finance-comptabilite-administration/  301
+/services/paie-social/                      /externalisation/rh-paie/                              301
+/services/finance-controle-de-gestion/      /expertises/direction-financiere-performance/          301
+/services/consulting-strategie/             /expertises/corporate-finance/                         301
+/en/request/                                /en/contact/                                           301
+/en/services/                               /en/expertise/                                         301
+/en/services/accounting-tax/                /en/outsourcing/finance-accounting-admin/              301
+/en/services/payroll-hr-admin/              /en/outsourcing/hr-payroll/                            301
+/en/services/finance-management-control/    /en/expertise/finance-performance/                     301
+/en/services/consulting-strategy/           /en/expertise/corporate-finance/                       301

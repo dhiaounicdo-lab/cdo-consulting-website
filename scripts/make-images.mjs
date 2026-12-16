@@ -1,37 +1,40 @@
-// Renders the Open Graph images with headless Chrome.
+// Renders the Open Graph (social share) images with headless Chrome.
 // Favicons/touch icons come from the official logo artwork and are not regenerated here.
 // Usage: npm run images   (requires Google Chrome; set CHROME=/path/to/chrome if needed)
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { logo } from "../src/templates/layout.mjs";
-import { heroDashboard } from "../src/templates/illustrations.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const OUT = join(ROOT, "static/assets/img");
-const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CANDIDATES = [process.env.CHROME, "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome"].filter(Boolean);
+const CHROME = CANDIDATES.find(p => existsSync(p));
+if (!CHROME) { console.error("Chrome not found: set CHROME=/path/to/chrome"); process.exit(1); }
 const tmp = mkdtempSync(join(tmpdir(), "cdo-img-"));
+const assets = pathToFileURL(join(ROOT, "static/assets")).href;
 
 function shot(name, html, w, h) {
   const f = join(tmp, name + ".html");
-  writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}</style></head><body>${html}</body></html>`);
-  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1", `--window-size=${w},${h}`, `--screenshot=${join(OUT, name + ".png")}`, "file://" + f], { stdio: "ignore" });
+  writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}img{display:block;width:100%;height:auto}</style></head><body>${html.replaceAll('"/assets', `"${assets}`).replaceAll(" /assets", ` ${assets}`)}</body></html>`);
+  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files", "--force-device-scale-factor=1", `--window-size=${w},${h}`, `--screenshot=${join(OUT, name + ".png")}`, pathToFileURL(f).href], { stdio: "ignore" });
   console.log("✓", name + ".png");
 }
 
-const og = (title, sub, tag, en = false) => `<div style="position:relative;width:1200px;height:630px;background:radial-gradient(700px 420px at 90% 0%,rgba(199,166,106,.22),transparent 60%),linear-gradient(150deg,#0B1A2B,#10243A 50%,#18344E);font-family:Cambria,Georgia,serif;color:#fff;overflow:hidden">
-  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px"></div>
-  <div style="position:absolute;left:70px;top:64px;width:300px">${logo("light")}</div>
-  <div style="position:absolute;left:70px;top:180px;width:600px">
-    <div style="font:700 15px -apple-system,Arial;letter-spacing:.18em;color:#C7A66A;text-transform:uppercase;margin-bottom:22px">${tag}</div>
-    <div style="font-size:48px;line-height:1.12;font-weight:700">${title}</div>
-    <div style="font:22px/1.45 -apple-system,Arial;color:#D5DCE5;margin-top:26px">${sub}</div></div>
-  <div style="position:absolute;right:20px;top:90px;width:520px">${en ? heroDashboard("").replace(">Clôture<", ">Close<").replace("+12,4 %", "+12.4%") : heroDashboard("")}</div>
-  <div style="position:absolute;left:70px;bottom:46px;font:20px -apple-system,Arial;color:#C7A66A">consulting-cdo.com</div></div>`;
+// Editorial card: navy field, gold rule, serif statement. Palette: #14283F · #23466B · #C5A46D.
+const og = (lang, title, sub, tag) => `<div style="position:relative;width:1200px;height:630px;background:#14283F;font-family:Cambria,Georgia,serif;color:#fff;overflow:hidden">
+  <div style="position:absolute;right:0;top:0;bottom:0;width:360px;background:#23466B"></div>
+  <div style="position:absolute;right:360px;top:0;bottom:0;width:3px;background:#C5A46D"></div>
+  <div style="position:absolute;right:56px;top:64px;width:250px">${logo(lang, "footer")}</div>
+  <div style="position:absolute;left:72px;top:96px;width:700px">
+    <div style="font:600 17px 'Segoe UI',Arial;letter-spacing:.04em;color:#C5A46D;margin-bottom:34px">${tag}</div>
+    <div style="font-size:64px;line-height:1.08;font-weight:700">${title}</div>
+    <div style="width:72px;height:3px;background:#C5A46D;margin:38px 0 30px"></div>
+    <div style="font:24px/1.45 'Segoe UI',Arial;color:#D5DCE5">${sub}</div></div>
+  <div style="position:absolute;left:72px;bottom:48px;font:20px 'Segoe UI',Arial;color:#A9B6C6">consulting-cdo.com</div></div>`;
 
-shot("og-fr", og("La maîtrise financière au service de votre développement.", "Comptabilité, paie, finance et contrôle de gestion pour les entreprises françaises.", "Externalisation · Équipes dédiées"), 1200, 630);
-shot("og-en", og("Financial control that drives your growth.", "Accounting, payroll, finance and management control for French businesses.", "Outsourcing · Dedicated teams", true), 1200, 630);
-
-
+shot("og-fr", og("fr", "Des chiffres fiables.<br><i style=\"color:#E2C893;font-weight:400\">Des décisions éclairées.</i>", "Expertise financière, conseil et externalisation des fonctions support pour les entreprises françaises.", "CDO Consulting"), 1200, 630);
+shot("og-en", og("en", "Reliable figures.<br><i style=\"color:#E2C893;font-weight:400\">Informed decisions.</i>", "Financial expertise, consulting and support-function outsourcing for French businesses.", "CDO Consulting"), 1200, 630);

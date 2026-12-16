@@ -1,23 +1,30 @@
 import { config } from "../config.mjs";
 import { icon } from "./icons.mjs";
-import { services, L } from "../content/services.mjs";
+import { L } from "../content/i18n.mjs";
+import { EXPERTISES, BPO, OFFER } from "../content/offer.mjs";
 
 // ---------------------------------------------------------------- routing
+// French is the default language (no prefix); English lives under /en/.
 export const ROUTES = {
   home:       { fr: "/", en: "/en/" },
-  services:   { fr: "/services/", en: "/en/services/" },
+  expertises: { fr: "/expertises/", en: "/en/expertise/" },
+  bpo:        { fr: "/externalisation/", en: "/en/outsourcing/" },
+  sectors:    { fr: "/secteurs/", en: "/en/sectors/" },
   firm:       { fr: "/cabinet/", en: "/en/firm/" },
   quality:    { fr: "/qualite-confidentialite/", en: "/en/quality-confidentiality/" },
-  request:    { fr: "/demande/", en: "/en/request/" },
+  resources:  { fr: "/ressources/", en: "/en/resources/" },
   contact:    { fr: "/contact/", en: "/en/contact/" },
   legal:      { fr: "/mentions-legales/", en: "/en/legal-notice/" },
   privacy:    { fr: "/confidentialite/", en: "/en/privacy-policy/" },
   cookies:    { fr: "/cookies/", en: "/en/cookie-policy/" },
 };
-for (const s of services) ROUTES["svc-" + s.id] = { fr: `/services/${s.slug.fr}/`, en: `/en/services/${s.slug.en}/` };
+for (const s of EXPERTISES) ROUTES["x-" + s.id] = { fr: `/expertises/${s.slug.fr}/`, en: `/en/expertise/${s.slug.en}/` };
+for (const s of BPO) ROUTES["x-" + s.id] = { fr: `/externalisation/${s.slug.fr}/`, en: `/en/outsourcing/${s.slug.en}/` };
 
 export const url = (key, lang) => ROUTES[key][lang];
 export const abs = path => config.siteUrl + path;
+export const offerUrl = (s, lang) => url("x-" + s.id, lang);
+export const contactUrl = (lang, service) => url("contact", lang) + (service ? `?service=${service}` : "") + "#formulaire";
 
 // ---------------------------------------------------------------- i18n helper
 export function T(lang) {
@@ -28,32 +35,26 @@ export const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": 
 
 const UI = {
   skip: L("Aller au contenu", "Skip to content"),
-  nav: { services: L("Services", "Services"), firm: L("Le cabinet", "The firm"), quality: L("Qualité & confidentialité", "Quality & confidentiality"), contact: L("Contact", "Contact"), allServices: L("Vue d’ensemble des services", "Services overview") },
-  cta: L("Demander un accompagnement", "Request support"),
-  ctaShort: L("Demande", "Request"),
+  nav: {
+    expertises: L("Nos expertises", "Expertise"), bpo: L("Externalisation", "Outsourcing"), sectors: L("Secteurs", "Sectors"),
+    firm: L("À propos", "About"), resources: L("Ressources", "Resources"), contact: L("Contact", "Contact"), quality: L("Qualité & confidentialité", "Quality & confidentiality"),
+    allExpertises: L("Toutes nos expertises", "All areas of expertise"), allBpo: L("L’externalisation en détail", "Outsourcing in detail"),
+  },
+  cta: L("Parlons de votre projet", "Let’s talk about your project"),
   menu: L("Menu", "Menu"), close: L("Fermer", "Close"),
-  langLabel: L("Langue", "Language"),
   homeCrumb: L("Accueil", "Home"),
-  footerAbout: L("Partenaire opérationnel en comptabilité, paie et finance pour les entreprises et cabinets français. Équipes dédiées basées en Tunisie, alignées sur l’horaire français.", "Operational partner in accounting, payroll and finance for French businesses and accounting firms. Dedicated teams based in Tunisia, aligned with French business hours."),
-  footerServices: L("Services", "Services"), footerFirm: L("Cabinet", "Firm"), footerContact: L("Contact", "Contact"),
+  tagline: L("Des chiffres fiables. Des décisions éclairées.", "Reliable figures. Informed decisions."),
+  footerAbout: L("Cabinet d’expertise financière, de conseil et d’externalisation des fonctions support, au service des entreprises françaises. Équipe basée à Tunis, aux horaires français.", "Financial expertise, consulting and support-function outsourcing for French businesses. Team based in Tunis, working French hours."),
   follow: L("Suivez-nous", "Follow us"), soon: L("bientôt disponible", "coming soon"),
   legal: L("Mentions légales", "Legal notice"), privacy: L("Confidentialité", "Privacy"), cookies: L("Cookies", "Cookies"), manageCookies: L("Gérer les cookies", "Manage cookies"),
   rights: L("Tous droits réservés.", "All rights reserved."),
-  scopeLine: L("CDO Consulting, le partenaire de votre performance et de votre développement.", "CDO Consulting, your partner for performance and growth."),
   whatsapp: L("Écrire sur WhatsApp", "Message on WhatsApp"),
   share: L("Partager cette page", "Share this page"), copyLink: L("Copier le lien", "Copy link"), copied: L("Lien copié", "Link copied"),
 };
 export { UI };
 
-const svcNameShort = { compta: L("Comptabilité & Fiscalité", "Accounting & Tax"), paie: L("Paie & Social", "Payroll & HR Admin"), finance: L("Finance & Contrôle de gestion", "Finance & Management Control"), consulting: L("Consulting & Stratégie", "Consulting & Strategy") };
-export { svcNameShort };
-
 // ---------------------------------------------------------------- logo
-// Brand logo: the complete official CDO Consulting artwork — monogram, "CDO", "CONSULTING"
-// and the tagline in the page language (transparent WebP, for dark backgrounds).
-//   fr: « Partenaire de vos investissements »  ·  en: "Partner in your investments"
-// Header logo is shown about 142–166 px wide, footer about 240 px: a 360 px file covers
-// the header on 1x and 2x screens; the full-size file is used only when really needed.
+// Brand logo: the complete official CDO Consulting artwork (transparent WebP, for dark backgrounds).
 export function logo(lang = "fr", place = "header") {
   const sizes = place === "footer" ? "240px" : "(max-width: 599px) 142px, 166px";
   return lang === "en"
@@ -78,64 +79,80 @@ export function waLink(text) {
 }
 
 // ---------------------------------------------------------------- header
+function megaPanel(lang, id, list, kicker, text, hubKey, hubLabel, extra = "") {
+  const t = T(lang);
+  return `<div class="mega" id="${id}" hidden>
+            <div class="mega__inner">
+              <ul class="mega__grid">${list.map((s, n) => `<li><a class="mega__item" href="${offerUrl(s, lang)}">
+                <span class="mega__n" aria-hidden="true">0${n + 1}</span>
+                <span><strong>${t(s.name)}</strong><small>${t(s.short)}</small></span></a></li>`).join("")}</ul>
+              <div class="mega__aside">
+                <p class="mega__kicker">${kicker}</p>
+                <p>${text}</p>
+                <a class="link-arrow link-arrow--light" href="${url(hubKey, lang)}">${t(hubLabel)} ${icon("arrowRight")}</a>${extra}
+              </div>
+            </div>
+          </div>`;
+}
+
 function header(lang, page) {
   const t = T(lang);
-  const other = lang === "fr" ? "en" : "fr";
+  const fr = lang === "fr";
+  const other = fr ? "en" : "fr";
   const altHref = page.alt ? page.alt[other] : url("home", other);
-  const mega = services.map(s => `<li><a class="mega__item" href="${url("svc-" + s.id, lang)}">
-      <span class="mega__icon">${icon(s.icon)}</span>
-      <span><strong>${t(s.name)}</strong><small>${t(s.short)}</small></span></a></li>`).join("");
-  const isActive = k => (page.navKey === k ? ' aria-current="page"' : "");
+  const cur = k => (page.navKey === k ? ' aria-current="page"' : "");
+  const group = page.group; // "expertise" | "bpo" on offer pages
+  const link = (k, label) => `<li class="nav__item nav__item--${k}"><a class="nav__link" href="${url(k, lang)}"${cur(k)}>${t(label)}</a></li>`;
   return `<header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="${url("home", lang)}" aria-label="CDO Consulting — ${t(UI.homeCrumb)}">${logo(lang)}</a>
-    <nav class="nav" aria-label="${lang === "fr" ? "Navigation principale" : "Main navigation"}">
+    <nav class="nav" aria-label="${fr ? "Navigation principale" : "Main navigation"}">
       <ul class="nav__list">
         <li class="nav__item has-mega">
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-services"${page.navKey === "services" ? ' data-current="true"' : ""}>${t(UI.nav.services)} ${icon("chevronDown", "nav__chev")}</button>
-          <div class="mega" id="mega-services" hidden>
-            <div class="mega__inner">
-              <ul class="mega__grid">${mega}</ul>
-              <div class="mega__aside">
-                <p class="mega__kicker">${lang === "fr" ? "Une seule équipe, quatre métiers" : "One team, four disciplines"}</p>
-                <p>${lang === "fr" ? "Combinez librement les départements : un interlocuteur unique et la même exigence de contrôle." : "Combine departments freely: a single point of contact and the same control standards."}</p>
-                <a class="link-arrow" href="${url("services", lang)}">${t(UI.nav.allServices)} ${icon("arrowRight")}</a>
-              </div>
-            </div>
-          </div>
+          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-expertises"${page.navKey === "expertises" || group === "expertise" ? ' data-current="true"' : ""}>${t(UI.nav.expertises)} ${icon("chevronDown", "nav__chev")}</button>
+          ${megaPanel(lang, "mega-expertises", EXPERTISES, fr ? "Expertise financière & conseil" : "Financial expertise & advice", fr ? "Analyser, décider, financer, piloter : le cœur de notre métier." : "Analyse, decide, finance, steer: the core of what we do.", "expertises", UI.nav.allExpertises)}
         </li>
-        <li class="nav__item"><a class="nav__link" href="${url("firm", lang)}"${isActive("firm")}>${t(UI.nav.firm)}</a></li>
-        <li class="nav__item"><a class="nav__link" href="${url("quality", lang)}"${isActive("quality")}>${t(UI.nav.quality)}</a></li>
-        <li class="nav__item"><a class="nav__link" href="${url("contact", lang)}"${isActive("contact")}>${t(UI.nav.contact)}</a></li>
+        <li class="nav__item has-mega">
+          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bpo"${page.navKey === "bpo" || group === "bpo" ? ' data-current="true"' : ""}>${t(UI.nav.bpo)} ${icon("chevronDown", "nav__chev")}</button>
+          ${megaPanel(lang, "mega-bpo", BPO, fr ? "Externalisation des fonctions support" : "Support-function outsourcing", fr ? "Une équipe dédiée qui prend le relais de vos tâches administratives, avec des responsabilités écrites." : "A dedicated team taking over your administrative work, with responsibilities in writing.", "bpo", UI.nav.allBpo,
+            `<a class="mega__sub" href="${url("quality", lang)}">${t(UI.nav.quality)}</a>`)}
+        </li>
+        ${link("sectors", UI.nav.sectors)}
+        ${link("firm", UI.nav.firm)}
+        ${link("resources", UI.nav.resources)}
+        ${link("contact", UI.nav.contact)}
       </ul>
     </nav>
     <div class="site-header__actions">
       <a class="lang-switch" href="${altHref}" hreflang="${other}" lang="${other}" data-lang-switch aria-label="${other === "en" ? "English version" : "Version française"}">
-        <span${lang === "fr" ? ' class="is-on"' : ""}>FR</span><span aria-hidden="true">/</span><span${lang === "en" ? ' class="is-on"' : ""}>EN</span></a>
-      <a class="btn btn--gold btn--sm header-cta" href="${url("request", lang)}">${t(UI.cta)}</a>
+        <span${fr ? ' class="is-on"' : ""}>FR</span><span aria-hidden="true">/</span><span${!fr ? ' class="is-on"' : ""}>EN</span></a>
+      <a class="btn btn--gold btn--sm header-cta" href="${contactUrl(lang)}">${t(UI.cta)}</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${t(UI.menu)}">${icon("menu", "burger__open")}${icon("close", "burger__close")}</button>
     </div>
   </div>
 </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
     <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="${t(UI.menu)}">
-      <nav aria-label="${lang === "fr" ? "Navigation mobile" : "Mobile navigation"}">
-        <p class="mobile-menu__label">${t(UI.nav.services)}</p>
-        <ul class="mobile-menu__services">${services.map(s => `<li><a href="${url("svc-" + s.id, lang)}">${icon(s.icon)}<span>${t(s.name)}</span></a></li>`).join("")}
-          <li><a href="${url("services", lang)}">${icon("layers")}<span>${t(UI.nav.allServices)}</span></a></li></ul>
+      <nav aria-label="${fr ? "Navigation mobile" : "Mobile navigation"}">
+        <p class="mobile-menu__label">${t(UI.nav.expertises)}</p>
+        <ul class="mobile-menu__list">${EXPERTISES.map(s => `<li><a href="${offerUrl(s, lang)}">${t(s.name)}</a></li>`).join("")}
+          <li><a class="mobile-menu__hub" href="${url("expertises", lang)}">${t(UI.nav.allExpertises)}</a></li></ul>
+        <p class="mobile-menu__label">${t(UI.nav.bpo)}</p>
+        <ul class="mobile-menu__list">${BPO.map(s => `<li><a href="${offerUrl(s, lang)}">${t(s.name)}</a></li>`).join("")}
+          <li><a class="mobile-menu__hub" href="${url("bpo", lang)}">${t(UI.nav.allBpo)}</a></li></ul>
         <ul class="mobile-menu__main">
           <li><a href="${url("home", lang)}">${t(UI.homeCrumb)}</a></li>
+          <li><a href="${url("sectors", lang)}">${t(UI.nav.sectors)}</a></li>
           <li><a href="${url("firm", lang)}">${t(UI.nav.firm)}</a></li>
-          <li><a href="${url("quality", lang)}">${t(UI.nav.quality)}</a></li>
+          <li><a href="${url("resources", lang)}">${t(UI.nav.resources)}</a></li>
           <li><a href="${url("contact", lang)}">${t(UI.nav.contact)}</a></li>
         </ul>
       </nav>
       <div class="mobile-menu__foot">
-        <a class="btn btn--gold btn--block" href="${url("request", lang)}">${t(UI.cta)}</a>
-        <a class="btn btn--ghost-light btn--block" href="${waLink()}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} ${t(UI.whatsapp)}</a>
+        <a class="btn btn--gold btn--block" href="${contactUrl(lang)}">${t(UI.cta)}</a>
         <div class="mobile-menu__row">
-          <a class="lang-switch" href="${altHref}" hreflang="${other}" lang="${other}" data-lang-switch><span${lang === "fr" ? ' class="is-on"' : ""}>Français</span><span aria-hidden="true">/</span><span${lang === "en" ? ' class="is-on"' : ""}>English</span></a>
-          ${socialLinks(lang, "social--sm")}
+          <a class="lang-switch" href="${altHref}" hreflang="${other}" lang="${other}" data-lang-switch><span${fr ? ' class="is-on"' : ""}>Français</span><span aria-hidden="true">/</span><span${!fr ? ' class="is-on"' : ""}>English</span></a>
+          <a class="mobile-menu__wa" href="${waLink()}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} WhatsApp</a>
         </div>
       </div>
     </div>
@@ -145,42 +162,33 @@ function header(lang, page) {
 // ---------------------------------------------------------------- footer
 function footer(lang) {
   const t = T(lang);
+  const fr = lang === "fr";
   const c = config.contact;
+  const col = (title, items) => `<div><h2 class="site-footer__title">${title}</h2><ul class="site-footer__links">${items.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>`;
   return `<footer class="site-footer">
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a href="${url("home", lang)}" class="brand">${logo(lang, "footer")}</a>
+      <p class="site-footer__tagline">${t(UI.tagline)}</p>
       <p>${t(UI.footerAbout)}</p>
-      <p class="site-footer__follow">${t(UI.follow)}</p>
-      ${socialLinks(lang)}
     </div>
+    ${col(t(UI.nav.expertises), [...EXPERTISES.map(s => [offerUrl(s, lang), t(s.name)]), [url("expertises", lang), t(UI.nav.allExpertises)]])}
+    ${col(t(UI.nav.bpo), [...BPO.map(s => [offerUrl(s, lang), t(s.name)]), [url("bpo", lang), t(UI.nav.allBpo)]])}
+    ${col(fr ? "Le cabinet" : "The firm", [[url("firm", lang), t(UI.nav.firm)], [url("quality", lang), t(UI.nav.quality)], [url("sectors", lang), t(UI.nav.sectors)], [url("resources", lang), t(UI.nav.resources)]])}
     <div>
-      <h2 class="site-footer__title">${t(UI.footerServices)}</h2>
-      <ul class="site-footer__links">${services.map(s => `<li><a href="${url("svc-" + s.id, lang)}">${t(s.name)}</a></li>`).join("")}
-        <li><a href="${url("services", lang)}">${t(UI.nav.allServices)}</a></li></ul>
-    </div>
-    <div>
-      <h2 class="site-footer__title">${t(UI.footerFirm)}</h2>
-      <ul class="site-footer__links">
-        <li><a href="${url("firm", lang)}">${t(UI.nav.firm)}</a></li>
-        <li><a href="${url("firm", lang)}#equipe-dediee">${lang === "fr" ? "Équipe dédiée" : "Dedicated team"}</a></li>
-        <li><a href="${url("quality", lang)}">${t(UI.nav.quality)}</a></li>
-        <li><a href="${url("request", lang)}">${t(UI.cta)}</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2 class="site-footer__title">${t(UI.footerContact)}</h2>
+      <h2 class="site-footer__title">${t(UI.nav.contact)}</h2>
       <ul class="site-footer__contact">
         <li>${icon("mail")}<a href="mailto:${c.email}" data-track="email_click">${c.email}</a></li>
         <li>${icon("phone")}<a href="tel:${c.phoneE164}">${c.phoneDisplay}</a></li>
         <li>${icon("whatsapp")}<a href="${waLink()}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp</a></li>
-        <li>${icon("pin")}<span>${c.address.locality}, ${c.address.region}, ${lang === "fr" ? c.address.country : c.address.countryEn}</span></li>
+        <li>${icon("pin")}<span>${c.address.locality}, ${c.address.region}, ${fr ? c.address.country : c.address.countryEn}</span></li>
       </ul>
+      <a class="link-arrow link-arrow--light site-footer__cta" href="${contactUrl(lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
     </div>
   </div>
   <div class="container site-footer__bottom">
-    <p>© 2025 ${config.legalName}. ${t(UI.rights)}</p>
-    <p class="site-footer__scope">${t(UI.scopeLine)}</p>
+    <p>© ${new Date().getFullYear()} CDO Consulting${fr ? " (Dhia Ouni de Consulting)" : " (Dhia Ouni de Consulting)"}. ${t(UI.rights)}</p>
+    ${socialLinks(lang, "social--sm")}
     <ul class="site-footer__legal">
       <li><a href="${url("legal", lang)}">${t(UI.legal)}</a></li>
       <li><a href="${url("privacy", lang)}">${t(UI.privacy)}</a></li>
@@ -265,7 +273,7 @@ ${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="ro
 ${alt.fr ? `<link rel="alternate" hreflang="fr" href="${abs(alt.fr)}">
 <link rel="alternate" hreflang="en" href="${abs(alt.en)}">
 <link rel="alternate" hreflang="x-default" href="${abs(alt.fr)}">` : ""}
-<meta name="theme-color" content="#10243A">
+<meta name="theme-color" content="#14283F">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="/assets/img/favicon.svg?v=${p.v}" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v=${p.v}" sizes="16x16 32x32 48x48">
@@ -281,14 +289,13 @@ ${alt.fr ? `<link rel="alternate" hreflang="fr" href="${abs(alt.fr)}">
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CDO Consulting — ${lang === "fr" ? "La maîtrise financière au service de votre développement" : "Financial control that drives your growth"}">
+<meta property="og:image:alt" content="CDO Consulting — ${lang === "fr" ? "Des chiffres fiables. Des décisions éclairées." : "Reliable figures. Informed decisions."}">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/js/boot.js?v=${p.v}"></script>
 <link rel="stylesheet" href="/assets/css/main.css?v=${p.v}">
 <script src="/assets/js/site-config.js?v=${p.v}" defer></script>
 <script src="/assets/js/main.js?v=${p.v}" defer></script>${config.cfAnalyticsToken && config.cfAnalyticsManualSnippet ? `
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cfAnalyticsToken }))}'></script>` : ""}
-${p.formPage ? `<script type="module" src="/assets/js/form.js?v=${p.v}"></script>` : ""}
 ${p.contactForm ? `<script type="module" src="/assets/js/contact-form.js?v=${p.v}"></script>` : ""}
 ${ld}
 </head>
@@ -304,24 +311,23 @@ ${consentUI(lang)}
 </html>`;
 }
 
+
 // ---------------------------------------------------------------- shared blocks
 export function ctaBand(lang, opts = {}) {
   const t = T(lang);
   const fr = lang === "fr";
-  const req = url("request", lang) + (opts.service ? `?service=${opts.service}` : "");
-  const title = opts.title || (fr ? "Parlons de votre besoin" : "Let’s talk about your needs");
-  const text = opts.text || (fr ? "Décrivez votre situation en quelques minutes. Dhia Ouni, expert financier (gérant), étudie personnellement chaque demande et vous recontacte pour préparer une proposition adaptée." : "Describe your situation in a few minutes. Dhia Ouni, financial expert (managing director), personally reviews every request and contacts you to prepare a tailored proposal.");
+  const title = opts.title || (fr ? "Parlons de votre projet" : "Let’s talk about your project");
+  const text = opts.text || (fr ? "Décrivez votre situation en quelques lignes. Dhia Ouni, ingénieur financier, étudie personnellement chaque demande et vous propose un premier échange." : "Describe your situation in a few lines. Dhia Ouni, financial engineer, personally reviews every request and suggests a first conversation.");
   return `<section class="cta-band" aria-labelledby="cta-${opts.id || "band"}">
-  <div class="container cta-band__inner reveal">
+  <div class="container cta-band__inner">
     <div>
-      <p class="eyebrow eyebrow--gold">${fr ? "Prochaine étape" : "Next step"}</p>
       <h2 id="cta-${opts.id || "band"}">${title}</h2>
       <p>${text}</p>
     </div>
     <div class="cta-band__actions">
-      <a class="btn btn--gold btn--lg" href="${req}">${opts.ctaLabel || (fr ? "Demander une étude personnalisée" : "Request a tailored proposal")} ${icon("arrowRight")}</a>
-      <a class="btn btn--ghost-light" href="${waLink(fr ? "Bonjour, je souhaite discuter d’un besoin d’accompagnement avec CDO Consulting." : "Hello, I would like to discuss a support need with CDO Consulting.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} ${fr ? "Contacter CDO sur WhatsApp" : "Contact CDO on WhatsApp"}</a>
+      <a class="btn btn--gold btn--lg" href="${contactUrl(lang, opts.service)}">${opts.ctaLabel || (fr ? "Présenter votre besoin" : "Tell us what you need")} ${icon("arrowRight")}</a>
       <a class="cta-band__mail" href="mailto:${config.contact.email}" data-track="email_click">${icon("mail")} ${config.contact.email}</a>
+      <a class="cta-band__mail" href="${waLink(fr ? "Bonjour, je souhaite échanger avec CDO Consulting au sujet d’un projet." : "Hello, I would like to talk to CDO Consulting about a project.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} WhatsApp</a>
     </div>
   </div>
 </section>`;
@@ -333,7 +339,6 @@ export function shareBar(lang, path, title) {
   const tt = encodeURIComponent(title);
   return `<div class="share" aria-label="${t(UI.share)}">
   <span class="share__label">${icon("share")} ${t(UI.share)}</span>
-  <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-track="share_facebook">${icon("facebook")}</a>
   <a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-track="share_linkedin">${icon("linkedin")}</a>
   <a href="https://wa.me/?text=${tt}%20${u}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" data-track="share_whatsapp">${icon("whatsapp")}</a>
   <button type="button" data-copy-link="${abs(path)}" data-copied="${t(UI.copied)}" aria-label="${t(UI.copyLink)}">${icon("link")}</button>

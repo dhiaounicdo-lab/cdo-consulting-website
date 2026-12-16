@@ -5,7 +5,7 @@
 // `file: null` → a neutral navy fallback is rendered instead (no broken image).
 // The people shown are stock models: never caption them as CDO staff or clients.
 // ---------------------------------------------------------------------------
-import { L } from "./services.mjs";
+import { L } from "./i18n.mjs";
 
 export const PHOTOS = {
   hero:       { file: "hero", w: 2400, h: 1600, pos: "72% 50%", alt: L("Immeuble de bureaux contemporain", "Contemporary office building") },
