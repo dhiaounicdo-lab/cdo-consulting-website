@@ -35,6 +35,8 @@ async function main() {
   const h = await hashDir(join(ROOT, "static/assets"));
   for (const f of ["contact-schema.js", "catalog.js"]) h.update(await readFile(join(ROOT, "shared", f)));
   h.update(JSON.stringify(config));
+  // The build also rewrites assets (versioned module imports below): a change here needs a new version.
+  h.update((await readFile(join(ROOT, "build.mjs"), "utf8")).replace(/\r\n/g, "\n"));
   const v = h.digest("hex").slice(0, 10);
 
   // Public runtime config (no secrets)
@@ -82,6 +84,19 @@ async function main() {
     if (/\sstyle="/.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) throw new Error(`inline style left in ${path}`);
     await write(path, html.split(`?v=${v}`).join(`?v=${v2}`));
   }
+
+  // Module imports between scripts carry the version too: /assets/* is cached for a year
+  // ("immutable"), so an unversioned "./contact-schema.js" would keep an old copy in returning
+  // visitors' browsers (old service ids → the form refuses valid choices).
+  const versionImports = async rel => {
+    const p = join(OUT, rel);
+    const src = await readFile(p, "utf8");
+    const outSrc = src.replace(/(from\s+["'])\.\/(contact-schema|catalog)\.js(["'])/g, `$1./$2.js?v=${v2}$3`);
+    if (outSrc === src) throw new Error(`no module import to version in ${rel}`);
+    await writeFile(p, outSrc);
+  };
+  await versionImports("assets/js/contact-form.js");
+  await versionImports("assets/js/contact-schema.js");
 
   // Cloudflare Web Analytics (optional): allow its beacon in the Content-Security-Policy only when enabled.
   if (config.cfAnalyticsToken) {
