@@ -286,7 +286,7 @@ ${alt.fr ? `<link rel="alternate" hreflang="fr" href="${abs(alt.fr)}">
 <script src="/assets/js/boot.js?v=${p.v}"></script>
 <link rel="stylesheet" href="/assets/css/main.css?v=${p.v}">
 <script src="/assets/js/site-config.js?v=${p.v}" defer></script>
-<script src="/assets/js/main.js?v=${p.v}" defer></script>${config.cfAnalyticsToken ? `
+<script src="/assets/js/main.js?v=${p.v}" defer></script>${config.cfAnalyticsToken && config.cfAnalyticsManualSnippet ? `
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${esc(JSON.stringify({ token: config.cfAnalyticsToken }))}'></script>` : ""}
 ${p.formPage ? `<script type="module" src="/assets/js/form.js?v=${p.v}"></script>` : ""}
 ${p.contactForm ? `<script type="module" src="/assets/js/contact-form.js?v=${p.v}"></script>` : ""}

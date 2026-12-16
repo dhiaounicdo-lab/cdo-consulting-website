@@ -46,6 +46,10 @@ export const config = {
   // build adds the beacon script, allows it in the CSP and declares it in the cookie
   // and privacy policies. Leave "" to keep the site free of any measurement tool.
   cfAnalyticsToken: "791989b1e69a4e7e98b15353bfbaccae",
+  // consulting-cdo.com uses Cloudflare's *automatic* Web Analytics setup: Cloudflare injects
+  // the beacon itself, so the site must NOT add its own copy (it would be rejected and
+  // duplicate the script). Set to true only if automatic setup is turned off in Cloudflare.
+  cfAnalyticsManualSnippet: false,
 
   // Optional Cloudflare Turnstile anti-spam widget (public site key).
   // If set, TURNSTILE_SECRET must also be set in Cloudflare environment variables.
