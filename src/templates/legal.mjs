@@ -70,8 +70,8 @@ const PRIVACY_UPDATED = { fr: "16 décembre 2026", en: "16 December 2026" };
 const LEGAL_ENTITY = {
   name: "Dhia Ouni de Consulting (nom commercial : CDO Consulting)",
   nameEn: "Dhia Ouni de Consulting (trading as CDO Consulting)",
-  formFr: "Société à responsabilité limitée (SARL) de droit tunisien",
-  formEn: "Limited liability company (SARL) under Tunisian law",
+  formFr: "Société unipersonnelle à responsabilité limitée (SUARL) de droit tunisien",
+  formEn: "Single-member limited liability company (SUARL) under Tunisian law",
   capital: "1 000 TND",
   taxId: "1932923D",
   addressFr: "Résidence Texas, Appartement 1.5, Bloc B, La Nouvelle Soukra, Ariana, Tunisie",

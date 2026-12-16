@@ -518,7 +518,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Un regard d’ingénieur financier sur v
     <dl>
       <div><dt>${fr ? "Dénomination" : "Registered name"}</dt><dd>Dhia Ouni de Consulting</dd></div>
       <div><dt>${fr ? "Nom commercial" : "Trading name"}</dt><dd>CDO Consulting</dd></div>
-      <div><dt>${fr ? "Forme juridique" : "Legal form"}</dt><dd>${fr ? "SARL de droit tunisien" : "SARL (Tunisian limited liability company)"}</dd></div>
+      <div><dt>${fr ? "Forme juridique" : "Legal form"}</dt><dd>${fr ? "SUARL de droit tunisien" : "SUARL (Tunisian single-member limited liability company)"}</dd></div>
       <div><dt>${fr ? "Capital" : "Share capital"}</dt><dd>1 000 TND</dd></div>
       <div><dt>${fr ? "Siège" : "Registered office"}</dt><dd>${E.address.locality}, ${E.address.region}, ${fr ? E.address.country : E.address.countryEn}</dd></div>
     </dl>
