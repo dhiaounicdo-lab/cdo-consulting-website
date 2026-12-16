@@ -45,7 +45,7 @@ export const config = {
   // Logs → Web Analytics → Add a site → "Manage site" (JS snippet token). When set, the
   // build adds the beacon script, allows it in the CSP and declares it in the cookie
   // and privacy policies. Leave "" to keep the site free of any measurement tool.
-  cfAnalyticsToken: "",
+  cfAnalyticsToken: "791989b1e69a4e7e98b15353bfbaccae",
 
   // Optional Cloudflare Turnstile anti-spam widget (public site key).
   // If set, TURNSTILE_SECRET must also be set in Cloudflare environment variables.

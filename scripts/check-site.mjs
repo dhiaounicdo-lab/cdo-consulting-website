@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DIST = fileURLToPath(new URL("../dist", import.meta.url));
-const files = (await readdir(DIST, { recursive: true })).filter(f => f.endsWith(".html"));
+// Normalize Windows separators so page keys match URL paths ("/en/firm/", not "/en\firm\").
+const files = (await readdir(DIST, { recursive: true })).filter(f => f.endsWith(".html")).map(f => f.replaceAll("\\", "/"));
 const pages = {};
 for (const f of files) pages["/" + f.replace(/index\.html$/, "")] = await readFile(join(DIST, f), "utf8");
 const problems = [];
