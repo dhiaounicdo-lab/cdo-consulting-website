@@ -140,162 +140,121 @@ const HOME_FAQ = [
 // =============================================================================
 export function home(lang, v) {
   const t = T(lang); const fr = lang === "fr";
-  const diffs = [
-    ["users", L("Équipes dédiées", "Dedicated teams"), L("Une équipe affectée à votre entreprise et à votre mission.", "A team assigned to your company and engagement.")],
-    ["shield", L("Contrôle à chaque étape", "Checks at every step"), L("Senior, contrôleur, expert financier, puis votre validation.", "Senior, controller, financial expert, then your approval.")],
-    ["clock", L("Aligné sur l’horaire français", "Aligned with French hours"), L("Une équipe disponible quand vous travaillez.", "A team available when you are at work.")],
-    ["lock", L("Confidentialité", "Confidentiality"), L("Accès contrôlés et échanges sécurisés.", "Controlled access and secure exchanges.")],
-    ["workflow", L("Production structurée", "Structured production"), L("Calendriers, check-lists et livrables définis.", "Calendars, checklists and defined deliverables.")],
-    ["message", L("Communication directe", "Direct communication"), L("Un interlocuteur unique, sans intermédiaire.", "A single point of contact, no middlemen.")],
-    ["refresh", L("Engagement flexible", "Flexible engagement"), L("Récurrent, ponctuel ou renfort de période haute.", "Recurring, one-off or peak-period support.")],
-    ["handshake", L("Proposition sur mesure", "Tailored proposal"), L("Étudiée personnellement par l’expert financier.", "Reviewed personally by the financial expert.")],
+  const depts = [
+    ["compta", L("Comptabilité & Fiscalité", "Accounting & Tax"),
+      L("Des comptes à jour chaque mois, des clôtures préparées sans panique, une TVA déclarée à temps.", "Books up to date every month, closings prepared without panic, VAT filed on time.")],
+    ["paie", L("Paie & Social", "Payroll & HR"),
+      L("Des bulletins justes, une DSN cohérente, et des salariés qui ne vous appellent plus pour une erreur.", "Accurate payslips, a consistent DSN, and no more calls from staff about mistakes.")],
+    ["finance", L("Finance & Contrôle de gestion", "Finance & Management Control"),
+      L("Trésorerie, budget, tableaux de bord : les chiffres dont vous avez besoin pour piloter, au moment où vous en avez besoin.", "Cash, budget, dashboards: the figures you need to steer, at the moment you need them.")],
+    ["consulting", L("Consulting & Stratégie", "Consulting & Strategy"),
+      L("Un business plan qui tient la route devant un banquier, et un regard extérieur sur vos projets.", "A business plan that stands up in front of a banker, and an outside view on your projects.")],
   ];
-  const audiences = [
-    ["building", L("TPE et PME", "Small and medium businesses"), L("Externalisez la comptabilité, la paie ou le contrôle de gestion et concentrez-vous sur votre activité, avec des chiffres fiables chaque mois.", "Outsource accounting, payroll or management control and focus on your business, with reliable figures every month."), "compta"],
-    ["briefcase", L("Cabinets d’expertise comptable", "Accounting firms"), L("Renforcez votre capacité de production avec une équipe qui prépare, contrôle et documente les dossiers. Vous gardez la validation et la relation client.", "Increase your production capacity with a team that prepares, checks and documents files. You keep the sign-off and the client relationship."), "compta"],
-    ["compass", L("Dirigeants et entrepreneurs", "Business owners and entrepreneurs"), L("Business plan, prévisions de trésorerie, diagnostic financier : appuyez vos décisions et vos discussions avec les financeurs sur des chiffres solides.", "Business plans, cash forecasts, financial diagnosis: base your decisions and discussions with funders on solid figures."), "consulting"],
+  const pains = [
+    L("Les pièces à relancer, encore, la veille de la clôture.", "Chasing documents, again, the night before the close."),
+    L("La paie bouclée dans l’urgence, en espérant que rien n’a été oublié.", "Payroll finished in a rush, hoping nothing slipped through."),
+    L("Un tableau de bord qui date du trimestre dernier, alors qu’il faut décider aujourd’hui.", "A dashboard from last quarter, when the decision has to be made today."),
   ];
-  const features = [
-    ["compta", L("Comptabilité & Fiscalité", "Accounting & Tax"), L("Des comptes à jour, des clôtures maîtrisées", "Up-to-date books, closings under control")],
-    ["paie", L("Paie & Social", "Payroll & HR"), L("Une paie juste et à l’heure, chaque mois", "Accurate payroll, on time, every month")],
-    ["finance", L("Finance & Contrôle de gestion", "Finance & Management Control"), L("Des indicateurs clairs pour piloter", "Clear indicators to steer your business")],
-    ["consulting", L("Consulting & Stratégie", "Consulting & Strategy"), L("Des projets chiffrés pour décider et convaincre", "Costed projects to decide and convince")],
+  const ways = [
+    [L("Les mêmes personnes, mois après mois.", "The same people, month after month."),
+      L("Une équipe est affectée à votre entreprise. Elle apprend vos habitudes, vos outils et vos échéances : vous n’avez pas à tout réexpliquer à chaque fois.", "A team is assigned to your company. It learns your habits, your tools and your deadlines, so you don’t have to explain everything again each time.")],
+    [L("Quatre regards avant tout envoi.", "Four pairs of eyes before anything goes out."),
+      L("Un senior prépare, un contrôleur vérifie, l’expert financier valide, puis vous approuvez. Rien n’est déposé ni envoyé avant.", "A senior prepares, a controller checks, the financial expert signs off, then you approve. Nothing is filed or sent before that.")],
+    [L("Au rythme de la France, depuis Tunis.", "On French time, from Tunis."),
+      L("Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français, en français ou en anglais, avec des canaux et un calendrier fixés avec vous dès le départ.", "Our team is based in La Nouvelle Soukra, near Tunis. It works French business hours, in French or English, with channels and a calendar agreed with you from day one.")],
   ];
-  const explore = [
-    ["quality", "quality", L("Qualité", "Quality"), L("Comment nous contrôlons chaque livrable", "How we check every deliverable"), L("Production, revue, supervision, validation : le circuit qui sécurise vos chiffres.", "Production, review, supervision, approval: the circuit that secures your figures.")],
-    ["remote", "firm", L("Organisation", "Organisation"), L("Travailler avec une équipe dédiée à distance", "Working with a dedicated remote team"), L("Horaires français, calendrier partagé, interlocuteur unique : notre façon de travailler.", "French hours, shared calendar, single point of contact: how we work.")],
-    ["contact", "request", L("Premier pas", "First step"), L("Préparer votre demande en quelques minutes", "Prepare your request in a few minutes"), L("Sept étapes courtes pour décrire votre besoin et recevoir une proposition sur mesure.", "Seven short steps to describe your needs and receive a tailored proposal.")],
+  const people = [
+    ["compta", L("Les dirigeants de TPE et PME", "Owners of small and medium businesses"),
+      L("qui veulent des chiffres fiables chaque mois, sans monter un service comptable complet.", "who want reliable figures every month without building a full accounting department.")],
+    ["compta", L("Les cabinets d’expertise comptable", "Accounting firms"),
+      L("qui ont besoin de renfort en période haute. Nous préparons, contrôlons et documentons ; vous gardez la validation et la relation client.", "who need extra hands in busy season. We prepare, check and document; you keep the sign-off and the client relationship.")],
+    ["consulting", L("Les entrepreneurs qui préparent un projet", "Entrepreneurs preparing a project"),
+      L("prêt bancaire, levée de fonds, développement : un business plan et des prévisions solides pour décider et convaincre.", "a bank loan, fundraising, expansion: a solid business plan and forecasts to decide and convince.")],
   ];
   const body = `
-<section class="hero hero--home hero--photo" aria-labelledby="hero-title">
-  ${heroBg("hero", lang)}
-  <div class="container hero__home">
-    <div class="hero__copy">
-      <p class="eyebrow eyebrow--gold">${fr ? "Comptabilité · Paie · Finance · Conseil — pour les entreprises françaises" : "Accounting · Payroll · Finance · Advisory — for French businesses"}</p>
-      <h1 id="hero-title">${fr ? "Des chiffres fiables.<br>Des décisions <em>éclairées</em>." : "Reliable figures.<br>Confident <em>decisions</em>."}</h1>
-      <p class="hero__lead">${fr ? "CDO Consulting prend en charge la comptabilité, la paie, le contrôle de gestion et le conseil financier de votre entreprise, avec une équipe dédiée et un contrôle à chaque étape." : "CDO Consulting takes care of your company’s accounting, payroll, management control and financial advisory, with a dedicated team and checks at every step."}</p>
-      <div class="hero__actions">
+<section class="hero hero--home h-hero" aria-labelledby="hero-title">
+  <div class="container h-hero__grid">
+    <div class="h-hero__copy">
+      <h1 id="hero-title">${fr ? "La rigueur d’un service financier.<br>La proximité d’un <em>associé</em>." : "The rigour of a finance department.<br>The closeness of a <em>partner</em>."}</h1>
+      <p class="h-hero__lead">${fr ? "Comptabilité, paie, contrôle de gestion, business plan : nous prenons en charge ce qui vous prend du temps, et nous vous rendons des chiffres sur lesquels vous pouvez compter. Avec une équipe qui connaît votre entreprise et qui vérifie tout avant de vous l’envoyer." : "Accounting, payroll, management control, business plans: we take on what eats up your time and hand you back figures you can rely on. With a team that knows your company and checks everything before sending it to you."}</p>
+      <div class="h-hero__actions">
         <a class="btn btn--gold btn--lg" href="${url("request", lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
-        <a class="btn btn--ghost-light btn--lg" href="${url("services", lang)}">${fr ? "Découvrir nos services" : "Explore our services"}</a>
+        <a class="h-link h-link--light" href="${url("services", lang)}">${fr ? "Voir ce que nous faisons" : "See what we do"}</a>
       </div>
+      <p class="h-hero__for">${fr ? "Pour les TPE, PME et cabinets comptables en France · en français ou en anglais" : "For small businesses, SMEs and accounting firms in France · in French or English"}</p>
     </div>
-    <ul class="hero-feature" aria-label="${fr ? "Nos départements" : "Our departments"}">${features.map(([id, k, v2]) => `<li><a href="${url("svc-" + id, lang)}"><span class="hero-feature__k">${t(k)}</span><span class="hero-feature__v">${t(v2)}</span>${icon("arrowRight")}</a></li>`).join("")}</ul>
+    <aside class="h-note" aria-label="${fr ? "Un mot de Dhia Ouni" : "A word from Dhia Ouni"}">
+      <p class="h-note__kicker">${fr ? "Un mot avant de commencer" : "A word before we start"}</p>
+      <p class="h-note__text">${fr ? "« Quand vous confiez vos chiffres à quelqu’un, vous lui confiez un peu de votre entreprise. Chez CDO Consulting, chaque dossier est suivi par des personnes qui le connaissent, et rien ne vous est envoyé sans avoir été vérifié. Écrivez-nous : je vous recontacte personnellement. »" : "“When you hand your figures to someone, you hand them a piece of your company. At CDO Consulting, every file is followed by people who know it, and nothing reaches you without being checked. Write to us: I will get back to you personally.”"}</p>
+      <p class="h-note__sign"><span class="h-note__name">Dhia Ouni</span><span class="h-note__role">${fr ? "Expert financier, gérant de CDO Consulting" : "Financial expert, managing director of CDO Consulting"}</span></p>
+    </aside>
   </div>
 </section>
 
-${(() => {
-  const words = fr
-    ? ["Clôtures PCG & IFRS", "Tenue comptable", "Déclarations de TVA", "Fichier FEC", "Fiches de paie", "DSN", "Tableaux de bord", "SIG & analyse par ratios", "Budget & trésorerie", "Business plan", "Diagnostic financier"]
-    : ["French GAAP & IFRS closings", "Bookkeeping", "VAT returns", "FEC file", "Payslips", "DSN filings", "Dashboards", "SIG & ratio analysis", "Budget & cash", "Business plans", "Financial diagnosis"];
-  const list = hidden => `<ul class="ticker__list"${hidden ? ' aria-hidden="true"' : ""}>${words.map(w => `<li>${w}</li>`).join("")}</ul>`;
-  return `<section class="ticker" aria-label="${fr ? "Nos domaines d’expertise" : "Our areas of expertise"}"><div class="ticker__track">${list(false)}${list(true)}</div></section>`;
-})()}
-
-<section class="section section--white statement" aria-labelledby="home-statement">
-  <div class="container statement__grid">
-    <div class="reveal">
-      <p class="eyebrow">${fr ? "Notre conviction" : "Our conviction"}</p>
-      <h2 id="home-statement" class="statement__title">${fr ? "Externaliser vos fonctions financières, <span>sans jamais en perdre la maîtrise.</span>" : "Outsource your finance functions, <span>without ever losing control.</span>"}</h2>
-    </div>
-    <div class="statement__body reveal">
-      <p>${fr ? "Chaque entreprise mérite une fonction financière solide : des comptes justes, une paie sans erreur, des indicateurs à jour et un regard expert sur ses projets. CDO Consulting réunit ces compétences au sein d’une même organisation, pour vous offrir la rigueur d’un service financier complet et la souplesse d’un partenaire externe." : "Every company deserves a strong finance function: accurate books, error-free payroll, up-to-date indicators and an expert view on its projects. CDO Consulting brings these skills together in one organisation, giving you the rigour of a complete finance department with the flexibility of an external partner."}</p>
-      <ul class="statement__facts">
-        <li><strong>4</strong><span>${fr ? "départements complémentaires" : "complementary departments"}</span></li>
-        <li><strong>4</strong><span>${fr ? "étapes de contrôle avant tout envoi" : "control steps before anything is sent"}</span></li>
-        <li><strong>1</strong><span>${fr ? "interlocuteur unique" : "single point of contact"}</span></li>
-        <li><strong>FR · EN</strong><span>${fr ? "échanges en français ou en anglais" : "work in French or English"}</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section section--light" aria-labelledby="home-services">
-  <div class="container">
-    ${sectionHead(fr ? "Nos départements" : "Our departments", fr ? "Quatre métiers, un seul interlocuteur" : "Four disciplines, one point of contact", fr ? "Comptabilité, paie, finance et conseil : choisissez les départements dont vous avez besoin. Chacun dispose de son équipe et applique la même règle de contrôle." : "Accounting, payroll, finance and consulting: choose the departments you need. Each has its own team and applies the same control rule.", "", "home-services")}
-    ${serviceCards(lang)}
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="home-team">
-  <div class="container feature-split">
-    <figure class="feature-split__media reveal">${photo("firm", lang, { sizes: "(max-width: 899px) 100vw, 50vw" })}
-      <figcaption>${fr ? "Une équipe dédiée, organisée autour de votre entreprise" : "A dedicated team, organised around your company"}</figcaption></figure>
-    <div class="feature-split__copy">
-      ${sectionHead(fr ? "Le modèle d’équipe dédiée" : "The dedicated team model", fr ? "Une équipe qui connaît votre entreprise" : "A team that knows your business", fr ? "Votre équipe est composée selon votre activité, vos volumes et les services retenus. Dans chaque département, un senior réalise la mission et un contrôleur vérifie chaque livrable, sous la supervision de l’expert financier." : "Your team is built around your business, your volumes and the services you choose. In each department, a senior carries out the work and a controller checks every deliverable, supervised by the financial expert.", "", "home-team")}
-      <ul class="checklist">
-        <li>${icon("check")} ${fr ? "Les mêmes interlocuteurs, mois après mois" : "The same people, month after month"}</li>
-        <li>${icon("check")} ${fr ? "Un calendrier de production partagé dès le démarrage" : "A production calendar shared from day one"}</li>
-        <li>${icon("check")} ${fr ? "Une montée en charge possible lors de vos périodes hautes" : "Extra capacity available during your peak periods"}</li>
-      </ul>
-      <a class="btn btn--primary" href="${url("firm", lang)}#equipe-dediee">${fr ? "Découvrir notre organisation" : "Discover our organisation"} ${icon("arrowRight")}</a>
-    </div>
-  </div>
-</section>
-
-<section class="section section--navy section--pattern" aria-labelledby="home-why">
-  <div class="container">
-    ${sectionHead(fr ? "Pourquoi CDO Consulting" : "Why CDO Consulting", fr ? "Une organisation pensée pour la fiabilité" : "An organisation built for reliability", fr ? "Externaliser ne doit pas signifier perdre le contrôle. Notre organisation repose sur des rôles clairs, des calendriers partagés et une validation à chaque étape." : "Outsourcing should not mean losing control. Our organisation relies on clear roles, shared calendars and sign-off at every step.", "section-head--light", "home-why")}
-    <ul class="diff-grid">${diffs.map(([i, a, b], n) => `<li class="diff reveal" style="--i:${n}"><span class="diff__icon">${icon(i)}</span><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join("")}</ul>
-  </div>
-</section>
-
-<section class="section section--warm" aria-labelledby="home-steps">
-  <div class="container split split--team">
-    <div class="split__aside">
-      ${sectionHead(fr ? "Démarrage" : "Getting started", fr ? "De votre premier message à votre équipe opérationnelle" : "From your first message to your team at work", fr ? "Un démarrage structuré, en huit étapes, pour que votre équipe soit opérationnelle rapidement et sans mauvaise surprise." : "A structured start, in eight steps, so your team is up and running quickly with no surprises.", "", "home-steps")}
-      <a class="btn btn--primary" href="${url("request", lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
-    </div>
-    ${teamTimeline(lang)}
-  </div>
-</section>
-
-<section class="section section--blue" aria-labelledby="home-quality">
-  <div class="container">
-    ${sectionHead(fr ? "Qualité" : "Quality", fr ? "Un contrôle à chaque étape" : "Checks at every step", fr ? "Rien n’est déposé ni envoyé sans ces quatre étapes. La signature de l’expert financier est la même pour les quatre départements." : "Nothing is filed or sent without these four steps. The financial expert’s signature is the same for all four departments.", "section-head--light section-head--center", "home-quality")}
-    ${qualityPipeline(lang)}
-    <p class="center mt-l"><a class="link-arrow link-arrow--light" href="${url("quality", lang)}">${fr ? "Qualité et confidentialité en détail" : "Quality and confidentiality in detail"} ${icon("arrowRight")}</a></p>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="home-audience">
-  <div class="container">
-    ${sectionHead(fr ? "Pour qui" : "Who we work with", fr ? "Un accompagnement adapté à votre situation" : "Support adapted to your situation", "", "", "home-audience")}
-    <ul class="audience">${audiences.map(([i, a, b, s], n) => `<li class="audience__card reveal" style="--i:${n}"><span class="audience__icon">${icon(i)}</span><h3>${t(a)}</h3><p>${t(b)}</p>
-      <a class="link-arrow" href="${url("request", lang)}?service=${s}">${fr ? "Discuter de votre besoin" : "Discuss your needs"} ${icon("arrowRight")}</a></li>`).join("")}</ul>
-  </div>
-</section>
-
-<section class="section section--navy" aria-labelledby="home-remote">
-  <div class="container split split--center">
-    <div class="duo reveal">
-      <figure class="duo__item">${photo("tunis", lang, { sizes: "(max-width: 899px) 50vw, 25vw" })}<figcaption><strong>Tunis</strong>${fr ? "Votre équipe dédiée" : "Your dedicated team"}</figcaption></figure>
-      <span class="duo__link" aria-hidden="true">${icon("arrowRight")}</span>
-      <figure class="duo__item">${photo("paris", lang, { sizes: "(max-width: 899px) 50vw, 25vw" })}<figcaption><strong>France</strong>${fr ? "Votre entreprise" : "Your company"}</figcaption></figure>
-    </div>
+<section class="h-section h-pains" aria-labelledby="home-pains">
+  <div class="container h-pains__grid">
+    <h2 id="home-pains" class="h-pains__title">${fr ? "Vous n’avez pas créé votre entreprise pour courir après des justificatifs." : "You didn’t start your business to chase receipts."}</h2>
     <div>
-      ${sectionHead(fr ? "Collaboration à distance" : "Remote collaboration", fr ? "Depuis Tunis, au rythme de votre entreprise" : "From Tunis, at your company’s pace", fr ? "Notre équipe accompagne les entreprises françaises à distance, avec la même rigueur et la même disponibilité qu’une équipe interne." : "Our team supports French businesses remotely, with the same rigour and availability as an in-house team.", "section-head--light", "home-remote")}
-      <ul class="checklist checklist--light">
-        <li>${icon("check")} ${fr ? "Horaires de travail alignés sur la France" : "Working hours aligned with France"}</li>
-        <li>${icon("check")} ${fr ? "Échanges en français, canaux et calendrier convenus à l’avance" : "Work in French, with channels and calendar agreed in advance"}</li>
-        <li>${icon("check")} ${fr ? "Accès dédiés et limités à votre mission" : "Dedicated access limited to your engagement"}</li>
-        <li>${icon("check")} ${fr ? "Déplacements de l’expert financier en France selon les besoins de la mission" : "Visits by the financial expert to France as the engagement requires"}</li>
-      </ul>
+      <ul class="h-pains__list">${pains.map(p => `<li>${t(p)}</li>`).join("")}</ul>
+      <p class="h-pains__answer">${fr ? "C’est exactement ce que nous reprenons en main. Pas avec un logiciel de plus : avec des personnes, une méthode, et un calendrier que vous connaissez à l’avance." : "That is exactly what we take back in hand. Not with yet another piece of software: with people, a method, and a calendar you know in advance."}</p>
     </div>
   </div>
 </section>
 
-<section class="section section--light" aria-labelledby="home-explore">
+<section class="h-section h-depts" aria-labelledby="home-services">
   <div class="container">
-    ${sectionHead(fr ? "À explorer" : "Explore", fr ? "Mieux nous connaître" : "Get to know us", "", "", "home-explore")}
-    <ul class="explore">${explore.map(([ph, key, k, h, d], n) => `<li class="explore__card reveal" style="--i:${n}"><a href="${url(key, lang)}">
-      <span class="explore__media">${photo(ph, lang, { sizes: "(max-width: 899px) 100vw, 33vw", decorative: true })}</span>
-      <span class="explore__body"><span class="explore__k">${t(k)}</span><span class="explore__h">${t(h)}</span><span class="explore__d">${t(d)}</span><span class="link-arrow">${fr ? "Lire la suite" : "Read more"} ${icon("arrowRight")}</span></span>
-    </a></li>`).join("")}</ul>
+    <div class="h-head">
+      <h2 id="home-services">${fr ? "Ce que nous prenons en charge" : "What we take off your plate"}</h2>
+      <p>${fr ? "Un département ou les quatre : c’est vous qui choisissez. Ils partagent le même interlocuteur et la même règle de contrôle." : "One department or all four: it’s your choice. They share the same point of contact and the same control rule."}</p>
+    </div>
+    <ol class="h-depts__list">${depts.map(([id, name, d], n) => `<li class="h-dept">
+      <span class="h-dept__num" aria-hidden="true">${n + 1}.</span>
+      <h3 class="h-dept__name"><a href="${url("svc-" + id, lang)}">${t(name)}</a></h3>
+      <p class="h-dept__text">${t(d)}</p>
+      <span class="h-dept__go" aria-hidden="true">${icon("arrowRight")}</span>
+    </li>`).join("")}</ol>
+  </div>
+</section>
+
+<section class="h-section h-ways" aria-labelledby="home-team">
+  <div class="container h-ways__grid">
+    <figure class="h-ways__media">${photo("firm", lang, { sizes: "(max-width: 899px) 100vw, 45vw" })}
+      <figcaption>${fr ? "Une équipe organisée autour de votre entreprise, pas autour d’un ticket." : "A team organised around your company, not around a ticket."}</figcaption></figure>
+    <div class="h-ways__copy">
+      <h2 id="home-team">${fr ? "Comment nous travaillons, sans jargon" : "How we work, in plain words"}</h2>
+      <div class="h-ways__list">${ways.map(([h, d]) => `<div class="h-way"><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join("")}</div>
+      <p class="h-ways__links"><a class="h-link" href="${url("firm", lang)}#equipe-dediee">${fr ? "Notre organisation" : "Our organisation"}</a><a class="h-link" href="${url("quality", lang)}">${fr ? "Notre contrôle qualité" : "Our quality control"}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="h-section h-people" aria-labelledby="home-audience">
+  <div class="container">
+    <div class="h-head">
+      <h2 id="home-audience">${fr ? "Avec qui nous travaillons" : "Who we work with"}</h2>
+    </div>
+    <ul class="h-people__list">${people.map(([s, a, b]) => `<li class="h-person">
+      <p><strong>${t(a)}</strong> ${t(b)}</p>
+      <a class="h-link" href="${url("request", lang)}?service=${s}">${fr ? "Parler de votre situation" : "Talk about your situation"}</a>
+    </li>`).join("")}</ul>
+  </div>
+</section>
+
+<section class="h-section h-bridge" aria-labelledby="home-remote">
+  <div class="container h-bridge__grid">
+    <div class="h-bridge__photos">
+      <figure>${photo("tunis", lang, { sizes: "(max-width: 899px) 50vw, 25vw" })}<figcaption>${fr ? "Tunis — votre équipe" : "Tunis — your team"}</figcaption></figure>
+      <figure>${photo("paris", lang, { sizes: "(max-width: 899px) 50vw, 25vw" })}<figcaption>${fr ? "France — votre entreprise" : "France — your company"}</figcaption></figure>
+    </div>
+    <div class="h-bridge__copy">
+      <h2 id="home-remote">${fr ? "Deux rives, un même calendrier" : "Two shores, one calendar"}</h2>
+      <p>${fr ? "Travailler à distance ne veut pas dire travailler loin de vous. Nos horaires suivent les vôtres, les échanges se font par les canaux que vous choisissez, et les accès à vos outils sont limités à votre mission. Selon les besoins, l’expert financier se déplace dans vos locaux en France." : "Working remotely doesn’t mean working far from you. Our hours follow yours, we talk through the channels you choose, and access to your tools is limited to your engagement. When needed, the financial expert visits your premises in France."}</p>
+    </div>
   </div>
 </section>
 
 <section class="section section--white" aria-labelledby="home-position">
-  <div class="container position-note reveal">
+  <div class="container position-note">
     <span class="position-note__icon">${icon("scale")}</span>
     <div>
       <h2 id="home-position">${fr ? "Notre positionnement, en toute transparence" : "Our positioning, transparently"}</h2>
@@ -306,7 +265,7 @@ ${(() => {
 
 <section class="section section--light" aria-labelledby="home-faq">
   <div class="container narrow">
-    ${sectionHead(fr ? "Questions fréquentes" : "Frequently asked questions", fr ? "Vos questions, nos réponses" : "Your questions answered", "", "section-head--center", "home-faq")}
+    ${sectionHead("", fr ? "Les questions qu’on nous pose souvent" : "Questions we are often asked", "", "section-head--center", "home-faq")}
     ${faq(lang, HOME_FAQ)}
   </div>
 </section>
