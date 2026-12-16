@@ -184,6 +184,7 @@ function footer(lang) {
         <li>${icon("pin")}<span>${c.address.locality}, ${c.address.region}, ${fr ? c.address.country : c.address.countryEn}</span></li>
       </ul>
       <a class="link-arrow link-arrow--light site-footer__cta" href="${contactUrl(lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
+      ${config.social.linkedin ? `<a class="btn btn--li btn--sm site-footer__li" href="${config.social.linkedin}" target="_blank" rel="noopener noreferrer" data-track="social_linkedin">${icon("linkedin")} ${fr ? "Suivez-nous sur LinkedIn" : "Follow us on LinkedIn"}</a>` : ""}
     </div>
   </div>
   <div class="container site-footer__bottom">

@@ -87,7 +87,7 @@ function personCard(lang, service) {
         <div><p class="i-person__name">Dhia Ouni</p><p class="i-person__role">${fr ? "Expert financier · Gérant" : "Financial expert · Managing director"}</p><p class="i-person__meta">${fr ? "Certifié RGPD · La Nouvelle Soukra, Tunisie" : "GDPR certified · La Nouvelle Soukra, Tunisia"}</p></div></div>
       <p>${fr ? "Il lit chaque demande, vous rappelle pour comprendre votre situation et définit avec vous le périmètre de la mission." : "He reads every request, calls you back to understand your situation and defines the scope of the engagement with you."}</p>
       <a class="btn btn--primary btn--block" href="${contactUrl(lang, service)}">${fr ? "Envoyer un message" : "Send a message"} ${icon("arrowRight")}</a>
-      ${config.social.linkedin ? `<a class="i-person__li" href="${config.social.linkedin}" target="_blank" rel="noopener noreferrer" data-track="social_linkedin">${icon("linkedin")} ${fr ? "Suivre CDO Consulting sur LinkedIn" : "Follow CDO Consulting on LinkedIn"}</a>` : ""}
+      ${config.social.linkedin ? `<a class="btn btn--li btn--block" href="${config.social.linkedin}" target="_blank" rel="noopener noreferrer" data-track="social_linkedin">${icon("linkedin")} ${fr ? "Suivre CDO Consulting sur LinkedIn" : "Follow CDO Consulting on LinkedIn"}</a>` : ""}
     </aside>`;
 }
 
