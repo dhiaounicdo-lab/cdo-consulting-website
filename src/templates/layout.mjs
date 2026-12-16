@@ -74,6 +74,18 @@ export function socialLinks(lang, cls = "") {
   }).join("")}</ul>`;
 }
 
+// Brand-coloured follow buttons for every configured account (contact card, footer).
+export function socialButtons(lang, cls = "") {
+  const fr = lang === "fr";
+  const items = [
+    ["linkedin", "LinkedIn", fr ? "Suivez-nous sur LinkedIn" : "Follow us on LinkedIn"],
+    ["facebook", "Facebook", fr ? "Suivez-nous sur Facebook" : "Follow us on Facebook"],
+    ["instagram", "Instagram", fr ? "Suivez-nous sur Instagram" : "Follow us on Instagram"],
+  ].filter(([k]) => config.social[k]);
+  if (!items.length) return "";
+  return `<div class="soc-btns ${cls}">${items.map(([k, n, label]) => `<a class="btn btn--sm btn--${k}" href="${esc(config.social[k])}" target="_blank" rel="noopener noreferrer" aria-label="${label} (${fr ? "nouvel onglet" : "new tab"})" data-track="social_${k}">${icon(k)} <span class="soc-btns__long">${label}</span><span class="soc-btns__short">${n}</span></a>`).join("")}</div>`;
+}
+
 export function waLink(text) {
   return `https://wa.me/${config.contact.whatsapp}${text ? "?text=" + encodeURIComponent(text) : ""}`;
 }
@@ -184,7 +196,7 @@ function footer(lang) {
         <li>${icon("pin")}<span>${c.address.locality}, ${c.address.region}, ${fr ? c.address.country : c.address.countryEn}</span></li>
       </ul>
       <a class="link-arrow link-arrow--light site-footer__cta" href="${contactUrl(lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
-      ${config.social.linkedin ? `<a class="btn btn--li btn--sm site-footer__li" href="${config.social.linkedin}" target="_blank" rel="noopener noreferrer" data-track="social_linkedin">${icon("linkedin")} ${fr ? "Suivez-nous sur LinkedIn" : "Follow us on LinkedIn"}</a>` : ""}
+      ${socialButtons(lang, "soc-btns--footer")}
     </div>
   </div>
   <div class="container site-footer__bottom">

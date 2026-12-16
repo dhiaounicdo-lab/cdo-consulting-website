@@ -1874,7 +1874,18 @@ h1 { font-weight: 800; letter-spacing: -.03em; }
   .i-facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .i-card a, .i-card__media img, .i-tile { transition: none !important; transform: none !important; } }
-.btn--li { background: #0A66C2; --b: #0A66C2; color: #fff; margin-top: 10px; }
-.btn--li:hover { background: #004182; --b: #004182; color: #fff; }
-.btn--li .ic { width: 1.15em; height: 1.15em; }
-.site-footer__li { display: flex; width: max-content; margin-top: 16px; }
+.soc-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.soc-btns .btn { color: #fff; justify-content: center; }
+.soc-btns .btn .ic { width: 1.15em; height: 1.15em; }
+.soc-btns__short { display: none; }
+.btn--linkedin { background: #0A66C2; --b: #0A66C2; }
+.btn--linkedin:hover { background: #004182; --b: #004182; }
+.btn--facebook { background: #1877F2; --b: #1877F2; }
+.btn--facebook:hover { background: #0B5FCC; --b: #0B5FCC; }
+.btn--instagram { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF); --b: transparent; }
+.btn--instagram:hover { background: linear-gradient(45deg, #D9731F, #C01F68 50%, #6C2A94); }
+.soc-btns--card { display: grid; grid-template-columns: 1fr 1fr; }
+.soc-btns--card .btn:first-child { grid-column: 1 / -1; }
+.soc-btns--card .btn:not(:first-child) .soc-btns__long { display: none; }
+.soc-btns--card .btn:not(:first-child) .soc-btns__short { display: inline; }
+.soc-btns--footer { align-items: flex-start; margin-top: 18px; }
