@@ -318,7 +318,7 @@ export function ctaBand(lang, opts = {}) {
   const t = T(lang);
   const fr = lang === "fr";
   const title = opts.title || (fr ? "Parlons de votre projet" : "Let’s talk about your project");
-  const text = opts.text || (fr ? "Décrivez votre situation en quelques lignes. Dhia Ouni, ingénieur financier, étudie personnellement chaque demande et vous propose un premier échange." : "Describe your situation in a few lines. Dhia Ouni, financial engineer, personally reviews every request and suggests a first conversation.");
+  const text = opts.text || (fr ? "Décrivez votre situation en quelques lignes. Dhia Ouni, expert financier, étudie personnellement chaque demande et vous propose un premier échange." : "Describe your situation in a few lines. Dhia Ouni, financial expert, personally reviews every request and suggests a first conversation.");
   return `<section class="cta-band" aria-labelledby="cta-${opts.id || "band"}">
   <div class="container cta-band__inner">
     <div>

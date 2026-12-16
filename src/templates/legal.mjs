@@ -38,7 +38,7 @@ export function legalPage(lang, v) {
       <ul><li>Forme juridique : ${LEGAL_ENTITY.formFr}</li><li>Capital social : ${LEGAL_ENTITY.capital}</li><li>Siège social : ${LEGAL_ENTITY.addressFr}</li>
       <li>Matricule fiscal : ${LEGAL_ENTITY.taxId}</li>
       <li>Email : <a href="mailto:${c.email}">${c.email}</a></li><li>Téléphone et WhatsApp : ${c.phoneDisplay}</li></ul>`],
-    ["Directeur de la publication", `<p>Dhia Ouni, ingénieur financier, gérant.</p>`],
+    ["Directeur de la publication", `<p>Dhia Ouni, expert financier, gérant.</p>`],
     ["Hébergement", `<p>Le site est hébergé par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis — <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">cloudflare.com</a> (service Cloudflare Workers).</p>`],
     ["Nature de l’activité", `<p>CDO Consulting est un cabinet d’expertise financière, de conseil et d’externalisation des fonctions support. Le terme « expertise financière » désigne ici des missions de conseil et d’analyse : CDO Consulting n’est pas une société d’expertise comptable inscrite au tableau de l’Ordre des experts-comptables en France Les travaux comptables qu’elle réalise (saisie, préparation des déclarations de TVA et des états financiers) sont revus et validés par l’expert-comptable du client, qui en conserve la responsabilité professionnelle ; les comptes sont arrêtés par la direction du client. CDO Consulting ne réalise ni la certification des comptes ni de conseil juridique.</p>`],
     ["Propriété intellectuelle", `<p>L’ensemble des contenus du site (textes, logo, illustrations, mise en page) est la propriété de CDO Consulting, sauf mention contraire. Toute reproduction sans autorisation préalable est interdite.</p>`],
@@ -51,7 +51,7 @@ export function legalPage(lang, v) {
       <ul><li>Legal form: ${LEGAL_ENTITY.formEn}</li><li>Share capital: ${LEGAL_ENTITY.capital}</li><li>Registered office: ${LEGAL_ENTITY.addressEn}</li>
       <li>Tax identification number (matricule fiscal): ${LEGAL_ENTITY.taxId}</li>
       <li>Email: <a href="mailto:${c.email}">${c.email}</a></li><li>Phone and WhatsApp: ${c.phoneDisplay}</li></ul>`],
-    ["Publication director", `<p>Dhia Ouni, financial engineer, managing director.</p>`],
+    ["Publication director", `<p>Dhia Ouni, financial expert, managing director.</p>`],
     ["Hosting", `<p>The website is hosted by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA — <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">cloudflare.com</a> (Cloudflare Workers service).</p>`],
     ["Nature of the business", `<p>CDO Consulting is a financial expertise, consulting and support-function outsourcing firm. “Financial expertise” here refers to advisory and analysis work: CDO Consulting is not a chartered accounting firm registered with the French Ordre des experts-comptables The accounting work it carries out (entries, VAT return and financial statement preparation) is reviewed and validated by the client’s chartered accountant, who keeps professional responsibility for it; the accounts are approved by the client’s management. CDO Consulting does not audit accounts or give legal advice.</p>`],
     ["Intellectual property", `<p>All content on this site (text, logo, illustrations, layout) is the property of CDO Consulting unless stated otherwise. Any reproduction without prior permission is prohibited.</p>`],
