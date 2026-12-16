@@ -16,9 +16,8 @@ function photo(slot, lang, { cls = "", sizes = "100vw", eager = false, decorativ
   return `<img class="photo ${cls}" src="${base}-1080.webp" srcset="${base}-640.webp 640w, ${base}-1080.webp 1080w, ${base}-1600.webp 1600w, ${base}-2000.webp 2000w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${alt}" loading="${eager ? "eager" : "lazy"}"${eager ? ' fetchpriority="high"' : ""} decoding="${eager ? "sync" : "async"}" style="object-position:${p.pos}">`;
 }
 // Hero background: the photo when available, otherwise the original navy gradient.
-const heroBg = (slot, lang) => hasPhoto(slot)
-  ? `<div class="hero__bg hero__bg--photo" aria-hidden="true">${photo(slot, lang, { eager: true, decorative: true })}</div>`
-  : `<div class="hero__bg" aria-hidden="true"></div>`;
+// Plain navy hero on every page (no stock photo behind the title): calmer, more personal.
+const heroBg = () => `<div class="hero__bg" aria-hidden="true"></div>`;
 
 // ----------------------------------------------------------------------------
 const EN_SVG = [["Balance équilibrée", "Balanced trial balance"], ["Rapprochement", "Reconciliation"], ["TVA · IS · Liasse", "VAT · CIT · Return"],
@@ -289,7 +288,6 @@ export function servicesPage(lang, v) {
   <article class="svc-row ${n % 2 ? "svc-row--rev" : ""} reveal" aria-labelledby="row-${s.id}">
     ${hasPhoto(s.id) ? `<div class="svc-row__visual svc-row__visual--photo">${photo(s.id, lang, { sizes: "(max-width: 899px) 100vw, 50vw" })}</div>` : `<div class="svc-row__visual">${illus(s.illus, lang, (fr ? "Illustration : " : "Illustration: ") + t(s.name))}</div>`}
     <div class="svc-row__copy">
-      <p class="eyebrow">${fr ? "Département" : "Department"} 0${n + 1}</p>
       <h2 id="row-${s.id}">${t(s.name)}</h2>
       <p class="lead">${t(s.heroLead)}</p>
       <ul class="checklist">${s.categories.slice(0, 4).map(c => `<li>${icon("check")} ${t(c.t)}</li>`).join("")}</ul>
@@ -305,15 +303,15 @@ export function servicesPage(lang, v) {
     ["layers", L("Renfort de production", "Production support"), L("Une capacité supplémentaire pour les cabinets ou les directions financières en période haute.", "Extra capacity for accounting firms or finance teams in peak periods.")],
   ];
   const body = `
-<section class="hero ${hasPhoto("texture") ? "hero--photo " : ""}hero--page" aria-labelledby="page-title">
+<section class="hero hero--page" aria-labelledby="page-title">
   ${heroBg("texture", lang)}
   <div class="container">
     ${breadcrumbs(lang, crumbs)}
     <div class="hero__page-grid">
-      <div><p class="eyebrow eyebrow--gold">${fr ? "Nos services" : "Our services"}</p>
-      <h1 id="page-title">${fr ? "Comptabilité, paie, finance et conseil, sous une même signature" : "Accounting, payroll, finance and consulting under one signature"}</h1>
-      <p class="hero__lead">${fr ? "Quatre départements complémentaires, chacun avec son équipe, et une règle commune : chaque livrable est réalisé, contrôlé, confirmé par l’expert financier puis validé par vous." : "Four complementary departments, each with its own team, and one shared rule: every deliverable is produced, checked, confirmed by the financial expert and then approved by you."}</p></div>
-      <nav class="jump" aria-label="${fr ? "Accès direct aux départements" : "Jump to department"}">${services.map(s => `<a href="${url("svc-" + s.id, lang)}">${icon(s.icon)}<span>${t(s.name)}</span>${icon("arrowRight")}</a>`).join("")}</nav>
+      <div>
+      <h1 id="page-title">${fr ? "Quatre métiers, et une équipe qui connaît votre entreprise" : "Four disciplines, and a team that knows your company"}</h1>
+      <p class="hero__lead">${fr ? "Comptabilité, paie, finance, conseil : prenez ce dont vous avez besoin, rien de plus. Chaque département a ses propres personnes, et partout la même règle : on prépare, on vérifie, l’expert financier valide, puis vous approuvez." : "Accounting, payroll, finance, advisory: take what you need, nothing more. Each department has its own people, and everywhere the same rule: we prepare, we check, the financial expert signs off, then you approve."}</p></div>
+      <nav class="jump" aria-label="${fr ? "Accès direct aux départements" : "Jump to department"}">${services.map(s => `<a href="${url("svc-" + s.id, lang)}"><span>${t(s.name)}</span>${icon("arrowRight")}</a>`).join("")}</nav>
     </div>
   </div>
 </section>
@@ -326,7 +324,7 @@ export function servicesPage(lang, v) {
 </section>
 <section class="section section--warm" aria-labelledby="modes">
   <div class="container">
-    ${sectionHead(fr ? "Modes d’intervention" : "Engagement models", fr ? "Un engagement adapté à votre besoin" : "An engagement that fits your needs", "", "section-head--center", "modes")}
+    ${sectionHead(fr ? "Modes d’intervention" : "Engagement models", fr ? "Au mois, au projet, ou en renfort" : "Monthly, by project, or as extra hands", "", "section-head--center", "modes")}
     <ul class="mode-grid">${modes.map(([i, a, b], n) => `<li class="mode reveal" style="--i:${n}"><span class="mode__icon">${icon(i)}</span><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join("")}</ul>
   </div>
 </section>
@@ -432,7 +430,7 @@ export function servicePage(lang, s, v) {
 
   const sProblems = `<section class="section section--navy section--pattern" aria-labelledby="pb-${s.id}">
   <div class="container">
-    ${sectionHead(fr ? "Vos enjeux" : "Your challenges", fr ? "Les situations que nous vous aidons à résoudre" : "Situations we help you resolve", "", "section-head--light", "pb-" + s.id)}
+    ${sectionHead(fr ? "Vos enjeux" : "Your challenges", fr ? "Vous vous reconnaîtrez peut-être ici" : "You may recognise yourself here", "", "section-head--light", "pb-" + s.id)}
     <ul class="problems">${s.problems.map((p, n) => `<li class="problem reveal" style="--i:${n}"><span class="problem__icon">${icon(p.icon)}</span><h3>${t(p.t)}</h3><p>${t(p.d)}</p></li>`).join("")}</ul>
   </div>
 </section>`;
@@ -456,7 +454,7 @@ export function servicePage(lang, s, v) {
   const sDocs = `<section class="section section--warm" aria-labelledby="docs-${s.id}">
   <div class="container split split--docs">
     <div>
-      ${sectionHead(fr ? "Ce dont nous avons besoin" : "What we need from you", fr ? "Documents et informations à transmettre" : "Documents and information to provide", fr ? "La liste précise est établie lors du cadrage, selon votre activité et le périmètre retenu." : "The exact list is drawn up during scoping, depending on your business and the agreed scope.", "", "docs-" + s.id)}
+      ${sectionHead(fr ? "Ce dont nous avons besoin" : "What we need from you", fr ? "Ce que nous vous demanderons" : "What we will ask you for", fr ? "La liste précise est établie lors du cadrage, selon votre activité et le périmètre retenu." : "The exact list is drawn up during scoping, depending on your business and the agreed scope.", "", "docs-" + s.id)}
       <ul class="doc-list">${s.documents.map(d => `<li>${icon("doc")}<span>${t(d)}</span></li>`).join("")}</ul>
     </div>
     <div class="freq reveal">
@@ -477,7 +475,7 @@ export function servicePage(lang, s, v) {
   const sTeam = `<section class="section section--light" aria-labelledby="team-${s.id}">
   <div class="container split split--center">
     <div>
-      ${sectionHead(fr ? "Équipe dédiée" : "Dedicated team", fr ? "Votre équipe pour ce département" : "Your team for this department", fr ? "Une équipe est affectée à votre entreprise et à votre mission. Sa composition dépend de votre volume, de la complexité et du niveau d’accompagnement attendu." : "A team is assigned to your company and engagement. Its composition depends on your volume, complexity and expected level of support.", "", "team-" + s.id)}
+      ${sectionHead(fr ? "Équipe dédiée" : "Dedicated team", fr ? "Les personnes qui s’occupent de votre dossier" : "The people looking after your file", fr ? "Une équipe est affectée à votre entreprise et à votre mission. Sa composition dépend de votre volume, de la complexité et du niveau d’accompagnement attendu." : "A team is assigned to your company and engagement. Its composition depends on your volume, complexity and expected level of support.", "", "team-" + s.id)}
       <ul class="roles">
         <li class="reveal"><span class="roles__icon">${icon("workflow")}</span><div><h3>${fr ? "Le senior" : "The senior"}</h3><p>${fr ? "Réalise la mission au quotidien et reste votre interlocuteur opérationnel." : "Carries out the work day to day and is your operational contact."}</p></div></li>
         <li class="reveal"><span class="roles__icon">${icon("eye")}</span><div><h3>${fr ? "Le contrôleur" : "The controller"}</h3><p>${fr ? "Contrôle chaque livrable avant transmission." : "Checks every deliverable before it is sent."}</p></div></li>
@@ -536,13 +534,12 @@ export function servicePage(lang, s, v) {
   }[s.id];
 
   const body = `
-<section class="hero ${hasPhoto(s.id) ? "hero--photo " : ""}hero--service hero--${s.id}" aria-labelledby="page-title">
+<section class="hero hero--service hero--${s.id}" aria-labelledby="page-title">
   ${heroBg(s.id, lang)}
   <div class="container">
     ${breadcrumbs(lang, crumbs)}
     <div class="hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow eyebrow--gold"><span class="hero__badge">${icon(s.icon)}</span> ${fr ? "Département" : "Department"} 0${idx} · ${name}</p>
         <h1 id="page-title">${t(s.heroTitle)}</h1>
         <p class="hero__lead">${t(s.heroLead)}</p>
         <div class="hero__actions">
@@ -578,19 +575,14 @@ export function firmPage(lang, v) {
   const crumbs = [{ name: t(UI.nav.firm), href: url("firm", lang) }];
   const factors = [["briefcase", L("Activité", "Business activity")], ["layers", L("Volume de travail", "Workload")], ["target", L("Services retenus", "Selected services")], ["workflow", L("Complexité", "Complexity")], ["users", L("Niveau d’accompagnement", "Level of support")]];
   const body = `
-<section class="hero ${hasPhoto("firm") ? "hero--photo " : ""}hero--page" aria-labelledby="page-title">
+<section class="hero hero--page" aria-labelledby="page-title">
   ${heroBg("firm", lang)}
   <div class="container">
     ${breadcrumbs(lang, crumbs)}
     <div class="hero__page-grid">
-      <div><p class="eyebrow eyebrow--gold">${fr ? "Le cabinet" : "The firm"}</p>
-      <h1 id="page-title">${fr ? "Une signature unique, une équipe dédiée" : "One signature, a dedicated team"}</h1>
-      <p class="hero__lead">${fr ? "CDO Consulting réunit comptabilité, paie, finance et conseil sous une même signature, pour accompagner les entreprises françaises depuis la Tunisie." : "CDO Consulting brings accounting, payroll, finance and consulting together under one signature, supporting French businesses from Tunisia."}</p></div>
-      <ul class="hero__facts">
-        <li><strong>4</strong><span>${fr ? "départements" : "departments"}</span></li>
-        <li><strong>2</strong><span>${fr ? "rôles par département : senior et contrôleur" : "roles per department: senior and controller"}</span></li>
-        <li><strong>1</strong><span>${fr ? "validation finale : celle de l’expert financier" : "final sign-off: the financial expert’s"}</span></li>
-      </ul>
+      <div>
+      <h1 id="page-title">${fr ? "Derrière vos chiffres, il y a des personnes" : "Behind your figures, there are people"}</h1>
+      <p class="hero__lead">${fr ? "CDO Consulting, c’est une équipe basée près de Tunis qui travaille chaque jour pour des entreprises françaises, aux mêmes horaires qu’elles. Voici qui nous sommes et comment nous nous organisons." : "CDO Consulting is a team based near Tunis that works every day for French companies, on the same hours as they do. Here is who we are and how we are organised."}</p></div>
     </div>
   </div>
 </section>
@@ -598,7 +590,7 @@ export function firmPage(lang, v) {
 <section class="section section--white" aria-labelledby="about">
   <div class="container split split--intro">
     <div>
-      ${sectionHead(fr ? "Qui sommes-nous" : "Who we are", fr ? "Un cabinet organisé autour de la fiabilité" : "A firm organised around reliability", "", "", "about")}
+      ${sectionHead(fr ? "Qui sommes-nous" : "Who we are", fr ? "Ce qui compte pour nous" : "What matters to us", "", "", "about")}
       <p class="lead-p">${fr ? "CDO Consulting accompagne les TPE, PME et cabinets d’expertise comptable dans leurs travaux comptables, de paie et financiers. Notre conviction : externaliser n’a de valeur que si le travail est fiable, livré à temps et contrôlé." : "CDO Consulting supports small and medium-sized businesses and accounting firms with their accounting, payroll and financial work. Our conviction: outsourcing only has value if the work is reliable, delivered on time and checked."}</p>
       <p class="lead-p">${fr ? "Notre équipe est basée à La Nouvelle Soukra, dans le gouvernorat de Tunis, en Tunisie. Elle travaille aux horaires français et échange en français avec vos équipes. Nous n’avons pas de bureau en France : nous intervenons à distance et, selon les besoins de la mission, l’expert financier se déplace chez nos clients." : "Our team is based in La Nouvelle Soukra, in the Tunis governorate, Tunisia. It works French business hours and communicates in French with your teams. We have no office in France: we work remotely and, as the engagement requires, the financial expert visits our clients."}</p>
     </div>
@@ -689,22 +681,21 @@ export function qualityPage(lang, v) {
     ["shield", L("Données personnelles (RGPD)", "Personal data (GDPR)"), L("Lorsque nous traitons des données personnelles pour votre compte (paie notamment), un accord de sous-traitance conforme à l’article 28 du RGPD encadre nos obligations.", "When we process personal data on your behalf (payroll in particular), a data processing agreement under Article 28 GDPR sets out our obligations.")],
   ];
   const body = `
-<section class="hero ${hasPhoto("quality") ? "hero--photo " : ""}hero--page hero--quality" aria-labelledby="page-title">
+<section class="hero hero--page hero--quality" aria-labelledby="page-title">
   ${heroBg("quality", lang)}
   <div class="container">
     ${breadcrumbs(lang, crumbs)}
     <div class="hero__page-grid">
-      <div><p class="eyebrow eyebrow--gold">${fr ? "Qualité & confidentialité" : "Quality & confidentiality"}</p>
-      <h1 id="page-title">${fr ? "Un contrôle à chaque étape, une confidentialité à chaque échange" : "Checks at every step, confidentiality in every exchange"}</h1>
+      <div>
+      <h1 id="page-title">${fr ? "Rien ne part de chez nous sans avoir été relu" : "Nothing leaves our hands without being checked"}</h1>
       <p class="hero__lead">${fr ? "Rien n’est déposé ni envoyé sans quatre étapes : production, revue, supervision de l’expert financier et validation par votre direction." : "Nothing is filed or sent without four steps: production, review, supervision by the financial expert and approval by your management."}</p></div>
-      <div class="hero__seal reveal" aria-hidden="true">${icon("shield")}</div>
     </div>
   </div>
 </section>
 
 <section class="section section--white" aria-labelledby="circuit">
   <div class="container">
-    ${sectionHead(fr ? "Le circuit de contrôle" : "The control circuit", fr ? "Production → Revue & contrôle → Supervision CDO → Validation client" : "Production → Review & control → CDO supervision → Client approval", fr ? "Le même circuit s’applique aux quatre départements." : "The same circuit applies to all four departments.", "section-head--center", "circuit")}
+    ${sectionHead(fr ? "Le circuit de contrôle" : "The control circuit", fr ? "Le chemin que suit chacun de vos documents" : "The path every one of your documents follows", fr ? "Le même circuit s’applique aux quatre départements." : "The same circuit applies to all four departments.", "section-head--center", "circuit")}
     ${qualityPipeline(lang, "pipeline--light")}
   </div>
 </section>
@@ -772,12 +763,11 @@ export function requestPage(lang, v) {
   const crumbs = [{ name: fr ? "Demande d’accompagnement" : "Request support", href: url("request", lang) }];
   const c = config.contact;
   const body = `
-<section class="hero ${hasPhoto("remote") ? "hero--photo " : ""}hero--page hero--compact" aria-labelledby="page-title">
+<section class="hero hero--page hero--compact" aria-labelledby="page-title">
   ${heroBg("remote", lang)}
   <div class="container">
     ${breadcrumbs(lang, crumbs)}
-    <p class="eyebrow eyebrow--gold">${fr ? "Demande d’accompagnement" : "Support request"}</p>
-    <h1 id="page-title">${fr ? "Décrivez votre besoin, nous préparons une proposition sur mesure" : "Describe your needs, we prepare a tailored proposal"}</h1>
+    <h1 id="page-title">${fr ? "Parlez-nous de votre entreprise" : "Tell us about your company"}</h1>
     <p class="hero__lead">${fr ? "Sept étapes courtes, environ cinq minutes. Dhia Ouni, expert financier (gérant), étudie personnellement votre demande et vous recontacte. Aucun tarif automatique, aucun engagement." : "Seven short steps, about five minutes. Dhia Ouni, financial expert (managing director), personally reviews your request and contacts you. No automatic pricing, no commitment."}</p>
   </div>
 </section>
@@ -871,13 +861,12 @@ export function contactPage(lang, v) {
     ["layers", L("Découvrir nos services", "Explore our services"), L("Quatre départements détaillés : missions, méthode, livrables et contrôle.", "Four detailed departments: tasks, method, deliverables and control."), url("services", lang), L("Voir les services", "See services")],
   ];
   const body = `
-<section class="hero ${hasPhoto("contact") ? "hero--photo " : ""}hero--page" aria-labelledby="page-title">
+<section class="hero hero--page" aria-labelledby="page-title">
   ${heroBg("contact", lang)}
   <div class="container">
     ${breadcrumbs(lang, crumbs)}
-    <p class="eyebrow eyebrow--gold">${t(UI.nav.contact)}</p>
-    <h1 id="page-title">${fr ? "Discutons de votre besoin" : "Let’s discuss your needs"}</h1>
-    <p class="hero__lead">${fr ? "Une question, un projet, un besoin de renfort ? Dhia Ouni, expert financier (gérant), vous répond personnellement." : "A question, a project, a need for extra capacity? Dhia Ouni, financial expert (managing director), will answer you personally."}</p>
+    <h1 id="page-title">${fr ? "Parlons-en, simplement" : "Let’s talk, simply"}</h1>
+    <p class="hero__lead">${fr ? "Une question, un projet, un coup de main pour la clôture ? Écrivez, appelez ou envoyez un message WhatsApp : c’est Dhia Ouni, expert financier (gérant), qui vous répond." : "A question, a project, a hand with the year-end close? Write, call or send a WhatsApp message: it is Dhia Ouni, financial expert (managing director), who answers."}</p>
   </div>
 </section>
 <section class="section section--light">

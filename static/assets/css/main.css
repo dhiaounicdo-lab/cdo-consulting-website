@@ -1233,3 +1233,74 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
   .h-ways__media .photo { aspect-ratio: 16 / 10; }
 }
 @media (prefers-reduced-motion: reduce) { .h-dept__go, .h-link { transition: none; } }
+/* ==========================================================================
+   Humanized site layer (Dec 2026) — applies the home page's editorial style
+   to every page: calmer heroes, no decorative icon tiles, no counters,
+   no motion effects, quieter cards. Navy + gold kept.
+   ========================================================================== */
+:root { --radius: 6px; --radius-lg: 8px; --shadow-sm: none; --shadow: 0 1px 0 rgba(16, 36, 58, .06); --shadow-lg: 0 18px 40px -24px rgba(8, 20, 34, .45); }
+
+/* Headings' kicker: a quiet serif italic instead of tracked capitals with a rule */
+.eyebrow { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.02rem; letter-spacing: 0; text-transform: none; gap: 0; }
+.eyebrow::before { display: none; }
+.js .reveal--head .eyebrow::before { display: none; }
+
+/* Heroes: plain navy, no grid, no glowing circle, no photo zoom */
+.hero__bg::before, .hero__bg::after { display: none; }
+.hero h1 em { font-style: italic; font-weight: 400; color: var(--gold-light); background: none; }
+.hero--page h1, .hero--service h1 { max-width: 20ch; }
+.hero__lead { max-width: 640px; line-height: 1.7; }
+.chips { gap: 0; margin-top: 26px; }
+.chips li { padding: 0; border: 0; border-radius: 0; background: none; font-size: .92rem; color: var(--on-dark-2); }
+.chips li + li::before { content: "·"; margin: 0 .6em; color: var(--gold); }
+
+/* Buttons: simple, square-ish, no glow */
+.btn { border-radius: 6px; }
+.btn--gold, .btn--primary { box-shadow: none; }
+.btn:hover .ic:last-child { transform: translateX(2px); }
+
+/* Decorative icon tiles and badges: removed (they read as template filler) */
+.hero__badge, .hero__seal, .svc-card__icon, .diff__icon, .audience__icon, .chain__icon, .mode__icon,
+.problem__icon, .task-cat__icon, .deliverable__icon, .deliverable__fold, .roles__icon, .related__icon,
+.collab-grid__icon, .conf-grid__icon, .contact-card__icon, .pipeline__icon, .qc-card header > .ic,
+.jump .ic:first-child, .svc-card__num { display: none !important; }
+.questions li span { display: none; }
+
+/* Dotted / grid section patterns: removed */
+.section--pattern::before { display: none; }
+
+/* No scroll-in animations: content is simply there */
+.js .reveal, .js .reveal.is-visible, .js .reveal--wipe, .js .reveal--wipe.is-visible { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+.js .reveal--wipe .photo, .hero__bg--photo .photo { transform: none !important; animation: none !important; transition: none !important; }
+
+/* Cards: hairlines instead of floating boxes, no hover lift */
+.svc-card, .diff, .audience__card, .mode, .problem, .task-cat, .deliverable, .qc-card, .contact-card,
+.collab-grid > li, .conf-grid > li, .questions li, .aside-card, .freq, .collab, .scope__col, .explore__card,
+.related a, .glossary__item, .pipeline__step, .profile { box-shadow: none !important; }
+.svc-card:hover, .svc-card__link:hover, .diff:hover, .audience__card:hover, .mode:hover, .problem:hover, .task-cat:hover,
+.deliverable:hover, .contact-card:hover, .related a:hover, .explore__card:hover, .qc-card:hover { transform: none !important; box-shadow: none !important; }
+@supports (backdrop-filter: blur(1px)) {
+  .problem, .diff, .qc-card, .hero__facts li { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Numbered steps: serif italic numerals instead of filled circles */
+.team-steps__num, .process__dot, .pipeline__num, .mini-pipeline li > span, .next-steps li::before {
+  background: none !important; border: 0 !important; box-shadow: none !important; color: var(--gold-text);
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+}
+.section--navy .team-steps__num, .section--blue .process__dot, .section--blue .pipeline__num, .section--navy .mini-pipeline li > span,
+.section--blue .mini-pipeline li > span { color: var(--gold-light); }
+
+/* Consulting "questions": quiet pull-quotes */
+.questions li { background: none; border-left: 2px solid var(--gold); border-radius: 0; padding: 14px 0 14px 20px; font-style: italic; }
+
+/* Links with arrows: underline in gold, like the home page */
+.link-arrow { border-bottom: 0; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+/* Humanized layer — flatter surfaces */
+.hero__bg { background: var(--navy) !important; }
+.task-cat, .deliverable, .mode, .audience__card, .collab-grid > li, .conf-grid > li, .contact-card, .glossary__item {
+  background: none !important; border: 0 !important; border-top: 2px solid var(--navy) !important; border-radius: 0 !important; padding: 20px 0 0 !important;
+}
+.problem, .qc-card, .diff { background: none !important; border: 0 !important; border-top: 1px solid rgba(199, 166, 106, .5) !important; border-radius: 0 !important; padding: 20px 0 0 !important; }
+.section--warm .glossary__item, .section--warm .mode { border-top-color: var(--gold-text) !important; }
+.aside-card, .freq, .collab, .profile, .scope__col { border-radius: 4px !important; }
