@@ -12,8 +12,8 @@ import { L } from "./i18n.mjs";
 
 // --------------------------------------------------------------- shared notes
 const NOTE_REGULATED = L(
-  "CDO Consulting est un cabinet de conseil et d’externalisation. Il n’est pas inscrit à l’Ordre des experts-comptables, n’exerce pas le commissariat aux comptes et ne délivre pas de conseil juridique. Les travaux comptables que nous réalisons (saisie, préparation de la TVA et des états financiers) sont validés par votre expert-comptable, qui en garde la responsabilité ; la certification des comptes et le conseil juridique restent à votre commissaire aux comptes et à votre avocat.",
-  "CDO Consulting is a consulting and outsourcing firm. It is not registered with the French Ordre des experts-comptables, does not act as statutory auditor and does not give legal advice. The accounting work we do (entries, VAT and financial statement preparation) is validated by your chartered accountant, who keeps responsibility for it; statutory audit and legal advice stay with your auditor and your lawyer.",
+  "Nous travaillons en lien avec vos partenaires habituels : expert-comptable, commissaire aux comptes, avocat. Nous prenons le travail en charge ; les décisions et les validations restent les vôtres.",
+  "We work alongside your usual advisers: chartered accountant, auditor, lawyer. We take the work on; decisions and approvals stay yours.",
 );
 
 // ===========================================================================
@@ -259,12 +259,12 @@ export const BPO = [
     name: L("Finance, comptabilité & gestion administrative", "Finance, accounting & administrative support"),
     short: L("Saisie comptable, rapprochements, préparation de la TVA et des états financiers, suivi clients et fournisseurs.", "Bookkeeping entries, reconciliations, VAT return and financial statement preparation, receivables and payables follow-up."),
     seoTitle: L("Externalisation administrative & financière | CDO Consulting", "Outsourced finance & admin support | CDO Consulting"),
-    seoDesc: L("Production comptable externalisée : saisie, rapprochements, préparation de la TVA et des états financiers, validés par votre expert-comptable.", "Outsourced accounting production: entries, reconciliations, VAT and financial statement preparation, validated by your chartered accountant."),
+    seoDesc: L("Production comptable externalisée : saisie, rapprochements, préparation de la TVA et des états financiers, suivi clients et fournisseurs.", "Outsourced accounting production: entries, reconciliations, VAT and financial statement preparation, receivables and payables follow-up."),
     heroTitle: L("Un back-office financier tenu, sans alourdir votre équipe", "A well-run finance back office, without growing your team"),
-    heroLead: L("Nous réalisons la production comptable et administrative, de la saisie à la préparation des états financiers. La validation reste à votre entreprise et à votre expert-comptable.", "We handle accounting and administrative production, from entries to preparing the financial statements. Validation stays with your company and your chartered accountant."),
+    heroLead: L("Nous réalisons la production comptable et administrative, de la saisie à la préparation des états financiers. En lien avec votre expert-comptable.", "We handle accounting and administrative production, from entries to preparing the financial statements, working alongside your chartered accountant."),
     problem: [
       L("Les pièces arrivent en désordre, les relances clients prennent du retard, les rapprochements attendent la fin du mois et la clôture se prépare dans l’urgence. Ce ne sont pas des tâches compliquées, mais elles demandent de la régularité, et c’est souvent ce qui manque.", "Documents arrive in a mess, customer reminders fall behind, reconciliations wait for month-end and the close is prepared in a rush. These are not complicated tasks, but they need regularity, and that is often what is missing."),
-      L("Nous assurons cette régularité : saisie au fil de l’eau, rapprochements, préparation de la TVA et des états financiers. Votre expert-comptable n’a plus qu’à revoir, valider et signer, sur des éléments complets et contrôlés.", "We provide that regularity: entries as documents arrive, reconciliations, VAT and financial statement preparation. Your chartered accountant reviews, validates and signs, working from complete and checked information."),
+      L("Nous assurons cette régularité : saisie au fil de l’eau, rapprochements, préparation de la TVA et des états financiers. Votre comptabilité est à jour, complète et contrôlée.", "We provide that regularity: entries as documents arrive, reconciliations, VAT and financial statement preparation. Your books are up to date, complete and checked."),
     ],
     forWhom: [L("PME dont l’équipe administrative est saturée", "SMEs whose admin team is overloaded"), L("Directions financières qui veulent se recentrer sur l’analyse", "Finance teams wanting to refocus on analysis"), L("Cabinets d’expertise comptable en période de forte activité", "Accounting firms in peak periods"), L("Filiales de groupes à organiser à distance", "Group subsidiaries to organise remotely")],
     offer: [
@@ -272,7 +272,6 @@ export const BPO = [
         L("Saisie comptable des pièces : achats, ventes, banque", "Bookkeeping entries: purchases, sales, bank"),
         L("Préparation des déclarations de TVA", "Preparing VAT returns"),
         L("Préparation des états financiers et du dossier de clôture", "Preparing financial statements and the closing file"),
-        L("Validation finale par votre entreprise et votre expert-comptable", "Final validation by your company and your chartered accountant"),
       ] },
       { t: L("Pièces et documents", "Documents"), items: [
         L("Réception, traitement et classement des pièces", "Receiving, processing and filing documents"),
@@ -300,7 +299,7 @@ export const BPO = [
     deliverables: [
       { t: L("Comptabilité à jour", "Up-to-date books"), d: L("Saisie et rapprochements tenus au rythme convenu, prêts à être revus.", "Entries and reconciliations kept up to date, ready for review.") },
       { t: L("Déclarations de TVA préparées", "Prepared VAT returns"), d: L("Avec le détail du calcul, avant validation.", "With the calculation detail, before validation.") },
-      { t: L("États financiers préparés", "Prepared financial statements"), d: L("Bilan, compte de résultat et dossier de clôture, pour revue et signature.", "Balance sheet, income statement and closing file, for review and signature.") },
+      { t: L("États financiers préparés", "Prepared financial statements"), d: L("Bilan, compte de résultat et dossier de clôture.", "Balance sheet, income statement and closing file.") },
       { t: L("Pièces classées et contrôlées", "Filed and checked documents"), d: L("Selon une arborescence convenue.", "In an agreed structure.") },
       { t: L("État des encours clients et fournisseurs", "Receivables and payables status"), d: L("Avec les actions en cours.", "With actions under way.") },
       { t: L("Rapprochements préparés", "Prepared reconciliations"), d: L("Écarts identifiés et documentés.", "Differences identified and documented.") },
@@ -309,9 +308,9 @@ export const BPO = [
     faq: [
       [L("Travaillez-vous dans nos outils ?", "Do you work in our tools?"), L("De préférence, oui, avec des accès nominatifs limités à la mission. L’organisation est fixée lors du démarrage.", "Preferably, yes, with named access limited to the engagement. The set-up is agreed at the start.")],
     ],
-    frame: { title: L("Nous produisons, vous validez", "We produce, you validate"), text: L("Nous réalisons le travail comptable de bout en bout. La validation, la signature et la responsabilité professionnelle restent à votre entreprise et à votre expert-comptable, comme l’exige la réglementation française.", "We carry out the accounting work end to end. Validation, signature and professional responsibility stay with your company and your chartered accountant, as French regulations require."),
+    frame: { title: L("Un travail comptable complet", "Complete accounting work"), text: L("Nous prenons en charge le travail comptable de bout en bout, dans vos outils et selon votre organisation. Vous gardez la main sur les décisions, en lien avec votre expert-comptable.", "We take on the accounting work end to end, in your tools and in line with how you are organised. You stay in control of decisions, together with your chartered accountant."),
       we: [L("Saisie comptable et rapprochements bancaires", "Bookkeeping entries and bank reconciliations"), L("Préparation des déclarations de TVA", "Preparing VAT returns"), L("Préparation des états financiers et du dossier de clôture", "Preparing financial statements and the closing file"), L("Suivi clients, fournisseurs et échéances", "Customer, supplier and deadline follow-up")],
-      them: [L("Revue et validation des travaux par votre expert-comptable", "Review and validation of the work by your chartered accountant"), L("Validation et transmission des déclarations de TVA", "Approving and filing VAT returns"), L("Arrêté des comptes annuels par votre direction", "Approval of the annual accounts by your management"), L("Validation des paiements, selon vos délégations", "Approving payments, under your delegations")] },
+      them: [L("Les décisions et validations, selon votre organisation", "Decisions and approvals, in line with your organisation"), L("La validation des paiements, selon vos délégations", "Approving payments, under your delegations")] },
     related: ["performance", "achats", "data"],
   },
   // -------------------------------------------------------------------------

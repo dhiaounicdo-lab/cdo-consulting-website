@@ -70,7 +70,7 @@ function regulatedNote(lang, id = "cadre") {
   const fr = lang === "fr";
   return `<section class="section section--white x-section-tight" aria-labelledby="${id}">
   <div class="container x-note">
-    <h2 id="${id}" class="x-note__title">${fr ? "Notre positionnement, en toute transparence" : "Our positioning, transparently"}</h2>
+    <h2 id="${id}" class="x-note__title">${fr ? "Avec vos partenaires" : "Alongside your advisers"}</h2>
     <p>${T(lang)(NOTE_REGULATED)}</p>
   </div>
 </section>`;
@@ -557,13 +557,12 @@ export function qualityPage(lang, v) {
     [L("Minimisation", "Minimisation"), L("Nous ne demandons que les informations utiles à la mission.", "We only ask for the information the engagement needs.")],
   ];
   const raci = [
-    [L("Réalisation des travaux convenus", "Carrying out the agreed work"), "x", "", ""],
-    [L("Relecture de chaque livrable", "Reviewing every deliverable"), "x", "", ""],
-    [L("Supervision des analyses et recommandations", "Supervising analysis and recommendations"), "x", "", ""],
-    [L("Transmission des informations", "Providing information"), "", "x", ""],
-    [L("Décisions, validations et signatures", "Decisions, approvals and signatures"), "", "x", ""],
-    [L("Production comptable (saisie, TVA, états financiers)", "Accounting production (entries, VAT, financial statements)"), "x", "", ""],
-    [L("Validation des comptes et des déclarations, certification, conseil juridique", "Validation of accounts and returns, audit, legal advice"), "", "", "x"],
+    [L("Réalisation des travaux convenus", "Carrying out the agreed work"), "x", ""],
+    [L("Production comptable (saisie, TVA, états financiers)", "Accounting production (entries, VAT, financial statements)"), "x", ""],
+    [L("Relecture de chaque livrable", "Reviewing every deliverable"), "x", ""],
+    [L("Supervision des analyses et recommandations", "Supervising analysis and recommendations"), "x", ""],
+    [L("Transmission des informations", "Providing information"), "", "x"],
+    [L("Décisions, validations et signatures", "Decisions, approvals and signatures"), "", "x"],
   ];
   const body = `
 ${pageHero(lang, { crumbs, title: fr ? "Rien ne part sans avoir été relu" : "Nothing goes out without being checked",
@@ -580,7 +579,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Rien ne part sans avoir été relu" : "N
     <div class="table-wrap">
       <table class="raci">
         <caption class="sr-only">${fr ? "Matrice des responsabilités" : "Responsibility matrix"}</caption>
-        <thead><tr><th scope="col">${fr ? "Étape" : "Step"}</th><th scope="col">CDO Consulting</th><th scope="col">${fr ? "Vous" : "You"}</th><th scope="col">${fr ? "Professionnel réglementé" : "Regulated professional"}</th></tr></thead>
+        <thead><tr><th scope="col">${fr ? "Étape" : "Step"}</th><th scope="col">CDO Consulting</th><th scope="col">${fr ? "Vous" : "You"}</th></tr></thead>
         <tbody>${raci.map(([l, ...c]) => `<tr><th scope="row">${t(l)}</th>${c.map(x => `<td>${x ? `<span class="raci__dot" aria-hidden="true">${icon("check")}</span><span class="sr-only">${fr ? "Responsable" : "Responsible"}</span>` : ""}</td>`).join("")}</tr>`).join("")}</tbody>
       </table>
     </div>
