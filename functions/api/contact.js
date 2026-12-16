@@ -8,6 +8,7 @@
 // The endpoint NEVER reports success unless an email provider accepted the message or D1 stored it.
 // ---------------------------------------------------------------------------
 import { validateContact, contactText, contactRows, servicesLabel, CONTACT_FIELDS } from "../../shared/contact-schema.js";
+import { ITEMS } from "../../shared/catalog.js";
 import { originAllowed, rateLimited } from "../../shared/request-guard.js";
 import { deliver, json } from "../../shared/deliver.js";
 
@@ -25,6 +26,7 @@ function sanitize(raw) {
     d[k] = typeof raw[k] === "string" ? raw[k].trim() : "";
   }
   d.services = Array.isArray(raw.services) ? raw.services.filter(v => typeof v === "string").slice(0, 12) : [];
+  d.items = Array.isArray(raw.items) ? raw.items.filter(v => typeof v === "string").slice(0, ITEMS.length) : [];
   d.consentPrivacy = raw.consentPrivacy === true;
   return d;
 }

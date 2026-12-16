@@ -30,10 +30,10 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await cp(join(ROOT, "static"), OUT, { recursive: true });
-  await cp(join(ROOT, "shared/contact-schema.js"), join(OUT, "assets/js/contact-schema.js"));
+  for (const f of ["contact-schema.js", "catalog.js"]) await cp(join(ROOT, "shared", f), join(OUT, "assets/js", f));
 
   const h = await hashDir(join(ROOT, "static/assets"));
-  h.update(await readFile(join(ROOT, "shared/contact-schema.js")));
+  for (const f of ["contact-schema.js", "catalog.js"]) h.update(await readFile(join(ROOT, "shared", f)));
   h.update(JSON.stringify(config));
   const v = h.digest("hex").slice(0, 10);
 

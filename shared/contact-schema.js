@@ -5,15 +5,17 @@
 // Data minimisation: only what is needed to answer a business request.
 // ---------------------------------------------------------------------------
 
+import { ITEMS } from "./catalog.js";
+
 const o = (v, fr, en) => ({ v, fr, en });
 
 // Ids match the offer pages (src/content/offer.mjs), so ?service=<id> preselects a box.
 export const SERVICES = [
-  o("performance", "Direction financière & performance", "Finance leadership & performance"),
-  o("diagnostic", "Audit & diagnostic", "Audit & diagnostics"),
-  o("corporate", "Corporate finance", "Corporate finance"),
-  o("data", "Data analytics & digitalisation", "Data analytics & digital finance"),
-  o("admin-fin", "Finance, comptabilité & gestion administrative", "Finance, accounting & admin support"),
+  o("admin-fin", "Assistance financière & fonctions comptables", "Finance & accounting support"),
+  o("corporate", "Corporate finance & stratégie", "Corporate finance & strategy"),
+  o("performance", "Performance & pilotage de gestion", "Performance & business management"),
+  o("diagnostic", "Risques, gouvernance & transformation", "Risk, governance & transformation"),
+  o("data", "Digital, opérations & durabilité", "Digital, operations & sustainability"),
   o("rh", "RH & paie", "HR & payroll support"),
   o("relation-client", "Relation client & ADV", "Customer service & sales admin"),
   o("achats", "Achats & approvisionnement", "Procurement & supply"),
@@ -26,6 +28,22 @@ export const SIZES = [
   o("50-249", "50 à 249 salariés", "50–249 employees"),
   o("250+", "250 salariés et plus", "250+ employees"),
   o("projet", "Entreprise en création", "Business being set up"),
+];
+
+export const COMPANY_TYPES = [
+  o("tpe-pme", "TPE ou PME", "Small or medium-sized business"),
+  o("eti", "ETI", "Mid-sized company"),
+  o("groupe", "Groupe ou filiale", "Group or subsidiary"),
+  o("investisseur", "Investisseur ou fonds", "Investor or fund"),
+  o("createur", "Créateur ou repreneur", "Founder or business buyer"),
+  o("autre", "Autre organisation", "Other organisation"),
+];
+
+export const URGENCIES = [
+  o("immediat", "Urgent : sous deux semaines", "Urgent: within two weeks"),
+  o("1-3mois", "Dans un à trois mois", "Within one to three months"),
+  o("3mois+", "Dans plus de trois mois", "In more than three months"),
+  o("info", "Simple prise de renseignements", "Just gathering information"),
 ];
 
 export const BUDGETS = [
@@ -42,9 +60,12 @@ export const CONTACT_FIELDS = {
   email: { type: "email", required: true, max: 160 },
   phone: { type: "tel", required: false, max: 40 },
   role: { type: "text", required: false, max: 120 },
+  companyType: { type: "select", required: false, options: COMPANY_TYPES },
   companySize: { type: "select", required: true, options: SIZES },
   services: { type: "checkbox", required: true, options: SERVICES }, // one or more
+  items: { type: "checkbox", required: false, options: ITEMS }, // detailed services (shared/catalog.js)
   description: { type: "textarea", required: true, min: 20, max: 3000 },
+  urgency: { type: "select", required: false, options: URGENCIES },
   budget: { type: "select", required: false, options: BUDGETS },
   consentPrivacy: { type: "consent", required: true },
 };
@@ -85,6 +106,12 @@ export function validateContact(data) {
 export const labelOf = (list, v, lang = "fr") => (list.find(x => x.v === v) || {})[lang] || v;
 export const servicesLabel = (vals, lang = "fr") => (Array.isArray(vals) ? vals : [vals]).map(v => labelOf(SERVICES, v, lang)).join(", ");
 
+// Detailed services, grouped by area: "Area : service ; service"
+export function itemsLabel(vals, lang = "fr") {
+  const chosen = ITEMS.filter(x => (vals || []).includes(x.v));
+  return [...new Set(chosen.map(x => x.pole))].map(pole => `${labelOf(SERVICES, pole, lang)} : ${chosen.filter(x => x.pole === pole).map(x => x[lang]).join(" ; ")}`).join("\n");
+}
+
 // Labelled rows (email body, admin summary, mailto fallback).
 export function contactRows(d, lang = "fr") {
   const fr = lang === "fr";
@@ -94,8 +121,11 @@ export function contactRows(d, lang = "fr") {
     [fr ? "Fonction" : "Role", d.role],
     ["Email", d.email],
     [fr ? "Téléphone" : "Phone", d.phone],
+    [fr ? "Type d’entreprise" : "Company type", d.companyType ? labelOf(COMPANY_TYPES, d.companyType, lang) : ""],
     [fr ? "Taille de l’entreprise" : "Company size", labelOf(SIZES, d.companySize, lang)],
-    [fr ? "Services recherchés" : "Services needed", servicesLabel(d.services, lang)],
+    [fr ? "Domaines d’intervention" : "Areas of work", servicesLabel(d.services, lang)],
+    [fr ? "Prestations" : "Detailed services", itemsLabel(d.items, lang)],
+    [fr ? "Niveau d’urgence" : "Urgency", d.urgency ? labelOf(URGENCIES, d.urgency, lang) : ""],
     [fr ? "Budget indicatif" : "Indicative budget", d.budget ? labelOf(BUDGETS, d.budget, lang) : ""],
     [fr ? "Description du besoin" : "Description of the need", d.description],
   ].filter(([, v]) => v);

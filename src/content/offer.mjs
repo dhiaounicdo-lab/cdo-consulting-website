@@ -1,5 +1,6 @@
 // ---------------------------------------------------------------------------
-// CDO Consulting — the offer: 4 areas of financial expertise + 4 outsourcing (BPO) lines.
+// CDO Consulting — the offer: 5 consulting service areas + 3 outsourcing (BPO) lines.
+// The detailed services of the 5 areas live in shared/catalog.js (also used by the contact form).
 // Every page answers the same questions: which problem, what we do, what you gain,
 // what you receive, and (where relevant) what stays with you or with a regulated professional.
 //
@@ -9,11 +10,19 @@
 //    legal or employment-law advice, payroll filings in the client's name…).
 // ---------------------------------------------------------------------------
 import { L } from "./i18n.mjs";
+import { CATALOG } from "../../shared/catalog.js";
+
+// Service groups of an area, in the shape the templates expect.
+const serviceGroups = id => CATALOG[id].map(g => ({
+  id: g.id, t: L(g.fr, g.en), see: g.see || null,
+  intro: g.introFr ? L(g.introFr, g.introEn) : null, note: g.noteFr ? L(g.noteFr, g.noteEn) : null,
+  items: g.items.map(x => ({ v: x.v, ...L(x.fr, x.en) })),
+}));
 
 // --------------------------------------------------------------- shared notes
 const NOTE_REGULATED = L(
-  "Nous travaillons en lien avec vos partenaires habituels : expert-comptable, commissaire aux comptes, avocat. Nous prenons le travail en charge ; les décisions et les validations restent les vôtres.",
-  "We work alongside your usual advisers: chartered accountant, auditor, lawyer. We take the work on; decisions and approvals stay yours.",
+  "Nous travaillons en lien avec vos partenaires habituels : expert-comptable, commissaire aux comptes, avocat. Nos missions relèvent du conseil et de l’assistance ; les travaux réservés aux professions réglementées leur restent confiés.",
+  "We work alongside your usual advisers: chartered accountant, auditor, lawyer. Our work is advice and support; work reserved to regulated professions stays with them.",
 );
 
 // ===========================================================================
@@ -22,12 +31,89 @@ const NOTE_REGULATED = L(
 export const EXPERTISES = [
   // -------------------------------------------------------------------------
   {
+    id: "admin-fin", group: "expertise", photo: "compta",
+    tag: L("Pôle 1 · Finance & Accounting Support", "Service area 1"),
+    slug: L("assistance-financiere-comptable", "finance-accounting-support"),
+    name: L("Assistance financière & fonctions comptables", "Finance & accounting support"),
+    short: L("Cohérence des données, analyse des comptes, rapprochements, échéances et préparation des clôtures.", "Data consistency, account analysis, reconciliations, due dates and closing preparation."),
+    seoTitle: L("Assistance aux équipes financières | CDO Consulting", "Finance & accounting team support | CDO Consulting"),
+    seoDesc: L("Assistance aux directions financières : contrôle de cohérence, analyse des balances et des comptes de tiers, rapprochements, échéances et dossiers de clôture.", "Support for finance departments: consistency checks, trial balance and third-party account analysis, reconciliations, due dates and closing files."),
+    heroTitle: L("Des données financières fiables, sans épuiser vos équipes", "Reliable financial data, without exhausting your teams"),
+    heroLead: L("Nous épaulons votre direction financière et vos équipes comptables : analyse des comptes, contrôles de cohérence, suivi des échéances et préparation des clôtures.", "We back up your finance department and accounting teams: account analysis, consistency checks, due date tracking and closing preparation."),
+    problem: [
+      L("Des soldes que personne n’explique, des rapprochements repoussés à la fin du mois, une clôture préparée dans l’urgence : ces retards coûtent du temps, et surtout de la confiance dans les chiffres.", "Balances nobody can explain, reconciliations pushed to month-end, a close prepared in a rush: these delays cost time and, above all, confidence in the figures."),
+      L("Nous apportons à vos équipes de la méthode et de la régularité. Les écarts sont repérés, documentés et expliqués, et votre expert-comptable reçoit des dossiers complets.", "We bring your teams method and regularity. Differences are found, documented and explained, and your chartered accountant receives complete files."),
+    ],
+    forWhom: [L("Directions financières et équipes comptables en surcharge", "Overloaded finance departments and accounting teams"), L("PME et ETI qui veulent fiabiliser leurs chiffres", "SMEs and mid-sized companies wanting more reliable figures"), L("Filiales de groupes à organiser à distance", "Group subsidiaries to organise remotely"), L("Entreprises qui préparent une clôture ou un changement d’outil", "Companies preparing a close or a change of system")],
+    offer: serviceGroups("admin-fin"),
+    value: [
+      { t: L("Des chiffres auxquels se fier", "Figures you can rely on"), d: L("Les incohérences sont repérées avant de fausser une décision.", "Inconsistencies are found before they distort a decision.") },
+      { t: L("Une équipe soulagée", "A relieved team"), d: L("Vos collaborateurs se concentrent sur ce qui demande leur jugement.", "Your staff focus on what needs their judgement.") },
+      { t: L("Des clôtures préparées", "Prepared closings"), d: L("Les éléments sont réunis avant la date, pas après.", "Information is gathered before the date, not after.") },
+      { t: L("Des procédures qui restent", "Procedures that last"), d: L("L’organisation est écrite et peut être reprise par vos équipes.", "The organisation is written down and your teams can take it over.") },
+    ],
+    deliverables: [
+      { t: L("Analyse des comptes", "Account analysis"), d: L("Balances, comptes de tiers, soldes non lettrés, avec commentaires.", "Trial balances, third-party accounts and unmatched balances, with comments.") },
+      { t: L("Liste des écarts", "List of differences"), d: L("Origine, montant et correction proposée à votre équipe comptable.", "Origin, amount and correction suggested to your accounting team.") },
+      { t: L("Suivi des échéances", "Due date tracker"), d: L("Factures, règlements et relances, tenu à jour.", "Invoices, payments and reminders, kept up to date.") },
+      { t: L("Dossier de clôture documenté", "Documented closing file"), d: L("Pièces réunies et classées, prêtes à être revues.", "Documents gathered and filed, ready for review.") },
+      { t: L("Procédures écrites", "Written procedures"), d: L("Qui fait quoi, quand, et avec quel contrôle.", "Who does what, when, and with which check.") },
+    ],
+    faq: [
+      [L("Tenez-vous la comptabilité de vos clients ?", "Do you keep your clients’ accounts?"), L("Non. Nous assistons votre équipe : analyse, contrôles de cohérence, préparation documentaire. La tenue des comptes, les comptes annuels et les déclarations restent assurés par votre entreprise ou par votre expert-comptable.", "No. We assist your team with analysis, consistency checks and document preparation. Keeping the books, the annual accounts and tax returns remain with your company or your chartered accountant.")],
+      [L("Travaillez-vous dans nos outils ?", "Do you work in our tools?"), L("De préférence, oui, avec des accès nominatifs limités à la mission. L’organisation est fixée lors du démarrage.", "Preferably, yes, with named access limited to the engagement. The set-up is agreed at the start.")],
+    ],
+    frame: { title: L("Un appui à vos équipes", "Back-up for your teams"), text: L("Nous intervenons aux côtés de votre direction financière, sur un périmètre écrit. Notre rôle est d’analyser, de contrôler la cohérence et de préparer ; les comptes restent sous la responsabilité de votre entreprise et de ses professionnels habilités.", "We work alongside your finance department, on a written scope. Our role is to analyse, check consistency and prepare; the accounts remain the responsibility of your company and its authorised professionals."),
+      we: [L("Analyse et contrôle de cohérence des données", "Analysing data and checking consistency"), L("Assistance aux rapprochements et suivi des échéances", "Support with reconciliations and due date tracking"), L("Préparation documentaire des clôtures", "Preparing closing documents"), L("Organisation et procédures", "Organisation and procedures")],
+      them: [L("Tenue des comptes et comptes annuels", "Keeping the books and annual accounts"), L("Déclarations fiscales et sociales", "Tax and social security filings"), L("Attestation et certification des comptes", "Attesting and certifying the accounts"), L("Décisions et validation des paiements", "Decisions and payment approvals")] },
+    related: ["performance", "diagnostic", "data"],
+  },
+  // -------------------------------------------------------------------------
+  {
+    id: "corporate", group: "expertise", photo: "consulting",
+    tag: L("Pôle 2 · Corporate Finance & Strategy", "Service area 2"),
+    slug: L("corporate-finance", "corporate-finance"),
+    name: L("Corporate finance & stratégie", "Corporate finance & strategy"),
+    short: L("Business plans, modélisation, évaluation, financement, acquisitions et scénarios de croissance.", "Business plans, modelling, valuation, financing, acquisitions and growth scenarios."),
+    seoTitle: L("Corporate finance et business plan | CDO Consulting", "Corporate finance & business plans | CDO Consulting"),
+    seoDesc: L("Business plan, modélisation financière à trois états, évaluation financière, dossiers de financement, due diligence et scénarios de croissance.", "Business plans, three-statement financial models, valuation, financing files, financial due diligence and growth scenarios."),
+    heroTitle: L("Des projets chiffrés avec rigueur, et défendables devant ceux qui financent", "Projects costed rigorously, and defensible in front of those who fund them"),
+    heroLead: L("Création, investissement, acquisition, levée de fonds ou restructuration : nous construisons les modèles, testons les hypothèses et préparons les dossiers qui vous permettent de décider et de convaincre.", "Launch, investment, acquisition, fundraising or restructuring: we build the models, test the assumptions and prepare the files that help you decide and convince."),
+    problem: [
+      L("Un projet peut être excellent et mal présenté. Les banques, les investisseurs et les associés attendent des hypothèses justifiées, des scénarios, une capacité de remboursement démontrée. Un tableur construit dans l’urgence ne résiste pas à leurs questions.", "A project can be excellent and poorly presented. Banks, investors and partners expect justified assumptions, scenarios and a demonstrated ability to repay. A spreadsheet built in a rush does not survive their questions."),
+      L("Nous vous aidons à structurer le raisonnement financier de votre projet, à en mesurer les risques et à le présenter avec des chiffres cohérents d’un bout à l’autre.", "We help you structure the financial logic of your project, measure its risks and present it with figures that are consistent from start to finish."),
+    ],
+    forWhom: [L("Créateurs et repreneurs d’entreprise", "Founders and business buyers"), L("PME qui investissent ou se développent", "SMEs investing or expanding"), L("Entreprises en recherche de financement", "Companies seeking financing"), L("Dirigeants qui préparent une cession ou une acquisition", "Leaders preparing a sale or acquisition")],
+    offer: serviceGroups("corporate"),
+    value: [
+      { t: L("Un dossier crédible", "A credible file"), d: L("Des hypothèses sourcées et des chiffres cohérents entre eux.", "Sourced assumptions and internally consistent figures.") },
+      { t: L("Des risques mesurés", "Measured risks"), d: L("Vous savez ce qui se passe si les ventes arrivent plus tard que prévu.", "You know what happens if sales arrive later than planned.") },
+      { t: L("Une négociation mieux préparée", "Better-prepared negotiations"), d: L("Face à un banquier, un investisseur ou un vendeur.", "With a banker, an investor or a seller.") },
+      { t: L("Un outil qui reste", "A tool that stays"), d: L("Le modèle vous est remis et peut être mis à jour.", "The model is handed over and can be updated.") },
+    ],
+    deliverables: [
+      { t: L("Business plan", "Business plan"), d: L("États prévisionnels et note d’hypothèses.", "Forecast statements and an assumptions note.") },
+      { t: L("Modèle financier", "Financial model"), d: L("Paramétrable, avec scénarios.", "Configurable, with scenarios.") },
+      { t: L("Rapport de valorisation", "Valuation report"), d: L("Méthodes, fourchette de valeur, sensibilités.", "Methods, value range, sensitivities.") },
+      { t: L("Rapport de due diligence", "Due diligence report"), d: L("Points d’attention et retraitements.", "Key issues and adjustments.") },
+      { t: L("Dossier de financement", "Financing file"), d: L("Prêt à présenter à vos partenaires financiers.", "Ready to present to your financial partners.") },
+    ],
+    faq: [
+      [L("Pouvez-vous lever des fonds pour nous ?", "Can you raise funds for us?"), L("Nous préparons le dossier financier, le modèle et les éléments chiffrés, et nous vous aidons à répondre aux questions des financeurs. La relation avec les investisseurs et la négociation restent les vôtres ; les aspects juridiques relèvent de vos avocats.", "We prepare the financial file, the model and the figures, and help you answer funders’ questions. The relationship with investors and the negotiation remain yours; legal matters are for your lawyers.")],
+      [L("Une valorisation donne-t-elle un prix ?", "Does a valuation give a price?"), L("Elle donne une fourchette de valeur argumentée, selon plusieurs méthodes. Le prix résulte ensuite de la négociation entre les parties.", "It gives a reasoned value range using several methods. The price then results from negotiation between the parties.")],
+    ],
+    frame: { title: L("Le bon professionnel au bon endroit", "The right professional in the right place"), text: L("Nos travaux de corporate finance sont des missions de conseil : nous ne recherchons pas de financements pour votre compte, nous ne plaçons pas de titres et nous ne donnons pas de conseil en investissement financier. Les actes juridiques (protocoles, garanties, statuts) relèvent de vos avocats ; les procédures collectives et amiables, des professionnels désignés par la loi. Nous travaillons à leurs côtés.", "Our corporate finance work is consulting: we do not source financing on your behalf, place securities or give investment advice. Legal documents (agreements, warranties, articles) are for your lawyers; insolvency and pre-insolvency procedures are for the professionals designated by law. We work alongside them.") },
+    related: ["performance", "diagnostic", "data"],
+  },
+  // -------------------------------------------------------------------------
+  {
     id: "performance", group: "expertise", photo: "finance",
+    tag: L("Pôle 3 · Performance & Business Management", "Service area 3"),
     slug: L("direction-financiere-performance", "finance-performance"),
-    name: L("Direction financière & performance", "Finance leadership & performance"),
-    short: L("DAF à temps partagé, contrôle de gestion, budget, trésorerie et tableaux de bord de direction.", "Part-time CFO, management control, budgeting, cash management and executive dashboards."),
-    seoTitle: L("DAF externalisée et contrôle de gestion | CDO Consulting", "Outsourced CFO & management control | CDO Consulting"),
-    seoDesc: L("DAF à temps partagé, contrôle de gestion externalisé, budget, prévisions de trésorerie et tableaux de bord pour PME et ETI françaises.", "Part-time CFO, outsourced management control, budgeting, cash forecasting and dashboards for French SMEs and mid-sized companies."),
+    name: L("Performance & pilotage de gestion", "Performance & business management"),
+    short: L("Budgets, prévisions, FP&A, coûts et marges, KPI, tableaux de bord et DAF à temps partagé.", "Budgets, forecasts, FP&A, costs and margins, KPIs, dashboards and part-time CFO."),
+    seoTitle: L("Contrôle de gestion, FP&A et DAF externalisée | CDO", "Management control, FP&A & part-time CFO | CDO Consulting"),
+    seoDesc: L("Pilotage de la performance : budgets, rolling forecast, FP&A, contrôle de gestion, coûts de revient, marges, KPI et reporting pour PME et ETI.", "Performance management: budgets, rolling forecasts, FP&A, management control, costing, margins, KPIs and reporting for SMEs and mid-sized companies."),
     heroTitle: L("Piloter avec des chiffres que vous comprenez, au moment où vous en avez besoin", "Steer with figures you understand, when you need them"),
     heroLead: L("Une fonction financière de direction, sans recruter un DAF à plein temps : budget, trésorerie, marges, reporting et un interlocuteur qui prépare vos décisions avec vous.", "A senior finance function without hiring a full-time CFO: budget, cash, margins, reporting, and someone who prepares your decisions with you."),
     problem: [
@@ -35,30 +121,7 @@ export const EXPERTISES = [
       L("Recruter un directeur financier à temps plein n’est pas toujours justifié. Nous apportons ce regard de direction financière à la mesure de votre entreprise : quelques jours par mois, ou sur une période de transition.", "Hiring a full-time finance director is not always justified. We bring that senior finance perspective at the scale of your business: a few days a month, or for a transition period."),
     ],
     forWhom: [L("Dirigeants de PME et d’ETI", "Owners and executives of SMEs and mid-sized companies"), L("Entreprises sans DAF, ou entre deux recrutements", "Companies without a CFO, or between two hires"), L("Directions financières qui manquent de temps d’analyse", "Finance teams short on analysis time"), L("Groupes qui veulent un reporting homogène de leurs filiales", "Groups wanting consistent reporting from their subsidiaries")],
-    offer: [
-      { t: L("Direction financière externalisée", "Outsourced finance leadership"), items: [
-        L("DAF à temps partagé : présence régulière, à distance et sur site selon les besoins", "Part-time CFO: regular involvement, remote and on site as needed"),
-        L("Préparation des comités de direction et des échanges avec les associés", "Preparing management committees and discussions with shareholders"),
-        L("Accompagnement à la prise de décision : investissement, recrutement, prix, financement", "Decision support: investment, hiring, pricing, financing"),
-        L("Coordination avec votre expert-comptable, vos banques et vos conseils", "Coordination with your chartered accountant, banks and advisers"),
-      ] },
-      { t: L("Budget et prévisions", "Budget and forecasts"), items: [
-        L("Élaboration budgétaire à partir de vos hypothèses, par activité ou par site", "Budget preparation from your assumptions, by activity or site"),
-        L("Forecasts et révisions budgétaires en cours d’année", "In-year forecasts and budget revisions"),
-        L("Analyse des écarts entre réel, budget et année précédente", "Variance analysis between actuals, budget and prior year"),
-      ] },
-      { t: L("Trésorerie et BFR", "Cash and working capital"), items: [
-        L("Prévisionnel de trésorerie glissant, à la semaine ou au mois", "Rolling cash forecast, weekly or monthly"),
-        L("Analyse du besoin en fonds de roulement : délais clients, fournisseurs, stocks", "Working capital analysis: customer and supplier terms, inventory"),
-        L("Identification des tensions de trésorerie et des leviers disponibles", "Identifying cash pressure points and available levers"),
-      ] },
-      { t: L("Contrôle de gestion et performance", "Management control and performance"), items: [
-        L("Analyse de rentabilité et des marges par activité, client, produit ou site", "Profitability and margin analysis by activity, customer, product or site"),
-        L("Analyse des coûts et pistes d’optimisation", "Cost analysis and optimisation options"),
-        L("Tableaux de bord de direction et indicateurs clés", "Executive dashboards and key indicators"),
-        L("Reporting financier mensuel, livré à date fixe", "Monthly financial reporting, delivered on a fixed date"),
-      ] },
-    ],
+    offer: serviceGroups("performance"),
     value: [
       { t: L("Décider plus tôt", "Decide earlier"), d: L("Les tensions de trésorerie et les dérives de marge apparaissent quand il est encore temps d’agir.", "Cash pressure and margin slippage show up while there is still time to act.") },
       { t: L("Savoir où se crée la valeur", "Know where value is created"), d: L("Chaque activité, chaque site, chaque client important a sa rentabilité lisible.", "Every activity, site and key customer has a readable profitability.") },
@@ -77,44 +140,25 @@ export const EXPERTISES = [
       [L("Travaillez-vous avec notre expert-comptable ?", "Do you work with our chartered accountant?"), L("Oui. Nous travaillons avec lui : il conserve la validation et la responsabilité des comptes annuels et des déclarations.", "Yes. We work alongside them: they keep validation of, and responsibility for, the annual accounts and tax filings.")],
     ],
     frame: null,
-    related: ["diagnostic", "data", "corporate"],
+    related: ["corporate", "diagnostic", "data"],
   },
   // -------------------------------------------------------------------------
   {
     id: "diagnostic", group: "expertise", photo: "quality",
+    tag: L("Pôle 4 · Risk, Governance & Transformation", "Service area 4"),
     slug: L("audit-diagnostic-risques", "audit-diagnostic-risk"),
-    name: L("Audit, diagnostic & risques", "Audit, diagnostics & risk advisory"),
-    short: L("Diagnostic financier et organisationnel, revue des processus, contrôle interne et plans d’action.", "Financial and organisational diagnostics, process reviews, internal control and action plans."),
-    seoTitle: L("Diagnostic financier et contrôle interne | CDO Consulting", "Financial diagnostics & internal control | CDO Consulting"),
-    seoDesc: L("Diagnostic financier, diagnostic organisationnel, revue des procédures et du contrôle interne, analyse des risques et plans d’action pour PME.", "Financial and organisational diagnostics, procedure and internal control reviews, risk analysis and action plans for SMEs."),
+    name: L("Risques, gouvernance & transformation", "Risk, governance & transformation"),
+    short: L("Contrôle interne, cartographie des risques, trésorerie et BFR, stratégie et organisation.", "Internal control, risk mapping, cash and working capital, strategy and organisation."),
+    seoTitle: L("Contrôle interne, risques, BFR et stratégie | CDO Consulting", "Internal control, risk, cash & strategy | CDO Consulting"),
+    seoDesc: L("Risk management, contrôle interne, gestion de trésorerie, optimisation du BFR, conseil stratégique et transformation organisationnelle pour PME et ETI.", "Risk management, internal control, cash management, working capital, strategic advice and organisational change for SMEs and mid-sized companies."),
     heroTitle: L("Comprendre ce qui ne tourne pas rond, avant que cela coûte cher", "Understand what isn’t working before it gets expensive"),
-    heroLead: L("Un regard extérieur et structuré sur vos chiffres, vos processus et vos risques, avec des constats précis et un plan d’action que vous pouvez réellement mettre en œuvre.", "An outside, structured look at your figures, processes and risks, with precise findings and an action plan you can actually carry out."),
+    heroLead: L("Un regard extérieur et structuré sur vos risques, votre trésorerie et votre organisation, avec des constats précis et un plan d’action que vos équipes peuvent réellement mettre en œuvre.", "An outside, structured look at your risks, cash and organisation, with precise findings and an action plan your teams can actually carry out."),
     problem: [
       L("Une marge qui s’érode sans explication, une trésorerie toujours tendue, des erreurs qui reviennent, des tâches faites deux fois ou pas du tout : ces signaux ont presque toujours une cause identifiable, dans les chiffres ou dans l’organisation.", "A margin eroding without explanation, cash always tight, recurring errors, tasks done twice or not at all: these signals almost always have an identifiable cause, in the figures or in the organisation."),
       L("Notre rôle est de la trouver, de la mesurer et de vous proposer des corrections réalistes. Nous travaillons à partir de vos données et d’entretiens avec vos équipes, sans jugement sur les personnes.", "Our job is to find it, measure it and propose realistic fixes. We work from your data and interviews with your teams, without judging individuals."),
     ],
     forWhom: [L("Dirigeants qui veulent un état des lieux objectif", "Leaders who want an objective assessment"), L("Entreprises en forte croissance ou en réorganisation", "Fast-growing or reorganising companies"), L("Repreneurs qui découvrent une entreprise", "Buyers getting to know a business"), L("Directions financières qui veulent renforcer leurs contrôles", "Finance teams wanting stronger controls")],
-    offer: [
-      { t: L("Diagnostic financier", "Financial diagnostics"), items: [
-        L("Analyse des états financiers et des soldes intermédiaires de gestion", "Analysis of financial statements and intermediate management balances"),
-        L("Structure des coûts, rentabilité, trésorerie et BFR", "Cost structure, profitability, cash and working capital"),
-        L("Analyse par ratios et comparaison dans le temps", "Ratio analysis and comparison over time"),
-      ] },
-      { t: L("Diagnostic organisationnel et processus", "Organisational and process diagnostics"), items: [
-        L("Cartographie et analyse des processus (achats, ventes, paie, trésorerie, clôture)", "Mapping and analysing processes (purchasing, sales, payroll, treasury, closing)"),
-        L("Analyse des procédures internes et des circuits de validation", "Review of internal procedures and approval circuits"),
-        L("Identification des dysfonctionnements, doublons et pertes de temps", "Identifying malfunctions, duplication and lost time"),
-      ] },
-      { t: L("Contrôle interne et risques", "Internal control and risk"), items: [
-        L("Évaluation du contrôle interne : séparation des tâches, autorisations, traçabilité", "Internal control assessment: segregation of duties, authorisations, traceability"),
-        L("Identification et hiérarchisation des risques financiers et opérationnels", "Identifying and prioritising financial and operational risks"),
-        L("Audit opérationnel contractuel sur un périmètre défini", "Contractual operational review on a defined scope"),
-      ] },
-      { t: L("Plan d’action", "Action plan"), items: [
-        L("Recommandations priorisées, chiffrées quand c’est possible", "Prioritised recommendations, quantified where possible"),
-        L("Accompagnement à la mise en œuvre et suivi des actions", "Support with implementation and follow-up of actions"),
-      ] },
-    ],
+    offer: serviceGroups("diagnostic"),
     value: [
       { t: L("Des constats précis", "Precise findings"), d: L("Des causes identifiées et documentées, pas des impressions.", "Causes identified and documented, not impressions.") },
       { t: L("Des priorités claires", "Clear priorities"), d: L("Ce qu’il faut corriger d’abord, selon l’enjeu et l’effort.", "What to fix first, by stake and effort.") },
@@ -122,111 +166,36 @@ export const EXPERTISES = [
       { t: L("Un plan réaliste", "A realistic plan"), d: L("Des actions que vos équipes peuvent porter.", "Actions your teams can carry.") },
     ],
     deliverables: [
+      { t: L("Prévisionnel de trésorerie", "Cash forecast"), d: L("Avec l’analyse du BFR et les leviers disponibles.", "With working capital analysis and available levers.") },
       { t: L("Rapport de diagnostic", "Diagnostic report"), d: L("Constats, analyses chiffrées, causes.", "Findings, quantified analysis, causes.") },
       { t: L("Cartographie des risques", "Risk map"), d: L("Risques hiérarchisés par probabilité et impact.", "Risks ranked by likelihood and impact.") },
       { t: L("Schémas de processus", "Process maps"), d: L("L’existant, et l’organisation cible proposée.", "Current state, and the proposed target organisation.") },
       { t: L("Plan d’action", "Action plan"), d: L("Responsables, échéances, indicateurs de suivi.", "Owners, deadlines, tracking indicators.") },
     ],
     faq: [
-      [L("Faites-vous du commissariat aux comptes ?", "Do you act as statutory auditor?"), L("Non. Nos missions d’audit opérationnel et de diagnostic sont des missions de conseil, définies par contrat. Elles ne constituent pas une certification des comptes, qui relève exclusivement d’un commissaire aux comptes.", "No. Our operational reviews and diagnostics are consulting engagements defined by contract. They are not an audit opinion on the accounts, which only a statutory auditor can provide.")],
+      [L("Faites-vous du commissariat aux comptes ?", "Do you act as statutory auditor?"), L("Non. Nos revues opérationnelles et nos diagnostics sont des missions de conseil, définies par contrat. Elles ne constituent pas une certification des comptes, qui relève exclusivement d’un commissaire aux comptes.", "No. Our operational reviews and diagnostics are consulting engagements defined by contract. They are not an audit opinion on the accounts, which only a statutory auditor can provide.")],
       [L("Combien de temps dure un diagnostic ?", "How long does a diagnostic take?"), L("Cela dépend du périmètre et de la disponibilité des informations. La durée et le calendrier sont précisés dans la proposition, après un premier échange.", "It depends on the scope and how readily information is available. Duration and timetable are set out in the proposal, after a first discussion.")],
     ],
-    frame: { title: L("Conseil, pas certification", "Consulting, not certification"), text: L("Nos audits opérationnels, diagnostics et revues de contrôle interne sont des missions contractuelles de conseil. Ils ne se substituent ni à la certification des comptes par un commissaire aux comptes, ni aux missions réservées aux experts-comptables.", "Our operational reviews, diagnostics and internal control reviews are contractual consulting engagements. They replace neither an audit opinion by a statutory auditor nor engagements reserved to chartered accountants.") },
+    frame: { title: L("Conseil, pas certification", "Consulting, not certification"), text: L("Nos revues opérationnelles, diagnostics et revues de contrôle interne sont des missions contractuelles de conseil. Ils ne se substituent ni à la certification des comptes par un commissaire aux comptes, ni aux missions réservées aux experts-comptables.", "Our operational reviews, diagnostics and internal control reviews are contractual consulting engagements. They replace neither an audit opinion by a statutory auditor nor engagements reserved to chartered accountants.") },
     related: ["performance", "corporate", "admin-fin"],
   },
   // -------------------------------------------------------------------------
   {
-    id: "corporate", group: "expertise", photo: "consulting",
-    slug: L("corporate-finance", "corporate-finance"),
-    name: L("Corporate finance & ingénierie financière", "Corporate finance & financial experting"),
-    short: L("Business plans, études de faisabilité, modélisation, valorisation, financement et croissance externe.", "Business plans, feasibility studies, modelling, valuation, financing and acquisitions."),
-    seoTitle: L("Business plan, valorisation et financement | CDO Consulting", "Business plans, valuation & financing | CDO Consulting"),
-    seoDesc: L("Business plan, étude de faisabilité, modélisation financière, valorisation d’entreprise, plan de financement et due diligence financière.", "Business plans, feasibility studies, financial modelling, business valuation, financing plans and financial due diligence."),
-    heroTitle: L("Des projets chiffrés avec rigueur, et défendables devant ceux qui financent", "Projects costed rigorously, and defensible in front of those who fund them"),
-    heroLead: L("Création, investissement, acquisition, levée de fonds ou restructuration : nous construisons les modèles, testons les hypothèses et préparons les dossiers qui vous permettent de décider et de convaincre.", "Launch, investment, acquisition, fundraising or restructuring: we build the models, test the assumptions and prepare the files that help you decide and convince."),
-    problem: [
-      L("Un projet peut être excellent et mal présenté. Les banques, les investisseurs et les associés attendent des hypothèses justifiées, des scénarios, une capacité de remboursement démontrée. Un tableur construit dans l’urgence ne résiste pas à leurs questions.", "A project can be excellent and poorly presented. Banks, investors and partners expect justified assumptions, scenarios and a demonstrated ability to repay. A spreadsheet built in a rush does not survive their questions."),
-      L("Nous vous aidons à structurer le raisonnement financier de votre projet, à en mesurer les risques et à le présenter avec des chiffres cohérents d’un bout à l’autre.", "We help you structure the financial logic of your project, measure its risks and present it with figures that are consistent from start to finish."),
-    ],
-    forWhom: [L("Créateurs et repreneurs d’entreprise", "Founders and business buyers"), L("PME qui investissent ou se développent", "SMEs investing or expanding"), L("Entreprises en recherche de financement", "Companies seeking financing"), L("Dirigeants qui préparent une cession ou une acquisition", "Leaders preparing a sale or acquisition")],
-    offer: [
-      { t: L("Business plan et faisabilité", "Business plan and feasibility"), items: [
-        L("Business plan chiffré : compte de résultat, bilan et trésorerie prévisionnels", "Costed business plan: forecast P&L, balance sheet and cash flow"),
-        L("Étude de faisabilité et de rentabilité d’un projet", "Feasibility and profitability study of a project"),
-        L("Analyse du seuil de rentabilité", "Break-even analysis"),
-      ] },
-      { t: L("Modélisation et scénarios", "Modelling and scenarios"), items: [
-        L("Modèle financier paramétrable, documenté et contrôlé", "Configurable financial model, documented and checked"),
-        L("Scénarios et analyses de sensibilité sur les hypothèses clés", "Scenarios and sensitivity analysis on key assumptions"),
-        L("Analyse de la rentabilité des investissements (VAN, TRI, délai de retour)", "Investment appraisal (NPV, IRR, payback)"),
-      ] },
-      { t: L("Valorisation et opérations", "Valuation and transactions"), items: [
-        L("Valorisation d’entreprise par plusieurs méthodes, avec leurs limites", "Business valuation using several methods, with their limits"),
-        L("Due diligence financière dans le cadre d’une acquisition", "Financial due diligence for an acquisition"),
-        L("Accompagnement aux opérations de croissance externe, aux côtés de vos conseils juridiques", "Support on acquisitions, alongside your legal advisers"),
-      ] },
-      { t: L("Financement et restructuration", "Financing and restructuring"), items: [
-        L("Plan de financement et analyse de la capacité d’endettement", "Financing plan and debt capacity analysis"),
-        L("Préparation des dossiers pour les banques et les investisseurs", "Preparing files for banks and investors"),
-        L("Restructuration financière : diagnostic, scénarios et plan de retournement chiffré", "Financial restructuring: diagnostics, scenarios and a costed turnaround plan"),
-      ] },
-    ],
-    value: [
-      { t: L("Un dossier crédible", "A credible file"), d: L("Des hypothèses sourcées et des chiffres cohérents entre eux.", "Sourced assumptions and internally consistent figures.") },
-      { t: L("Des risques mesurés", "Measured risks"), d: L("Vous savez ce qui se passe si les ventes arrivent plus tard que prévu.", "You know what happens if sales arrive later than planned.") },
-      { t: L("Une négociation mieux préparée", "Better-prepared negotiations"), d: L("Face à un banquier, un investisseur ou un vendeur.", "With a banker, an investor or a seller.") },
-      { t: L("Un outil qui reste", "A tool that stays"), d: L("Le modèle vous est remis et peut être mis à jour.", "The model is handed over and can be updated.") },
-    ],
-    deliverables: [
-      { t: L("Business plan", "Business plan"), d: L("États prévisionnels et note d’hypothèses.", "Forecast statements and an assumptions note.") },
-      { t: L("Modèle financier", "Financial model"), d: L("Paramétrable, avec scénarios.", "Configurable, with scenarios.") },
-      { t: L("Rapport de valorisation", "Valuation report"), d: L("Méthodes, fourchette de valeur, sensibilités.", "Methods, value range, sensitivities.") },
-      { t: L("Rapport de due diligence", "Due diligence report"), d: L("Points d’attention et retraitements.", "Key issues and adjustments.") },
-      { t: L("Dossier de financement", "Financing file"), d: L("Prêt à présenter à vos partenaires financiers.", "Ready to present to your financial partners.") },
-    ],
-    faq: [
-      [L("Pouvez-vous lever des fonds pour nous ?", "Can you raise funds for us?"), L("Nous préparons le dossier financier, le modèle et les éléments chiffrés, et nous vous aidons à répondre aux questions des financeurs. La relation avec les investisseurs et la négociation restent les vôtres ; les aspects juridiques relèvent de vos avocats.", "We prepare the financial file, the model and the figures, and help you answer funders’ questions. The relationship with investors and the negotiation remain yours; legal matters are for your lawyers.")],
-      [L("Une valorisation donne-t-elle un prix ?", "Does a valuation give a price?"), L("Elle donne une fourchette de valeur argumentée, selon plusieurs méthodes. Le prix résulte ensuite de la négociation entre les parties.", "It gives a reasoned value range using several methods. The price then results from negotiation between the parties.")],
-    ],
-    frame: { title: L("Le bon professionnel au bon endroit", "The right professional in the right place"), text: L("Nos travaux d’ingénierie financière sont des missions de conseil. Les actes juridiques (protocoles, garanties, statuts) relèvent de vos avocats ; les procédures collectives et amiables, des professionnels désignés par la loi. Nous travaillons à leurs côtés.", "Our financial experting work is consulting. Legal documents (agreements, warranties, articles) are for your lawyers; insolvency and pre-insolvency procedures are for the professionals designated by law. We work alongside them.") },
-    related: ["performance", "diagnostic", "data"],
-  },
-  // -------------------------------------------------------------------------
-  {
     id: "data", group: "expertise", photo: "remote",
+    tag: L("Pôle 5 · Digital, Operations & Sustainability", "Service area 5"),
     slug: L("data-analytics-digitalisation", "data-analytics-digital-finance"),
-    name: L("Data analytics & digitalisation financière", "Data analytics & digital finance"),
-    short: L("Tableaux de bord Power BI, automatisation Excel et Power Query, fiabilisation des données financières.", "Power BI dashboards, Excel and Power Query automation, reliable financial data."),
-    seoTitle: L("Tableaux de bord Power BI et reporting | CDO Consulting", "Power BI dashboards & finance reporting | CDO Consulting"),
-    seoDesc: L("Tableaux de bord Power BI, automatisation du reporting financier avec Excel, Power Query et DAX, fiabilisation des données et digitalisation des processus.", "Power BI dashboards, finance reporting automation with Excel, Power Query and DAX, reliable data and digitised finance processes."),
-    heroTitle: L("Moins de copier-coller, plus de temps pour analyser", "Less copy-paste, more time to analyse"),
-    heroLead: L("Nous automatisons votre reporting et construisons des tableaux de bord fiables avec les outils que vous avez déjà : Excel, Power Query, Power BI.", "We automate your reporting and build reliable dashboards with the tools you already have: Excel, Power Query, Power BI."),
+    name: L("Digital, opérations & durabilité", "Digital, operations & sustainability"),
+    short: L("Power BI et automatisation, achats et stocks, pilotage RH, assistance documentaire fiscale, ESG.", "Power BI and automation, purchasing and inventory, HR steering, tax paperwork support, ESG."),
+    seoTitle: L("Power BI, opérations, RH et ESG | CDO Consulting", "Power BI, operations, HR and ESG | CDO Consulting"),
+    seoDesc: L("Transformation digitale, tableaux de bord Power BI, performance opérationnelle, achats et stocks, pilotage RH, assistance documentaire et ESG.", "Digital transformation, Power BI dashboards, operational performance, purchasing and inventory, HR steering, documentary support and ESG."),
+    heroTitle: L("Des outils et des opérations au service de votre performance", "Tools and operations that serve your performance"),
+    heroLead: L("Nous automatisons vos reportings, analysons vos opérations et construisons les indicateurs qui vous manquent, de la gestion des stocks à la masse salariale et à l’ESG.", "We automate your reporting, analyse your operations and build the indicators you are missing, from inventory to payroll costs and ESG."),
     problem: [
       L("Dans beaucoup de directions financières, le reporting mensuel prend des jours : extractions, retraitements à la main, fichiers qui se contredisent. Le temps passé à produire les chiffres est pris sur le temps passé à les comprendre.", "In many finance teams, monthly reporting takes days: exports, manual adjustments, files that contradict each other. Time spent producing the figures is taken from time spent understanding them."),
-      L("Nous ne sommes pas un éditeur de logiciel. Nous sommes des financiers qui maîtrisent ces outils : nous partons de vos questions de gestion, puis nous construisons le circuit de données qui y répond automatiquement.", "We are not a software vendor. We are finance people who master these tools: we start from your management questions, then build the data flow that answers them automatically."),
+      L("La même logique vaut pour les achats, les stocks, les effectifs ou l’ESG : sans données fiables, pas de décision solide. Nous ne sommes pas un éditeur de logiciel. Nous sommes des financiers qui maîtrisent ces outils : nous partons de vos questions de gestion, puis nous construisons le circuit de données qui y répond automatiquement.", "The same applies to purchasing, inventory, staffing or ESG: without reliable data, no sound decision. We are not a software vendor. We are finance people who master these tools: we start from your management questions, then build the data flow that answers them automatically."),
     ],
     forWhom: [L("Directions financières qui passent trop de temps sur le reporting", "Finance teams spending too long on reporting"), L("Dirigeants qui veulent un tableau de bord fiable", "Leaders wanting a reliable dashboard"), L("Entreprises multi-sites ou multi-activités", "Multi-site or multi-activity companies"), L("Équipes qui veulent monter en compétence sur Excel et Power BI", "Teams wanting to build Excel and Power BI skills")],
-    offer: [
-      { t: L("Tableaux de bord", "Dashboards"), items: [
-        L("Conception de tableaux de bord Power BI : indicateurs, axes d’analyse, navigation", "Designing Power BI dashboards: indicators, analysis axes, navigation"),
-        L("Modèle de données et mesures DAX documentés", "Documented data model and DAX measures"),
-        L("Tableaux de bord de direction, commerciaux, RH ou opérationnels", "Executive, sales, HR or operational dashboards"),
-      ] },
-      { t: L("Automatisation du reporting", "Reporting automation"), items: [
-        L("Automatisation Excel et Power Query : imports, nettoyage, consolidation", "Excel and Power Query automation: imports, cleaning, consolidation"),
-        L("Reporting mensuel produit en quelques actions au lieu de plusieurs jours", "Monthly reporting produced in a few steps instead of several days"),
-        L("Modèles financiers et fichiers de pilotage robustes et contrôlés", "Robust, checked financial models and steering files"),
-      ] },
-      { t: L("Données et processus", "Data and processes"), items: [
-        L("Fiabilisation des données : référentiels, contrôles de cohérence, rapprochements", "Data reliability: master data, consistency checks, reconciliations"),
-        L("Analyse de données financières pour répondre à une question précise", "Financial data analysis to answer a specific question"),
-        L("Digitalisation des processus financiers et amélioration des outils de pilotage", "Digitising finance processes and improving steering tools"),
-      ] },
-      { t: L("Transmission", "Knowledge transfer"), items: [
-        L("Documentation des fichiers et des modèles livrés", "Documentation of delivered files and models"),
-        L("Formation de vos équipes à Excel et Power BI, sur vos propres données", "Training your teams on Excel and Power BI, using your own data"),
-      ] },
-    ],
+    offer: serviceGroups("data"),
     value: [
       { t: L("Du temps récupéré", "Time won back"), d: L("Les tâches répétitives de reporting sont automatisées.", "Repetitive reporting tasks are automated.") },
       { t: L("Une seule version des chiffres", "One version of the figures"), d: L("Les mêmes sources, les mêmes règles de calcul pour tous.", "The same sources and calculation rules for everyone.") },
@@ -244,7 +213,7 @@ export const EXPERTISES = [
       [L("Qui a accès à nos données ?", "Who has access to our data?"), L("Uniquement les personnes affectées à la mission, avec des accès nominatifs et limités, retirés en fin de mission. Les données restent dans votre environnement lorsque c’est possible.", "Only people assigned to the engagement, with named, limited access removed at the end. Data stays in your environment wherever possible.")],
     ],
     frame: null,
-    related: ["performance", "admin-fin", "diagnostic"],
+    related: ["performance", "achats", "rh"],
   },
 ];
 
@@ -252,67 +221,6 @@ export const EXPERTISES = [
 // 2. OUTSOURCING (BPO)
 // ===========================================================================
 export const BPO = [
-  // -------------------------------------------------------------------------
-  {
-    id: "admin-fin", group: "bpo", photo: "compta",
-    slug: L("finance-comptabilite-administration", "finance-accounting-admin"),
-    name: L("Finance, comptabilité & gestion administrative", "Finance, accounting & administrative support"),
-    short: L("Saisie comptable, rapprochements, préparation de la TVA et des états financiers, suivi clients et fournisseurs.", "Bookkeeping entries, reconciliations, VAT return and financial statement preparation, receivables and payables follow-up."),
-    seoTitle: L("Externalisation administrative & financière | CDO Consulting", "Outsourced finance & admin support | CDO Consulting"),
-    seoDesc: L("Production comptable externalisée : saisie, rapprochements, préparation de la TVA et des états financiers, suivi clients et fournisseurs.", "Outsourced accounting production: entries, reconciliations, VAT and financial statement preparation, receivables and payables follow-up."),
-    heroTitle: L("Un back-office financier tenu, sans alourdir votre équipe", "A well-run finance back office, without growing your team"),
-    heroLead: L("Nous réalisons la production comptable et administrative, de la saisie à la préparation des états financiers. En lien avec votre expert-comptable.", "We handle accounting and administrative production, from entries to preparing the financial statements, working alongside your chartered accountant."),
-    problem: [
-      L("Les pièces arrivent en désordre, les relances clients prennent du retard, les rapprochements attendent la fin du mois et la clôture se prépare dans l’urgence. Ce ne sont pas des tâches compliquées, mais elles demandent de la régularité, et c’est souvent ce qui manque.", "Documents arrive in a mess, customer reminders fall behind, reconciliations wait for month-end and the close is prepared in a rush. These are not complicated tasks, but they need regularity, and that is often what is missing."),
-      L("Nous assurons cette régularité : saisie au fil de l’eau, rapprochements, préparation de la TVA et des états financiers. Votre comptabilité est à jour, complète et contrôlée.", "We provide that regularity: entries as documents arrive, reconciliations, VAT and financial statement preparation. Your books are up to date, complete and checked."),
-    ],
-    forWhom: [L("PME dont l’équipe administrative est saturée", "SMEs whose admin team is overloaded"), L("Directions financières qui veulent se recentrer sur l’analyse", "Finance teams wanting to refocus on analysis"), L("Cabinets d’expertise comptable en période de forte activité", "Accounting firms in peak periods"), L("Filiales de groupes à organiser à distance", "Group subsidiaries to organise remotely")],
-    offer: [
-      { t: L("Comptabilité et fiscalité", "Accounting and tax"), items: [
-        L("Saisie comptable des pièces : achats, ventes, banque", "Bookkeeping entries: purchases, sales, bank"),
-        L("Préparation des déclarations de TVA", "Preparing VAT returns"),
-        L("Préparation des états financiers et du dossier de clôture", "Preparing financial statements and the closing file"),
-      ] },
-      { t: L("Pièces et documents", "Documents"), items: [
-        L("Réception, traitement et classement des pièces", "Receiving, processing and filing documents"),
-        L("Gestion documentaire et archivage organisé", "Document management and organised archiving"),
-        L("Contrôle de complétude et de cohérence des données", "Completeness and consistency checks on data"),
-      ] },
-      { t: L("Clients et fournisseurs", "Customers and suppliers"), items: [
-        L("Suivi des comptes clients : échéances, relances, encaissements", "Customer account follow-up: due dates, reminders, receipts"),
-        L("Suivi des comptes fournisseurs et des règlements", "Supplier account and payment follow-up"),
-        L("Préparation et contrôle des rapprochements", "Preparing and checking reconciliations"),
-      ] },
-      { t: L("Échéances, clôture et reporting", "Deadlines, closing and reporting"), items: [
-        L("Suivi des échéances administratives et financières", "Tracking administrative and financial deadlines"),
-        L("Assistance aux travaux de clôture : listes, justificatifs, préparation des dossiers", "Closing support: lists, supporting documents, file preparation"),
-        L("Préparation des éléments de reporting", "Preparing reporting data"),
-        L("Support administratif aux équipes financières", "Administrative support to finance teams"),
-      ] },
-    ],
-    value: [
-      { t: L("Une équipe soulagée", "A relieved team"), d: L("Vos collaborateurs se concentrent sur ce qui demande leur jugement.", "Your staff focus on what needs their judgement.") },
-      { t: L("Des encaissements plus rapides", "Faster collections"), d: L("Des relances régulières plutôt qu’en fin de trimestre.", "Regular reminders rather than at quarter-end.") },
-      { t: L("Des clôtures préparées", "Prepared closings"), d: L("Les éléments sont prêts avant la date, pas après.", "Information is ready before the date, not after.") },
-      { t: L("Une capacité ajustable", "Adjustable capacity"), d: L("Plus de renfort en période haute, moins le reste de l’année.", "More support in busy periods, less the rest of the year.") },
-    ],
-    deliverables: [
-      { t: L("Comptabilité à jour", "Up-to-date books"), d: L("Saisie et rapprochements tenus au rythme convenu, prêts à être revus.", "Entries and reconciliations kept up to date, ready for review.") },
-      { t: L("Déclarations de TVA préparées", "Prepared VAT returns"), d: L("Avec le détail du calcul, avant validation.", "With the calculation detail, before validation.") },
-      { t: L("États financiers préparés", "Prepared financial statements"), d: L("Bilan, compte de résultat et dossier de clôture.", "Balance sheet, income statement and closing file.") },
-      { t: L("Pièces classées et contrôlées", "Filed and checked documents"), d: L("Selon une arborescence convenue.", "In an agreed structure.") },
-      { t: L("État des encours clients et fournisseurs", "Receivables and payables status"), d: L("Avec les actions en cours.", "With actions under way.") },
-      { t: L("Rapprochements préparés", "Prepared reconciliations"), d: L("Écarts identifiés et documentés.", "Differences identified and documented.") },
-      { t: L("Calendrier des échéances", "Deadline calendar"), d: L("Partagé et tenu à jour.", "Shared and kept up to date.") },
-    ],
-    faq: [
-      [L("Travaillez-vous dans nos outils ?", "Do you work in our tools?"), L("De préférence, oui, avec des accès nominatifs limités à la mission. L’organisation est fixée lors du démarrage.", "Preferably, yes, with named access limited to the engagement. The set-up is agreed at the start.")],
-    ],
-    frame: { title: L("Un travail comptable complet", "Complete accounting work"), text: L("Nous prenons en charge le travail comptable de bout en bout, dans vos outils et selon votre organisation. Vous gardez la main sur les décisions, en lien avec votre expert-comptable.", "We take on the accounting work end to end, in your tools and in line with how you are organised. You stay in control of decisions, together with your chartered accountant."),
-      we: [L("Saisie comptable et rapprochements bancaires", "Bookkeeping entries and bank reconciliations"), L("Préparation des déclarations de TVA", "Preparing VAT returns"), L("Préparation des états financiers et du dossier de clôture", "Preparing financial statements and the closing file"), L("Suivi clients, fournisseurs et échéances", "Customer, supplier and deadline follow-up")],
-      them: [L("Les décisions et validations, selon votre organisation", "Decisions and approvals, in line with your organisation"), L("La validation des paiements, selon vos délégations", "Approving payments, under your delegations")] },
-    related: ["performance", "achats", "data"],
-  },
   // -------------------------------------------------------------------------
   {
     id: "rh", group: "bpo", photo: "paie",
@@ -366,7 +274,7 @@ export const BPO = [
     frame: { title: L("Un cadre clair", "A clear framework"), text: L("Nous intervenons en assistance administrative. Les décisions RH, le choix des candidats, l’établissement des bulletins et des déclarations sociales, ainsi que le conseil juridique, restent de votre ressort ou de celui des professionnels habilités. Lorsque nous traitons des données personnelles pour votre compte, un accord de sous-traitance (article 28 du RGPD) encadre nos obligations.", "We provide administrative support. HR decisions, candidate selection, payslips and social filings, and legal advice remain with you or the authorised professionals. When we process personal data on your behalf, a data processing agreement (Article 28 GDPR) sets out our obligations."),
       we: [L("Collecte et contrôle des variables de paie", "Collecting and checking payroll variables"), L("Tenue des dossiers du personnel", "Keeping employee files"), L("Suivi des absences, congés et échéances", "Tracking absences, leave and deadlines"), L("Sourcing et préqualification des candidats", "Sourcing and screening candidates")],
       them: [L("Établissement des bulletins et de la DSN", "Producing payslips and the DSN"), L("Décisions RH et choix des candidats", "HR decisions and candidate selection"), L("Conseil en droit du travail", "Employment law advice"), L("Responsabilité d’employeur", "Responsibility as employer")] },
-    related: ["admin-fin", "relation-client", "performance"],
+    related: ["relation-client", "data", "performance"],
   },
   // -------------------------------------------------------------------------
   {
@@ -418,7 +326,7 @@ export const BPO = [
       [L("Qui décide d’un geste commercial ?", "Who decides on a goodwill gesture?"), L("Vous. Nous appliquons les règles que vous fixez ; au-delà, la décision vous est remontée.", "You do. We apply the rules you set; beyond them, the decision is escalated to you.")],
     ],
     frame: null,
-    related: ["achats", "admin-fin", "rh"],
+    related: ["achats", "rh", "performance"],
   },
   // -------------------------------------------------------------------------
   {

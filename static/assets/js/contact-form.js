@@ -14,7 +14,7 @@ function init() {
   let turnstileToken = "";
   const track = (n, d) => window.CDO?.track?.(n, d);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const FIELDS = ["fullName", "company", "email", "phone", "role", "companySize", "services", "description", "budget", "consentPrivacy"];
+  const FIELDS = ["fullName", "company", "email", "phone", "role", "companyType", "companySize", "services", "items", "description", "urgency", "budget", "consentPrivacy"];
 
   const ERR = {
     required: FR ? "Ce champ est obligatoire." : "This field is required.",
@@ -31,9 +31,35 @@ function init() {
   const btn = form.querySelector("[data-submit]");
   form.hidden = false;
 
-  // Preselect a service from ?service=<id> (links from the offer pages).
-  const pre = new URLSearchParams(location.search).get("service");
-  if (pre) { const box = form.querySelector(`input[name="services"][value="${CSS.escape(pre)}"]`); if (box) box.checked = true; }
+  // Areas and their detailed services stay consistent: ticking a detail ticks its area,
+  // unticking an area clears its details.
+  const area = v => form.querySelector(`input[name="services"][value="${CSS.escape(v)}"]`);
+  const details = v => form.querySelector(`details[data-area="${CSS.escape(v)}"]`);
+  const refresh = () => form.querySelectorAll("details[data-area]").forEach(d => {
+    const chosen = [...d.querySelectorAll("input:checked")].map(x => x.closest("label").textContent.trim());
+    d.querySelector("[data-count]").textContent = chosen.length ? ` (${chosen.length})` : "";
+    const list = d.parentElement.querySelector("[data-picked]");
+    list.textContent = chosen.join(" · ");
+    list.hidden = !chosen.length;
+  });
+  form.addEventListener("change", e => {
+    const el = e.target;
+    if (el.name === "items" && el.checked) area(el.closest("details").dataset.area).checked = true;
+    if (el.name === "services") {
+      const d = details(el.value);
+      if (d) { d.open = el.checked; if (!el.checked) d.querySelectorAll("input:checked").forEach(x => { x.checked = false; }); }
+    }
+    refresh();
+  });
+
+  // Preselection from the service pages: ?service=<area>&p=<service>&p=<service>
+  const params = new URLSearchParams(location.search);
+  for (const v of params.getAll("service")) { const box = area(v); if (box) { box.checked = true; const d = details(v); if (d && !params.has("p")) d.open = true; } }
+  for (const v of params.getAll("p")) {
+    const box = form.querySelector(`input[name="items"][value="${CSS.escape(v)}"]`);
+    if (box) { box.checked = true; area(box.closest("details").dataset.area).checked = true; }
+  }
+  refresh();
 
   if (CFG.turnstileSiteKey) {
     const box = document.createElement("div");
@@ -58,7 +84,7 @@ function init() {
     const s = k => String(f.get(k) || "").trim();
     return {
       fullName: s("fullName"), company: s("company"), email: s("email"), phone: s("phone"), role: s("role"),
-      companySize: s("companySize"), services: f.getAll("services").map(String), description: s("description"), budget: s("budget"),
+      companySize: s("companySize"), companyType: s("companyType"), services: f.getAll("services").map(String), items: f.getAll("items").map(String), description: s("description"), urgency: s("urgency"), budget: s("budget"),
       consentPrivacy: form.querySelector('[name="consentPrivacy"]').checked,
     };
   }
@@ -115,6 +141,8 @@ function init() {
       const ref = typeof out.ref === "string" ? out.ref : "";
       track("lead_submit", { source: "contact_form" });
       form.reset();
+      form.querySelectorAll("details[data-area]").forEach(x => { x.open = false; });
+      refresh();
       delete form.dataset.tried;
       form.classList.add("is-sent");
       status("ok", FR

@@ -10,7 +10,7 @@ const pages = {};
 for (const f of files) pages["/" + f.replace(/index\.html$/, "")] = await readFile(join(DIST, f), "utf8");
 const problems = [];
 const exists = async p => { try { const s = await stat(join(DIST, p)); return s.isDirectory() ? !!(await stat(join(DIST, p, "index.html"))) : true; } catch { return false; } };
-const FORBIDDEN = [/SAAMP/i, /1\s?500\s?€/, /dhiaouni\.cdo@gmail/i, /\bvisa\b/i, /lorem ipsum/i, /expert-comptable inscrit à l’Ordre(?! en France)(?=[^.]*\bnous sommes\b)/i];
+const FORBIDDEN = [/SAAMP/i, /1\s?500\s?€/, /dhiaouni\.cdo@gmail/i, /\bvisa\b/i, /lorem ipsum/i, /expert financier/i, /financial expert\b/i, /cabinet d’expertise (financière|comptable) (habilité|inscrit)/i, /expert-comptable inscrit à l’Ordre(?! en France)(?=[^.]*\bnous sommes\b)/i];
 
 for (const [path, html] of Object.entries(pages)) {
   const need = [/<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{50,}"/, /<link rel="canonical"/, /<meta property="og:image"/, /<h1[ >]/];
@@ -39,7 +39,7 @@ for (const [path, html] of Object.entries(pages)) {
   for (const m of html.matchAll(/<img [^>]*>/g)) if (!/alt=/.test(m[0])) problems.push(`${path}: img without alt`);
   for (const m of html.matchAll(/target="_blank"(?![^>]*rel="noopener)/g)) problems.push(`${path}: target=_blank without rel=noopener`);
 }
-for (const f of ["sitemap.xml", "robots.txt", "_headers", "_redirects", "favicon.ico", "assets/img/og-fr.png", "assets/img/og-en.png", "assets/js/contact-schema.js", "assets/js/contact-form.js", "assets/js/site-config.js"]) if (!(await exists(f))) problems.push(`missing ${f}`);
+for (const f of ["sitemap.xml", "robots.txt", "_headers", "_redirects", "favicon.ico", "assets/img/og-fr.png", "assets/img/og-en.png", "assets/js/contact-schema.js", "assets/js/catalog.js", "assets/js/contact-form.js", "assets/js/site-config.js"]) if (!(await exists(f))) problems.push(`missing ${f}`);
 const sitemap = await readFile(join(DIST, "sitemap.xml"), "utf8");
 const locs = (sitemap.match(/<loc>/g) || []).length;
 if (locs !== Object.keys(pages).length - 1) problems.push(`sitemap has ${locs} urls, expected ${Object.keys(pages).length - 1}`);

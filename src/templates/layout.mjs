@@ -40,11 +40,11 @@ const UI = {
     firm: L("À propos", "About"), resources: L("Ressources", "Resources"), contact: L("Contact", "Contact"), quality: L("Qualité & confidentialité", "Quality & confidentiality"),
     allExpertises: L("Toutes nos expertises", "All areas of expertise"), allBpo: L("L’externalisation en détail", "Outsourcing in detail"),
   },
-  cta: L("Parlons de votre projet", "Let’s talk about your project"),
+  cta: L("Présenter mon besoin", "Tell us what you need"),
   menu: L("Menu", "Menu"), close: L("Fermer", "Close"),
   homeCrumb: L("Accueil", "Home"),
   tagline: L("Des chiffres fiables. Des décisions éclairées.", "Reliable figures. Informed decisions."),
-  footerAbout: L("Cabinet d’expertise financière, de conseil et d’externalisation des fonctions support, au service des entreprises françaises. Équipe basée à Tunis, aux horaires français.", "Financial expertise, consulting and support-function outsourcing for French businesses. Team based in Tunis, working French hours."),
+  footerAbout: L("Cabinet de conseil financier, stratégique et organisationnel, au service des dirigeants, des PME, des ETI et des groupes. Équipe basée à Tunis, aux horaires français.", "Financial, strategic and organisational consulting for business leaders, SMEs, mid-sized companies and groups. Team based in Tunis, working French hours."),
   follow: L("Suivez-nous", "Follow us"), soon: L("bientôt disponible", "coming soon"),
   legal: L("Mentions légales", "Legal notice"), privacy: L("Confidentialité", "Privacy"), cookies: L("Cookies", "Cookies"), manageCookies: L("Gérer les cookies", "Manage cookies"),
   rights: L("Tous droits réservés.", "All rights reserved."),
@@ -110,7 +110,7 @@ function header(lang, page) {
       <ul class="nav__list">
         <li class="nav__item has-mega">
           <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-expertises"${page.navKey === "expertises" || group === "expertise" ? ' data-current="true"' : ""}>${t(UI.nav.expertises)} ${icon("chevronDown", "nav__chev")}</button>
-          ${megaPanel(lang, "mega-expertises", EXPERTISES, fr ? "Expertise financière & conseil" : "Financial expertise & advice", fr ? "Analyser, décider, financer, piloter : le cœur de notre métier." : "Analyse, decide, finance, steer: the core of what we do.", "expertises", UI.nav.allExpertises)}
+          ${megaPanel(lang, "mega-expertises", EXPERTISES, fr ? "Conseil financier & stratégique" : "Financial & strategic consulting", fr ? "Cinq pôles pour analyser, décider, financer et piloter." : "Five service areas to analyse, decide, finance and steer.", "expertises", UI.nav.allExpertises)}
         </li>
         <li class="nav__item has-mega">
           <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bpo"${page.navKey === "bpo" || group === "bpo" ? ' data-current="true"' : ""}>${t(UI.nav.bpo)} ${icon("chevronDown", "nav__chev")}</button>
@@ -318,7 +318,7 @@ export function ctaBand(lang, opts = {}) {
   const t = T(lang);
   const fr = lang === "fr";
   const title = opts.title || (fr ? "Parlons de votre projet" : "Let’s talk about your project");
-  const text = opts.text || (fr ? "Décrivez votre situation en quelques lignes. Dhia Ouni, expert financier, étudie personnellement chaque demande et vous propose un premier échange." : "Describe your situation in a few lines. Dhia Ouni, financial expert, personally reviews every request and suggests a first conversation.");
+  const text = opts.text || (fr ? "Décrivez votre situation en quelques lignes. Dhia Ouni étudie personnellement chaque demande et vous propose un premier échange." : "Describe your situation in a few lines. Dhia Ouni personally reviews every request and suggests a first conversation.");
   return `<section class="cta-band" aria-labelledby="cta-${opts.id || "band"}">
   <div class="container cta-band__inner">
     <div>
@@ -326,9 +326,9 @@ export function ctaBand(lang, opts = {}) {
       <p>${text}</p>
     </div>
     <div class="cta-band__actions">
-      <a class="btn btn--gold btn--lg" href="${contactUrl(lang, opts.service)}">${opts.ctaLabel || (fr ? "Présenter votre besoin" : "Tell us what you need")} ${icon("arrowRight")}</a>
+      <a class="btn btn--gold btn--lg" href="${contactUrl(lang, opts.service)}">${opts.ctaLabel || (fr ? "Demander un accompagnement" : "Request support")} ${icon("arrowRight")}</a>
       <a class="cta-band__mail" href="mailto:${config.contact.email}" data-track="email_click">${icon("mail")} ${config.contact.email}</a>
-      <a class="cta-band__mail" href="${waLink(fr ? "Bonjour, je souhaite échanger avec CDO Consulting au sujet d’un projet." : "Hello, I would like to talk to CDO Consulting about a project.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} WhatsApp</a>
+      <a class="cta-band__mail" href="${waLink(fr ? "Bonjour, je souhaite échanger avec CDO Consulting au sujet d’un projet." : "Hello, I would like to talk to CDO Consulting about a project.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} ${fr ? "Échanger avec un consultant" : "Talk to a consultant"}</a>
     </div>
   </div>
 </section>`;

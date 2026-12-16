@@ -7,9 +7,10 @@ import { config } from "../config.mjs";
 import { icon } from "./icons.mjs";
 import { L } from "../content/i18n.mjs";
 import { EXPERTISES, BPO, OFFER, offerById, NOTE_REGULATED } from "../content/offer.mjs";
-import { METHOD, WHY, PILLARS, SECTORS, TOPICS, ARTICLES, GLOSSARY, HOME_FAQ } from "../content/site.mjs";
+import { METHOD, WHY, SITUATIONS, CLIENTS, MODES, SECTORS, TOPICS, ARTICLES, GLOSSARY, HOME_FAQ } from "../content/site.mjs";
+import { CATALOG, ITEMS } from "../../shared/catalog.js";
 import { PHOTOS } from "../content/photos.mjs";
-import { SERVICES, SIZES, BUDGETS } from "../../shared/contact-schema.js";
+import { SERVICES, SIZES, BUDGETS, COMPANY_TYPES, URGENCIES } from "../../shared/contact-schema.js";
 import { url, abs, T, esc, page, ctaBand, breadcrumbs, breadcrumbLd, waLink, UI, ROUTES, offerUrl, contactUrl } from "./layout.mjs";
 
 // ---------------------------------------------------------------- helpers
@@ -24,7 +25,7 @@ const pad = n => String(n).padStart(2, "0");
 const head = (title, intro = "", id = "", cls = "") => `<header class="x-head ${cls}"><h2${id ? ` id="${id}"` : ""}>${title}</h2>${intro ? `<p>${intro}</p>` : ""}</header>`;
 const arrow = (href, label, cls = "") => `<a class="link-arrow ${cls}" href="${href}">${label} ${icon("arrowRight")}</a>`;
 
-const PERSON = { "@type": "Person", name: "Dhia Ouni", jobTitle: "Expert financier / Financial expert" };
+const PERSON = { "@type": "Person", name: "Dhia Ouni", jobTitle: "Gérant / Managing director" };
 function orgLd(lang) {
   return {
     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": abs("/#organization"),
@@ -34,7 +35,7 @@ function orgLd(lang) {
     address: { "@type": "PostalAddress", addressLocality: config.contact.address.locality, addressRegion: config.contact.address.region, addressCountry: config.contact.address.countryCode },
     areaServed: [{ "@type": "Country", name: "France" }], availableLanguage: ["fr", "en"], employee: PERSON,
     sameAs: Object.values(config.social).filter(Boolean),
-    knowsAbout: ["Conseil financier", "Direction financière externalisée", "Contrôle de gestion", "Diagnostic financier", "Business plan", "Valorisation d’entreprise", "Power BI", "Externalisation des fonctions support"],
+    knowsAbout: ["Conseil financier", "Conseil stratégique", "Corporate finance", "Contrôle de gestion", "Financial Planning & Analysis", "Gestion de trésorerie", "Contrôle interne", "Business plan", "Évaluation financière", "Power BI", "Externalisation des fonctions support"],
   };
 }
 
@@ -85,44 +86,41 @@ export function home(lang, v) {
 <section class="hero hero--home x-hero" aria-labelledby="hero-title">
   <div class="container x-hero__grid">
     <div class="x-hero__copy">
-      <p class="x-kicker">${fr ? "Expertise financière · Conseil · Externalisation des fonctions support" : "Financial expertise · Consulting · Support-function outsourcing"}</p>
+      <p class="x-kicker">${fr ? "Conseil financier · Stratégie · Performance" : "Financial consulting · Strategy · Performance"}</p>
       <h1 id="hero-title">${fr ? "Des chiffres fiables.<br><em>Des décisions éclairées.</em>" : "Reliable figures.<br><em>Informed decisions.</em>"}</h1>
-      <p class="x-hero__lead">${fr ? "CDO Consulting accompagne les entreprises dans la maîtrise de leur performance financière, leurs décisions stratégiques et l’externalisation de leurs fonctions support." : "CDO Consulting helps companies master their financial performance, make strategic decisions and outsource their support functions."}</p>
+      <p class="x-hero__lead">${fr ? "CDO Consulting accompagne les dirigeants, les PME, les ETI et les groupes dans leurs décisions financières, stratégiques et organisationnelles." : "CDO Consulting supports business leaders, SMEs, mid-sized companies and groups in their financial, strategic and organisational decisions."}</p>
       <div class="x-hero__actions">
-        <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
+        <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a>
         <a class="h-link h-link--light" href="${url("expertises", lang)}">${fr ? "Découvrir nos expertises" : "Explore our expertise"}</a>
       </div>
     </div>
     <aside class="h-note" aria-label="${fr ? "Un mot de Dhia Ouni" : "A word from Dhia Ouni"}">
       <p class="h-note__kicker">${fr ? "Un mot avant de commencer" : "A word before we start"}</p>
       <p class="h-note__text">${fr ? "« Derrière chaque chiffre, il y a une décision à prendre. Notre travail consiste à rendre vos chiffres fiables, lisibles et utiles, puis à vous aider à agir. Écrivez-nous : j’étudie personnellement chaque demande. »" : "“Behind every figure, there is a decision to make. Our job is to make your figures reliable, readable and useful, then to help you act. Write to us: I personally review every request.”"}</p>
-      <p class="h-note__sign"><span class="h-note__name">Dhia Ouni</span><span class="h-note__role">${fr ? "Expert financier, gérant de CDO Consulting" : "Financial expert, managing director of CDO Consulting"}</span></p>
+      <p class="h-note__sign"><span class="h-note__name">Dhia Ouni</span><span class="h-note__role">${fr ? "Gérant de CDO Consulting" : "Managing director of CDO Consulting"}</span></p>
     </aside>
   </div>
   <div class="container">
-    <ol class="x-hero__index">
-      <li><a href="${url("expertises", lang)}"><span>01</span>${fr ? "Expertise financière & conseil" : "Financial expertise & advice"}</a></li>
-      <li><a href="${url("bpo", lang)}"><span>02</span>${fr ? "Externalisation des fonctions support" : "Support-function outsourcing"}</a></li>
-      <li><a href="${offerUrl(offerById.data, lang)}"><span>03</span>${fr ? "Data & digitalisation financière" : "Data & digital finance"}</a></li>
+    <ol class="x-hero__index x-hero__index--5">
+      ${EXPERTISES.map((s, n) => `<li><a href="${offerUrl(s, lang)}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}
     </ol>
   </div>
 </section>
 
 <section class="section section--white" aria-labelledby="home-position">
   <div class="container x-intro">
-    <h2 id="home-position" class="x-intro__title">${fr ? "Un cabinet d’expertise financière qui sait aussi faire tourner la machine." : "A financial expertise firm that also knows how to keep things running."}</h2>
+    <h2 id="home-position" class="x-intro__title">${fr ? "Un cabinet de conseil qui part de vos chiffres pour éclairer vos décisions." : "A consulting firm that starts from your figures to inform your decisions."}</h2>
     <div class="x-intro__body">
-      <p class="x-lead">${fr ? "Notre métier, c’est l’analyse financière et le conseil : comprendre vos chiffres, éclairer vos décisions, structurer vos projets. Parce que des chiffres fiables dépendent aussi de processus bien tenus, nous savons également prendre en charge les fonctions support qui les produisent." : "Our core business is financial analysis and advice: understanding your figures, informing your decisions, structuring your projects. Because reliable figures also depend on well-run processes, we can also take on the support functions that produce them."}</p>
-      <dl class="x-pillars">${PILLARS.map(p => `<div><dt>${t(p.t)}</dt><dd>${t(p.d)}</dd></div>`).join("")}</dl>
+      <p class="x-lead">${fr ? "Nous analysons, nous structurons et nous accompagnons la mise en œuvre. Retrouvez votre situation pour accéder au pôle concerné." : "We analyse, structure and support implementation. Find your situation to go to the right service area."}</p>
+      <ul class="x-situations">${SITUATIONS.map(x => `<li><a href="${offerUrl(offerById[x.to], lang)}"><strong>${t(x.t)}</strong><span>${t(x.d)}</span>${icon("arrowRight")}</a></li>`).join("")}</ul>
     </div>
   </div>
 </section>
 
 <section class="section section--warm" aria-labelledby="home-expertises">
-  <div class="container x-split">
+  <div class="container x-split x-split--cards">
     <div class="x-split__aside">
-      ${head(fr ? "Nos expertises" : "Our expertise", fr ? "Quatre domaines, un même objectif : que vos décisions reposent sur des chiffres justes." : "Four areas, one aim: decisions that rest on accurate figures.", "home-expertises")}
-      <figure class="x-figure">${photo("consulting", lang, { sizes: "(max-width: 899px) 100vw, 38vw" })}</figure>
+      ${head(fr ? "Nos expertises" : "Our expertise", fr ? "Cinq pôles complémentaires, un même objectif : que vos décisions reposent sur des chiffres justes." : "Five complementary areas, one aim: decisions that rest on accurate figures.", "home-expertises")}
       ${arrow(url("expertises", lang), fr ? "Toutes nos expertises" : "All areas of expertise")}
     </div>
     <ol class="x-index">${EXPERTISES.map((s, n) => `<li class="x-index__item">
@@ -137,13 +135,26 @@ export function home(lang, v) {
 </section>
 
 <section class="section section--navy x-bpo" aria-labelledby="home-bpo">
-  <div class="container x-split x-split--rev">
+  <div class="container x-split x-split--cards">
     <div class="x-split__aside">
       ${head(fr ? "Externaliser vos fonctions support, sans perdre la main" : "Outsource support functions without losing control", "", "home-bpo", "x-head--light")}
       <p class="x-lead x-lead--light">${fr ? "Une équipe dédiée prend le relais de tâches administratives précises. Le périmètre, les responsabilités et le calendrier sont écrits ; chaque livrable est relu avant de vous être remis ; les décisions restent les vôtres." : "A dedicated team takes over specific administrative tasks. Scope, responsibilities and timetable are in writing; every deliverable is reviewed before it reaches you; decisions stay with you."}</p>
       ${arrow(url("bpo", lang), fr ? "L’externalisation en détail" : "Outsourcing in detail", "link-arrow--light")}
     </div>
     <ul class="x-rows x-rows--light">${BPO.map(s => `<li><a href="${offerUrl(s, lang)}"><strong>${t(s.name)}</strong><span>${t(s.short)}</span></a></li>`).join("")}</ul>
+  </div>
+</section>
+
+<section class="section section--light" aria-labelledby="home-who">
+  <div class="container x-duo">
+    <div>
+      ${head(fr ? "À qui nous nous adressons" : "Who we work for", "", "home-who")}
+      <dl class="x-duo__list">${CLIENTS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
+    </div>
+    <div>
+      ${head(fr ? "Comment nous intervenons" : "How we work with you")}
+      <dl class="x-duo__list">${MODES.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
+    </div>
   </div>
 </section>
 
@@ -194,8 +205,8 @@ export function home(lang, v) {
 ${ctaBand(lang, { id: "home" })}`;
   return page(lang, {
     key: "home", v, path: url("home", lang), alt: ROUTES.home, navKey: "home", bodyClass: "is-home",
-    title: fr ? "Conseil financier, DAF externalisée et BPO | CDO Consulting" : "Financial consulting, outsourced CFO & BPO | CDO Consulting",
-    description: fr ? "Expertise financière et conseil : DAF à temps partagé, contrôle de gestion, diagnostic, business plan, Power BI et externalisation des fonctions support." : "Financial expertise and consulting: part-time CFO, management control, diagnostics, business plans, Power BI and support-function outsourcing.",
+    title: fr ? "Conseil financier et stratégique aux PME | CDO Consulting" : "Financial & strategic consulting | CDO Consulting",
+    description: fr ? "Conseil financier, corporate finance, contrôle de gestion, trésorerie, contrôle interne et Power BI : CDO Consulting accompagne dirigeants, PME, ETI et groupes." : "Financial consulting, corporate finance, management control, cash, internal control and Power BI for business leaders, SMEs, mid-sized companies and groups.",
     ld: [orgLd(lang), { "@context": "https://schema.org", "@type": "WebSite", name: "CDO Consulting", url: abs(url("home", lang)), inLanguage: lang }, faqLd(lang, HOME_FAQ)],
     body,
   });
@@ -211,11 +222,11 @@ function offerBlocks(lang, list, shift = 0) {
   <div class="container x-block${n % 2 ? " x-block--rev" : ""}">
     <figure class="x-block__media">${photo(s.photo, lang, { sizes: "(max-width: 899px) 100vw, 44vw", decorative: true })}</figure>
     <div class="x-block__body">
-      <p class="x-block__n">${pad(n0 + 1)}</p>
+      <p class="x-block__n">${pad(n0 + 1)}${s.tag ? ` <span>${t(s.tag).split(" · ")[1] || ""}</span>` : ""}</p>
       <h2 id="b-${s.id}">${t(s.name)}</h2>
       <p class="x-lead">${t(s.problem[0])}</p>
       <ul class="x-ticks">${s.offer.map(g => `<li>${t(g.t)}</li>`).join("")}</ul>
-      ${arrow(offerUrl(s, lang), fr ? "Voir le détail" : "See the details")}
+      ${arrow(offerUrl(s, lang), s.group === "expertise" ? (fr ? `Voir les ${ITEMS.filter(x => x.pole === s.id).length} prestations` : `See the ${ITEMS.filter(x => x.pole === s.id).length} services`) : (fr ? "Voir le détail" : "See the details"))}
     </div>
   </div>
 </section>`; }).join("");
@@ -225,10 +236,10 @@ export function expertisesPage(lang, v) {
   const t = T(lang); const fr = lang === "fr";
   const crumbs = [{ name: t(UI.nav.expertises), href: url("expertises", lang) }];
   const body = `
-${pageHero(lang, { crumbs, title: fr ? "L’expertise financière au service de vos décisions" : "Financial expertise that serves your decisions",
-    lead: fr ? "Piloter la performance, diagnostiquer, financer un projet, fiabiliser vos outils : quatre domaines d’intervention, conduits avec la même rigueur d’analyse." : "Steering performance, diagnosing, financing a project, making your tools reliable: four areas of work, all handled with the same analytical rigour.",
+${pageHero(lang, { crumbs, title: fr ? "Cinq pôles au service de vos décisions" : "Five service areas that serve your decisions",
+    lead: fr ? "Finance, stratégie, performance, risques et digital : choisissez un pôle, puis les prestations qui vous sont utiles." : "Finance, strategy, performance, risk and digital: choose an area, then the services you need.",
     actions: `<a class="btn btn--gold" href="${contactUrl(lang)}">${fr ? "Présenter votre besoin" : "Tell us what you need"} ${icon("arrowRight")}</a>` })}
-<nav class="x-jump" aria-label="${fr ? "Domaines d’expertise" : "Areas of expertise"}"><div class="container"><ul>${EXPERTISES.map((s, n) => `<li><a href="#b-${s.id}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ul></div></nav>
+<nav class="x-jump" aria-label="${fr ? "Nos pôles" : "Service areas"}"><div class="container"><ul>${EXPERTISES.map((s, n) => `<li><a href="#b-${s.id}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ul></div></nav>
 ${offerBlocks(lang, EXPERTISES)}
 <section class="section section--warm" aria-labelledby="exp-method">
   <div class="container">
@@ -240,8 +251,8 @@ ${regulatedNote(lang)}
 ${ctaBand(lang, { id: "expertises" })}`;
   return page(lang, {
     key: "expertises", v, path: url("expertises", lang), alt: ROUTES.expertises, navKey: "expertises",
-    title: fr ? "Expertise financière et conseil aux PME | CDO Consulting" : "Financial expertise & consulting for SMEs | CDO Consulting",
-    description: fr ? "Direction financière et performance, audit et diagnostic, corporate finance, data analytics : nos expertises au service des dirigeants." : "Finance leadership and performance, audit and diagnostics, corporate finance, data analytics: our expertise for business leaders.",
+    title: fr ? "Nos expertises en conseil financier | CDO Consulting" : "Our financial consulting expertise | CDO Consulting",
+    description: fr ? "Cinq pôles : assistance financière, corporate finance et stratégie, pilotage de la performance, risques et gouvernance, digital et opérations." : "Five areas: finance support, corporate finance and strategy, performance management, risk and governance, digital and operations.",
     ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: EXPERTISES.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
     body,
   });
@@ -265,12 +276,12 @@ export function bpoPage(lang, v) {
   ];
   const modes = [
     [L("Récurrent", "Recurring"), L("Une prise en charge continue, au mois.", "Ongoing support, month by month.")],
-    [L("Renfort de pointe", "Peak support"), L("Pour une clôture, une saison, un remplacement.", "For a closing, a season, a replacement.")],
+    [L("Renfort de pointe", "Peak support"), L("Pour une saison, un pic d’activité, un remplacement.", "For a season, a busy period, a replacement.")],
     [L("Projet", "Project"), L("Une reprise d’historique, une réorganisation, une migration.", "A backlog clean-up, a reorganisation, a migration.")],
   ];
   const body = `
 ${pageHero(lang, { crumbs, title: fr ? "Externalisation des fonctions support" : "Support-function outsourcing",
-    lead: fr ? "Administration financière, RH, relation client, achats : une équipe dédiée prend le relais de vos tâches de support, dans un cadre écrit, avec des contrôles et sous votre autorité." : "Finance administration, HR, customer service, purchasing: a dedicated team takes over your support tasks, within a written framework, with checks and under your authority.",
+    lead: fr ? "Administration RH, relation client, achats : une équipe dédiée prend le relais de vos tâches de support, dans un cadre écrit, avec des contrôles et sous votre autorité." : "HR administration, customer service, purchasing: a dedicated team takes over your support tasks, within a written framework, with checks and under your authority.",
     actions: `<a class="btn btn--gold" href="${contactUrl(lang)}">${fr ? "Demander un devis" : "Request a quote"} ${icon("arrowRight")}</a>` })}
 <section class="section section--white" aria-labelledby="bpo-why">
   <div class="container x-intro">
@@ -311,7 +322,7 @@ ${ctaBand(lang, { id: "bpo", title: fr ? "Quelles tâches voulez-vous confier ?"
   return page(lang, {
     key: "bpo", v, path: url("bpo", lang), alt: ROUTES.bpo, navKey: "bpo",
     title: fr ? "Externalisation des fonctions support (BPO) | CDO Consulting" : "Support-function outsourcing (BPO) | CDO Consulting",
-    description: fr ? "Back-office externalisé : administration financière, RH et préparation de la paie, relation client, ADV et achats. Périmètre écrit, contrôle, confidentialité." : "Outsourced back office: finance admin, HR and payroll prep, customer service, sales admin and purchasing. Written scope, quality checks, confidentiality.",
+    description: fr ? "Back-office externalisé : administration RH et préparation de la paie, relation client, ADV et achats. Périmètre écrit, contrôle, confidentialité." : "Outsourced back office: HR admin and payroll prep, customer service, sales admin and purchasing. Written scope, quality checks, confidentiality.",
     ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: BPO.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
     body,
   });
@@ -320,6 +331,51 @@ ${ctaBand(lang, { id: "bpo", title: fr ? "Quelles tâches voulez-vous confier ?"
 // =============================================================================
 // OFFER PAGE (expertise or outsourcing line)
 // =============================================================================
+// Strip linking the five service areas together (hub order), shown under the page hero.
+function poleNav(lang, current) {
+  const t = T(lang);
+  return `<nav class="x-jump x-jump--poles" aria-label="${lang === "fr" ? "Nos pôles" : "Service areas"}"><div class="container"><ul>${EXPERTISES.map((s, n) => `<li><a href="${offerUrl(s, lang)}"${s.id === current ? ' aria-current="page"' : ""}><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ul></div></nav>`;
+}
+
+// Outsourcing pages: plain list of tasks.
+function offerList(lang, s) {
+  const t = T(lang); const fr = lang === "fr";
+  return `<section class="section section--light" id="offre" aria-labelledby="offre-h">
+  <div class="container">
+    ${head(fr ? "Ce que nous faisons" : "What we do", fr ? "Vous retenez ce qui vous est utile : le périmètre est écrit avec vous avant de commencer." : "You choose what is useful to you: the scope is written with you before we start.", "offre-h")}
+    <div class="x-offer">${s.offer.map(g => `<div class="x-offer__group"><h3>${t(g.t)}</h3><ul>${g.items.map(i => `<li>${t(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+  </div>
+</section>`;
+}
+
+// Service area pages: every service can be ticked, then sent to the contact form.
+// Plain GET form (works without JavaScript); main.js only adds the counter.
+function servicePicker(lang, s) {
+  const t = T(lang); const fr = lang === "fr";
+  const groups = s.offer;
+  return `<section class="section section--light" id="offre" aria-labelledby="offre-h">
+  <div class="container">
+    ${head(fr ? "Nos prestations" : "Our services", fr ? "Cochez celles qui vous intéressent : elles seront reprises dans votre demande. Le périmètre est ensuite écrit avec vous." : "Tick the ones you are interested in: they will be added to your request. The scope is then written with you.", "offre-h")}
+    ${groups.length > 2 ? `<ul class="x-anchors">${groups.map(g => `<li><a href="#p-${g.id}">${t(g.t)}</a></li>`).join("")}</ul>` : ""}
+    <form class="x-picker" method="get" action="${url("contact", lang)}#formulaire" data-select>
+      <input type="hidden" name="service" value="${s.id}">
+      ${groups.map(g => `<fieldset class="x-fam" id="p-${g.id}">
+        <legend class="sr-only">${t(g.t)}</legend>
+        <div class="x-fam__head">
+          <h3>${t(g.t)}</h3>
+          ${g.intro ? `<p>${t(g.intro)}</p>` : ""}
+          ${g.note ? `<p class="x-fam__note">${t(g.note)}</p>` : ""}
+          ${g.see ? arrow(offerUrl(offerById[g.see], lang), fr ? `Voir aussi : ${t(offerById[g.see].name)}` : `See also: ${t(offerById[g.see].name)}`) : ""}
+        </div>
+        <ul class="x-fam__items">${g.items.map(i => `<li><label class="x-item"><input type="checkbox" name="p" value="${i.v}"><span class="x-item__mark" aria-hidden="true">${icon("check")}</span><span>${t(i)}</span></label></li>`).join("")}</ul>
+      </fieldset>`).join("")}
+      <div class="x-picker__bar"><p data-select-count aria-live="polite" data-empty="${fr ? "Sélectionnez une ou plusieurs prestations." : "Select one or more services."}">${fr ? "Sélectionnez une ou plusieurs prestations." : "Select one or more services."}</p>
+        <button class="btn btn--gold" type="submit">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</button></div>
+    </form>
+  </div>
+</section>`;
+}
+
 export function offerPage(lang, s, v) {
   const t = T(lang); const fr = lang === "fr";
   const isExp = s.group === "expertise";
@@ -328,8 +384,9 @@ export function offerPage(lang, s, v) {
   const related = s.related.map(id => offerById[id]).filter(Boolean);
   const body = `
 ${pageHero(lang, { crumbs, title: t(s.heroTitle), lead: t(s.heroLead), cls: "x-phero--offer",
-    actions: `<a class="btn btn--gold" href="${contactUrl(lang, s.id)}">${fr ? "Présenter votre besoin" : "Tell us what you need"} ${icon("arrowRight")}</a><a class="h-link h-link--light" href="#offre">${fr ? "Ce que nous faisons" : "What we do"}</a>`,
-    aside: `<p class="x-phero__tag">${t(s.name)}</p>` })}
+    actions: `<a class="btn btn--gold" href="${contactUrl(lang, s.id)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a><a class="h-link h-link--light" href="#offre">${isExp ? (fr ? "Voir les prestations" : "See the services") : (fr ? "Ce que nous faisons" : "What we do")}</a>`,
+    aside: `<p class="x-phero__tag">${t(s.tag || s.name)}</p>` })}
+${isExp ? poleNav(lang, s.id) : ""}
 
 <section class="section section--white" aria-labelledby="probleme">
   <div class="container x-intro">
@@ -346,12 +403,7 @@ ${pageHero(lang, { crumbs, title: t(s.heroTitle), lead: t(s.heroLead), cls: "x-p
   </div>
 </section>
 
-<section class="section section--light" id="offre" aria-labelledby="offre-h">
-  <div class="container">
-    ${head(fr ? "Ce que nous faisons" : "What we do", fr ? "Vous retenez ce qui vous est utile : le périmètre est écrit avec vous avant de commencer." : "You choose what is useful to you: the scope is written with you before we start.", "offre-h")}
-    <div class="x-offer">${s.offer.map(g => `<div class="x-offer__group"><h3>${t(g.t)}</h3><ul>${g.items.map(i => `<li>${t(i)}</li>`).join("")}</ul></div>`).join("")}</div>
-  </div>
-</section>
+${isExp ? servicePicker(lang, s) : offerList(lang, s)}
 
 <section class="section section--navy" aria-labelledby="valeur">
   <div class="container">
@@ -463,8 +515,8 @@ export function firmPage(lang, v) {
   ];
   const E = config.contact;
   const body = `
-${pageHero(lang, { crumbs, title: fr ? "Un regard d’expert financier sur vos chiffres" : "A financial expert’s view of your figures",
-    lead: fr ? "CDO Consulting est un cabinet d’expertise financière, de conseil et d’externalisation des fonctions support, au service des entreprises françaises." : "CDO Consulting is a financial expertise, consulting and support-function outsourcing firm serving French businesses." })}
+${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, stratégique et organisationnel" : "A financial, strategic and organisational consulting firm",
+    lead: fr ? "CDO Consulting accompagne les dirigeants, les PME, les ETI, les groupes et les investisseurs, en France et à l’international." : "CDO Consulting supports business leaders, SMEs, mid-sized companies, groups and investors, in France and internationally." })}
 <section class="section section--white" aria-labelledby="presentation">
   <div class="container x-intro">
     <h2 id="presentation" class="x-intro__title">${fr ? "Le cabinet" : "The firm"}</h2>
@@ -487,12 +539,12 @@ ${pageHero(lang, { crumbs, title: fr ? "Un regard d’expert financier sur vos c
     <div class="x-person__card">
       <div class="profile__mono" aria-hidden="true">DO</div>
       <p class="x-person__name">Dhia Ouni</p>
-      <p class="x-person__role">${fr ? "Expert financier · Gérant" : "Financial expert · Managing director"}<br>${fr ? "Certifié RGPD" : "GDPR certified"}</p>
+      <p class="x-person__role">${fr ? "Gérant" : "Managing director"}<br>${fr ? "Certifié RGPD" : "GDPR certified"}</p>
       <a class="btn btn--outline btn--block" href="${contactUrl(lang)}">${fr ? "Écrire à Dhia Ouni" : "Write to Dhia Ouni"}</a>
     </div>
     <div>
       <h2 id="direction">${fr ? "La direction du cabinet" : "Leadership"}</h2>
-      <p class="x-lead">${fr ? "Dhia Ouni, expert financier, dirige CDO Consulting. Son approche est celle d’un financier : partir des données, structurer le raisonnement, mesurer les risques, et ramener chaque analyse à une décision concrète." : "Dhia Ouni, a financial expert, leads CDO Consulting. Dhia Ouni’s approach is that of a finance professional: start from the data, structure the reasoning, measure the risks, and bring every analysis back to a concrete decision."}</p>
+      <p class="x-lead">${fr ? "Dhia Ouni dirige CDO Consulting. Son approche est celle d’un financier : partir des données, structurer le raisonnement, mesurer les risques, et ramener chaque analyse à une décision concrète." : "Dhia Ouni leads CDO Consulting. Dhia Ouni’s approach is that of a finance professional: start from the data, structure the reasoning, measure the risks, and bring every analysis back to a concrete decision."}</p>
       <p>${fr ? "Dhia Ouni est également certifié en protection des données personnelles (RGPD) : une compétence utile dès qu’une mission touche à des données de salariés, de clients ou de fournisseurs." : "Dhia Ouni also holds a GDPR (personal data protection) certification, a useful skill whenever an engagement involves employee, customer or supplier data."}</p>
       <p>${fr ? "Dhia Ouni étudie personnellement chaque nouvelle demande, définit le périmètre des missions avec les clients et supervise les travaux qui engagent une analyse ou une recommandation." : "Dhia Ouni personally reviews every new request, defines the scope of engagements with clients and supervises work that involves analysis or recommendations."}</p>
     </div>
@@ -530,7 +582,7 @@ ${ctaBand(lang, { id: "firm" })}`;
   return page(lang, {
     key: "firm", v, path: url("firm", lang), alt: ROUTES.firm, navKey: "firm",
     title: fr ? "À propos du cabinet CDO Consulting" : "About CDO Consulting",
-    description: fr ? "CDO Consulting, cabinet d’expertise financière, de conseil et d’externalisation dirigé par Dhia Ouni, expert financier : vision, mission, valeurs et méthode." : "CDO Consulting, a financial expertise, consulting and outsourcing firm led by Dhia Ouni, financial expert: vision, mission, values and method.",
+    description: fr ? "CDO Consulting, cabinet de conseil financier, stratégique et organisationnel dirigé par Dhia Ouni : vision, mission, valeurs et méthode." : "CDO Consulting, a financial, strategic and organisational consulting firm led by Dhia Ouni: vision, mission, values and method.",
     ld: [breadcrumbLd(lang, crumbs), orgLd(lang)],
     body,
   });
@@ -558,7 +610,7 @@ export function qualityPage(lang, v) {
   ];
   const raci = [
     [L("Réalisation des travaux convenus", "Carrying out the agreed work"), "x", ""],
-    [L("Production comptable (saisie, TVA, états financiers)", "Accounting production (entries, VAT, financial statements)"), "x", ""],
+    [L("Tenue des comptes, comptes annuels et déclarations", "Keeping the books, annual accounts and tax returns"), "", "x"],
     [L("Relecture de chaque livrable", "Reviewing every deliverable"), "x", ""],
     [L("Supervision des analyses et recommandations", "Supervising analysis and recommendations"), "x", ""],
     [L("Transmission des informations", "Providing information"), "", "x"],
@@ -596,7 +648,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Rien ne part sans avoir été relu" : "N
     <h2 id="gdpr" class="x-intro__title">${fr ? "Données personnelles et transferts" : "Personal data and transfers"}</h2>
     <div class="x-intro__body">
       <p class="x-lead">${fr ? "Notre équipe est basée en Tunisie : si vous nous écrivez depuis la France ou un autre pays de l’Union européenne, vos données sont reçues et traitées depuis la Tunisie, hors de l’Union européenne." : "Our team is based in Tunisia: if you write to us from France or another EU country, your data is received and processed from Tunisia, outside the European Union."}</p>
-      <p>${fr ? "Dhia Ouni, expert financier et gérant du cabinet, est certifié en protection des données personnelles (RGPD). Cette expertise guide notre organisation, nos procédures internes et les clauses contractuelles convenues avec chaque client." : "Dhia Ouni, financial expert and managing director of the firm, holds a GDPR (personal data protection) certification. This expertise shapes our organisation, our internal procedures and the contractual clauses agreed with each client."}</p>
+      <p>${fr ? "Dhia Ouni, gérant du cabinet, est certifié en protection des données personnelles (RGPD). Cette compétence guide notre organisation, nos procédures internes et les clauses contractuelles convenues avec chaque client." : "Dhia Ouni, managing director of the firm, holds a GDPR (personal data protection) certification. This expertise shapes our organisation, our internal procedures and the contractual clauses agreed with each client."}</p>
       <p>${fr ? "Notre politique de confidentialité décrit ce traitement, nos prestataires techniques et vos droits. Pour les missions impliquant des données personnelles, les garanties applicables sont prévues au contrat ; vous pouvez nous interroger à tout moment sur ces garanties." : "Our privacy policy describes this processing, our technical providers and your rights. For engagements involving personal data, the applicable safeguards are set out in the contract; you can ask us about them at any time."}</p>
       ${arrow(url("privacy", lang), fr ? "Politique de confidentialité" : "Privacy policy")}
     </div>
@@ -672,8 +724,16 @@ function contactForm(lang) {
   const opt = (list, ph) => `<option value="">${ph}</option>` + list.map(o => `<option value="${o.v}">${esc(o[lang])}</option>`).join("");
   const input = (name, label, { type = "text", req = false, auto = "", max = 120, help = "", ph = "" } = {}) => `<div class="field" data-field="${name}"><label for="cf-${name}">${label}${req ? "" : ` <span class="field__opt">${fr ? "(facultatif)" : "(optional)"}</span>`}</label>
       <input id="cf-${name}" name="${name}" type="${type}"${auto ? ` autocomplete="${auto}"` : ""} maxlength="${max}"${req ? " required" : ""}${ph ? ` placeholder="${ph}"` : ""} aria-describedby="${help ? `cf-${name}-help ` : ""}cf-${name}-err">${help ? `<p class="field__help" id="cf-${name}-help">${help}</p>` : ""}${err(name)}</div>`;
-  const svc = (group, title) => `<p class="cf-group">${title}</p>` + SERVICES.filter(group).map(s => `<label class="choice"><input type="checkbox" name="services" value="${s.v}"><span class="choice__mark">${icon("check")}</span><span>${esc(s[lang])}</span></label>`).join("");
-  const exp = ["performance", "diagnostic", "corporate", "data"];
+  const choice = (name, x) => `<label class="choice"><input type="checkbox" name="${name}" value="${x.v}"><span class="choice__mark">${icon("check")}</span><span>${esc(x[lang])}</span></label>`;
+  const areas = SERVICES.filter(x => CATALOG[x.v]);
+  const others = SERVICES.filter(x => !CATALOG[x.v]);
+  // Each area, with its detailed services in a closed <details>.
+  const area = x => `<div class="cf-area">${choice("services", x)}
+            <details class="cf-items" data-area="${x.v}"><summary>${fr ? "Préciser les prestations" : "Choose detailed services"}<span data-count></span>${icon("chevronDown")}</summary>
+              <div class="cf-items__list" tabindex="0" role="group" aria-label="${esc(x[lang])}">${CATALOG[x.v].map(g => `<fieldset><legend>${esc(g[lang])}</legend>${g.items.map(i => `<label class="x-item"><input type="checkbox" name="items" value="${i.v}"><span class="x-item__mark" aria-hidden="true">${icon("check")}</span><span>${esc(i[lang])}</span></label>`).join("")}</fieldset>`).join("")}</div>
+            </details><p class="cf-picked" data-picked hidden></p></div>`;
+  const select = (name, label, list, ph, req = false, help = "") => `<div class="field" data-field="${name}"><label for="cf-${name}">${label}${req ? "" : ` <span class="field__opt">${fr ? "(facultatif)" : "(optional)"}</span>`}</label>
+          <select id="cf-${name}" name="${name}"${req ? " required" : ""} aria-describedby="${help ? `cf-${name}-help ` : ""}cf-${name}-err">${opt(list, ph)}</select>${help ? `<p class="field__help" id="cf-${name}-help">${help}</p>` : ""}${err(name)}</div>`;
   return `<form class="cf-form" id="contact-form" data-endpoint="/api/contact" novalidate hidden>
       <div class="cf-grid">
         ${input("fullName", fr ? "Nom et prénom" : "Full name", { req: true, auto: "name" })}
@@ -681,20 +741,21 @@ function contactForm(lang) {
         ${input("email", fr ? "Adresse email professionnelle" : "Business email address", { type: "email", req: true, auto: "email", max: 160, ph: fr ? "prenom.nom@entreprise.fr" : "firstname.lastname@company.com" })}
         ${input("phone", fr ? "Téléphone" : "Phone", { type: "tel", auto: "tel", max: 40 })}
         ${input("role", fr ? "Fonction" : "Job title", { auto: "organization-title", ph: fr ? "Ex. : Directeur général, DAF" : "E.g. CEO, CFO" })}
-        <div class="field" data-field="companySize"><label for="cf-companySize">${fr ? "Taille de l’entreprise" : "Company size"}</label>
-          <select id="cf-companySize" name="companySize" required aria-describedby="cf-companySize-err">${opt(SIZES, fr ? "Choisir…" : "Choose…")}</select>${err("companySize")}</div>
-        <fieldset class="field field--full" data-field="services"><legend>${fr ? "Services recherchés" : "Services needed"}</legend>
-          <p class="field__help" id="cf-services-help">${fr ? "Une ou plusieurs réponses." : "One or more answers."}</p>
+        ${select("companyType", fr ? "Type d’entreprise" : "Company type", COMPANY_TYPES, fr ? "Choisir…" : "Choose…")}
+        ${select("companySize", fr ? "Taille de l’entreprise" : "Company size", SIZES, fr ? "Choisir…" : "Choose…", true)}
+        ${select("urgency", fr ? "Niveau d’urgence" : "Urgency", URGENCIES, fr ? "Non précisé" : "Not specified")}
+        <fieldset class="field field--full" data-field="services"><legend>${fr ? "Domaine d’intervention et prestations" : "Area of work and services"}</legend>
+          <p class="field__help" id="cf-services-help">${fr ? "Cochez un ou plusieurs domaines, puis précisez les prestations si vous le souhaitez." : "Tick one or more areas, then choose detailed services if you wish."}</p>
           <div class="choices cf-services" aria-describedby="cf-services-help cf-services-err">
-            <div>${svc(s => exp.includes(s.v), fr ? "Expertise & conseil" : "Expertise & advice")}</div>
-            <div>${svc(s => !exp.includes(s.v), fr ? "Externalisation" : "Outsourcing")}</div>
+            <p class="cf-group">${fr ? "Conseil" : "Consulting"}</p>
+            ${areas.map(area).join("")}
+            <p class="cf-group">${fr ? "Externalisation et autres demandes" : "Outsourcing and other requests"}</p>
+            ${others.map(x => choice("services", x)).join("")}
           </div>${err("services")}</fieldset>
         <div class="field field--full" data-field="description"><label for="cf-description">${fr ? "Description du besoin" : "Description of your need"}</label>
           <textarea id="cf-description" name="description" maxlength="3000" required aria-describedby="cf-description-help cf-description-err" placeholder="${fr ? "Ex. : PME industrielle de 40 salariés, nous voulons un tableau de bord mensuel et un prévisionnel de trésorerie." : "E.g. a 40-employee manufacturing SME; we want a monthly dashboard and a cash forecast."}"></textarea>
           <p class="field__help" id="cf-description-help">${fr ? "20 caractères minimum. N’indiquez pas de données sensibles (santé, numéros de sécurité sociale, coordonnées bancaires)." : "At least 20 characters. Please do not include sensitive data (health, social security numbers, bank details)."}</p>${err("description")}</div>
-        <div class="field" data-field="budget"><label for="cf-budget">${fr ? "Budget indicatif" : "Indicative budget"} <span class="field__opt">${fr ? "(facultatif)" : "(optional)"}</span></label>
-          <select id="cf-budget" name="budget" aria-describedby="cf-budget-help cf-budget-err">${opt(BUDGETS, fr ? "Non précisé" : "Not specified")}</select>
-          <p class="field__help" id="cf-budget-help">${fr ? "Pour la mission ou par an, selon votre besoin." : "For the engagement or per year, as relevant."}</p>${err("budget")}</div>
+        ${select("budget", fr ? "Budget indicatif" : "Indicative budget", BUDGETS, fr ? "Non précisé" : "Not specified", false, fr ? "Pour la mission ou par an, selon votre besoin." : "For the engagement or per year, as relevant.")}
         <div class="field field--full consent-box" data-field="consentPrivacy"><label class="choice"><input type="checkbox" name="consentPrivacy" aria-describedby="cf-consentPrivacy-err"><span class="choice__mark">${icon("check")}</span><span>${fr ? "J’accepte que CDO Consulting utilise ces informations pour répondre à ma demande." : "I agree that CDO Consulting may use this information to answer my request."}</span></label>
           <p>${fr ? `Ces informations servent uniquement à traiter votre demande. Voir notre <a href="${url("privacy", lang)}">politique de confidentialité</a>.` : `This information is only used to handle your request. See our <a href="${url("privacy", lang)}">privacy policy</a>.`}</p>${err("consentPrivacy")}</div>
       </div>
@@ -714,7 +775,7 @@ export function contactPage(lang, v) {
     [L("Proposition", "Proposal"), L("un périmètre, des livrables, un calendrier et des honoraires écrits.", "a written scope, deliverables, timetable and fees.")],
   ];
   const body = `
-${pageHero(lang, { crumbs, title: fr ? "Parlons de votre projet" : "Let’s talk about your project",
+${pageHero(lang, { crumbs, title: fr ? "Présentez-nous votre besoin" : "Tell us what you need",
     lead: fr ? "Quelques lignes suffisent pour commencer. Nous revenons vers vous pour un premier échange, sans engagement." : "A few lines are enough to start. We will get back to you for a first conversation, with no commitment." })}
 <section class="section section--light" id="formulaire" aria-labelledby="cf-title">
   <div class="container cf-layout">
@@ -740,7 +801,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Parlons de votre projet" : "Let’s talk
 </section>`;
   return page(lang, {
     key: "contact", v, path: url("contact", lang), alt: ROUTES.contact, navKey: "contact", bodyClass: "is-contact", contactForm: true,
-    title: fr ? "Contact : parlons de votre projet | CDO Consulting" : "Contact: let’s talk about your project | CDO Consulting",
+    title: fr ? "Contact : présentez votre besoin | CDO Consulting" : "Contact: tell us what you need | CDO Consulting",
     description: fr ? "Présentez votre besoin en conseil financier ou en externalisation : formulaire, email, téléphone ou WhatsApp. Réponse personnelle de Dhia Ouni." : "Tell us about your financial consulting or outsourcing need: form, email, phone or WhatsApp. A personal reply from Dhia Ouni.",
     ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ContactPage", name: "Contact", url: abs(url("contact", lang)), about: { "@id": abs("/#organization") } }],
     body,

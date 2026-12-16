@@ -20,13 +20,27 @@ export const WHY = [
   { t: L("Finance et opérations réunies", "Finance and operations together"), d: L("Le même cabinet peut diagnostiquer un processus, le reprendre en main et mesurer le résultat.", "The same firm can diagnose a process, take it in hand and measure the result.") },
 ];
 
-// ------------------------------------------------------------------ pillars (positioning)
-export const PILLARS = [
-  { t: L("Expertise financière", "Financial expertise"), d: L("Analyse, diagnostic, modélisation et valorisation.", "Analysis, diagnostics, modelling and valuation.") },
-  { t: L("Conseil stratégique", "Strategic advice"), d: L("Préparer les décisions qui engagent l’entreprise.", "Preparing decisions that commit the company.") },
-  { t: L("Accompagnement opérationnel", "Operational support"), d: L("Budget, trésorerie, reporting, au rythme de votre activité.", "Budget, cash, reporting, at the pace of your business.") },
-  { t: L("Externalisation", "Outsourcing"), d: L("Les fonctions support confiées à une équipe dédiée.", "Support functions handed to a dedicated team.") },
-  { t: L("Digitalisation", "Digitalisation"), d: L("Des outils de pilotage fiables et automatisés.", "Reliable, automated steering tools.") },
+// ------------------------------------------------------------------ typical situations → service area
+export const SITUATIONS = [
+  { to: "admin-fin", t: L("Vos chiffres ne sont pas fiables", "Your figures are not reliable"), d: L("Écarts inexpliqués, clôtures difficiles, données dispersées.", "Unexplained differences, difficult closings, scattered data.") },
+  { to: "corporate", t: L("Vous préparez un projet ou une acquisition", "You are planning a project or an acquisition"), d: L("Business plan, évaluation, dossier pour les financeurs.", "Business plan, valuation, a file for funders.") },
+  { to: "performance", t: L("Vous pilotez sans visibilité", "You are steering without visibility"), d: L("Budget, marges, indicateurs et reporting à construire.", "Budgets, margins, indicators and reporting to build.") },
+  { to: "diagnostic", t: L("La trésorerie est tendue ou les risques mal maîtrisés", "Cash is tight or risks are poorly controlled"), d: L("BFR, contrôle interne, organisation à revoir.", "Working capital, internal control, organisation to review.") },
+  { to: "data", t: L("Vos équipes perdent du temps", "Your teams are losing time"), d: L("Reporting manuel, processus lents, stocks et achats peu suivis.", "Manual reporting, slow processes, poorly tracked inventory and purchasing.") },
+];
+
+// ------------------------------------------------------------------ who we work for / how we work
+export const CLIENTS = [
+  [L("Dirigeants de PME", "SME owners"), L("Un appui de direction financière à votre mesure.", "Senior finance support at your scale.")],
+  [L("ETI et directions financières", "Mid-sized companies and finance departments"), L("Une capacité d’analyse et de projet supplémentaire.", "Extra analysis and project capacity.")],
+  [L("Groupes et filiales", "Groups and subsidiaries"), L("Un reporting homogène et des contrôles partagés.", "Consistent reporting and shared controls.")],
+  [L("Investisseurs et repreneurs", "Investors and business buyers"), L("Une lecture financière claire avant de vous engager.", "A clear financial reading before you commit.")],
+];
+export const MODES = [
+  [L("Mission ponctuelle", "One-off engagement"), L("Un diagnostic, un business plan, une étude.", "A diagnostic, a business plan, a study.")],
+  [L("Temps partagé", "Part-time"), L("Quelques jours par mois à vos côtés.", "A few days a month at your side.")],
+  [L("Renfort d’équipe", "Team support"), L("Pour une période chargée ou une transition.", "For a busy period or a transition.")],
+  [L("Projet de transformation", "Transformation project"), L("Du cadrage à la mise en œuvre.", "From scoping to implementation.")],
 ];
 
 // ------------------------------------------------------------------ sectors
@@ -81,7 +95,7 @@ export const GLOSSARY = [
 // ------------------------------------------------------------------ home FAQ
 export const HOME_FAQ = [
   [L("Que fait CDO Consulting ?", "What does CDO Consulting do?"),
-   L("CDO Consulting est un cabinet d’expertise financière et de conseil. Nous aidons les dirigeants à piloter leur performance (budget, trésorerie, contrôle de gestion), à analyser leur situation (diagnostics, contrôle interne), à financer et valoriser leurs projets (business plans, modélisation, valorisation) et à fiabiliser leurs outils (Power BI, automatisation). Nous prenons aussi en charge des fonctions support : administration financière, RH, relation client et achats.", "CDO Consulting is a financial expertise and consulting firm. We help leaders steer performance (budget, cash, management control), analyse their position (diagnostics, internal control), finance and value their projects (business plans, modelling, valuation) and make their tools reliable (Power BI, automation). We also take on support functions: finance administration, HR, customer service and purchasing.")],
+   L("CDO Consulting est un cabinet de conseil financier, stratégique et organisationnel. Nos cinq pôles : assistance aux équipes financières, corporate finance et stratégie, pilotage de la performance, risques et transformation, digital et opérations. Nous prenons aussi en charge des fonctions support : administration RH, relation client et achats.", "CDO Consulting is a financial, strategic and organisational consulting firm. Our five service areas are support for finance teams, corporate finance and strategy, performance management, risk and transformation, and digital and operations. We also take on support functions: HR administration, customer service and purchasing.")],
   [L("Comment travaillez-vous avec une entreprise française depuis la Tunisie ?", "How do you work with a French company from Tunisia?"),
    L("Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français et en français. Les échanges passent par les canaux convenus (email, téléphone, visioconférence, espace de partage sécurisé), selon un calendrier fixé au démarrage. Selon la mission, Dhia Ouni peut se déplacer dans vos locaux.", "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours and in French. We communicate through agreed channels (email, phone, video call, secure file sharing) on a timetable set at the start. Depending on the engagement, Dhia Ouni can visit your premises.")],
   [L("Peut-on confier une seule mission ?", "Can we start with a single engagement?"),
@@ -90,4 +104,6 @@ export const HOME_FAQ = [
    L("Chaque proposition est établie après un premier échange : elle dépend du périmètre, du volume, de la complexité et de la durée. Aucun tarif automatique n’est affiché sur ce site.", "Each proposal follows a first discussion: it depends on scope, volume, complexity and duration. No automatic pricing is shown on this site.")],
   [L("Comment nos données sont-elles protégées ?", "How is our data protected?"),
    L("Accès nominatifs limités aux personnes affectées à la mission et retirés en fin de mission, canaux d’échange convenus, engagement de confidentialité, et accord de sous-traitance RGPD lorsque nous traitons des données personnelles pour votre compte. Le traitement depuis la Tunisie est expliqué dans notre politique de confidentialité.", "Named access limited to the people on the engagement and removed at the end, agreed exchange channels, a confidentiality commitment, and a GDPR data processing agreement when we process personal data on your behalf. Processing from Tunisia is explained in our privacy policy.")],
+  [L("Quelles missions ne réalisez-vous pas ?", "What work do you not do?"),
+   L("Les travaux réservés aux professions réglementées : tenue et certification des comptes, audit légal, expertise judiciaire, conseil juridique ou fiscal. Pour ces sujets, nous travaillons en lien avec vos professionnels habilités.", "Work reserved to regulated professions: keeping and certifying accounts, statutory audits, court expert work, legal or tax advice. On these matters, we work alongside your authorised professionals.")],
 ];

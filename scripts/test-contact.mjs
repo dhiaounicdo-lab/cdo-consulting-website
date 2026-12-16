@@ -6,7 +6,7 @@ import { validateContact, validateContactField, contactText } from "../shared/co
 
 const base = {
   fullName: "Camille Martin", company: "Atelier Martin SAS", email: "camille@exemple.fr", phone: "+33 6 12 34 56 78", role: "Directrice générale",
-  companySize: "10-49", services: ["performance", "rh"], description: "Nous voulons un tableau de bord mensuel et un prévisionnel de trésorerie.",
+  companySize: "10-49", services: ["performance", "rh"], items: ["pf-rolling", "pf-kpi"], companyType: "eti", urgency: "1-3mois", description: "Nous voulons un tableau de bord mensuel et un prévisionnel de trésorerie.",
   budget: "5-15k", consentPrivacy: true,
 };
 const env = { RESEND_API_KEY: "re_test", MAIL_FROM: "CDO <site@consulting-cdo.com>" };
@@ -30,18 +30,20 @@ let r = await run(req(payload()));
 assert.equal(r.status, 200); assert.equal(r.body.ok, true); assert.ok(r.body.id);
 const m = sent[0];
 assert.deepEqual(m.to, ["dhiaouni@consulting-cdo.com"]); assert.equal(m.reply_to, "camille@exemple.fr");
-for (const s of ["Camille Martin", "Atelier Martin SAS", "Directrice générale", "10 à 49 salariés", "Direction financière & performance", "RH & paie", "De 5 000 à 15 000 €", "tableau de bord mensuel"]) assert.ok(m.text.includes(s), s);
+for (const s of ["Camille Martin", "Atelier Martin SAS", "Directrice générale", "10 à 49 salariés", "Performance & pilotage de gestion", "RH & paie", "Rolling Forecast", "Définition et suivi des KPI", "ETI", "Dans un à trois mois", "De 5 000 à 15 000 €", "tableau de bord mensuel"]) assert.ok(m.text.includes(s), s);
 assert.ok(m.subject.includes("Camille Martin") && m.subject.includes("Atelier Martin SAS")); ok("valid request → email with all fields, labels, reply-to");
 
-sent = []; r = await run(req(payload({ ...base, phone: "", role: "", budget: "" })));
-assert.equal(r.status, 200); ok("optional fields (phone, role, budget) may be empty");
+sent = []; r = await run(req(payload({ ...base, phone: "", role: "", budget: "", items: [], companyType: "", urgency: "" })));
+assert.equal(r.status, 200);
+r = await run(req(payload((({ items, companyType, urgency, ...old }) => old)(base))));
+assert.equal(r.status, 200); ok("optional fields may be empty or absent (pages still open from before an update)");
 
 sent = []; await run(req(payload({ ...base, fullName: "<img src=x onerror=1>" })));
 assert.ok(!sent[0].html.includes("<img src=x")); ok("HTML is escaped");
 
 for (const [field, value, code] of [["fullName", "", "required"], ["company", "", "required"], ["email", "", "required"], ["email", "pas-un-email", "email"],
   ["phone", "abc", "phone"], ["companySize", "", "required"], ["companySize", "9999", "option"], ["services", [], "services"], ["services", ["audit-legal"], "option"],
-  ["services", "rh", "services"], ["description", "trop court", "minlength"], ["budget", "1M", "option"], ["consentPrivacy", false, "consentPrivacy"]]) {
+  ["services", "rh", "services"], ["items", ["audit-legal"], "option"], ["items", ["pf-kpi", "pf-kpi"], "option"], ["companyType", "x", "option"], ["urgency", "x", "option"], ["description", "trop court", "minlength"], ["budget", "1M", "option"], ["consentPrivacy", false, "consentPrivacy"]]) {
   r = await run(req(payload({ ...base, [field]: value })));
   assert.equal(r.status, 422, field); assert.equal(r.body.errors[field], code, `${field}=${JSON.stringify(value)}`);
 }
