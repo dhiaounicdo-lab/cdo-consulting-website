@@ -77,71 +77,136 @@ function regulatedNote(lang, id = "cadre") {
 </section>`;
 }
 
+
+// Named contact card, as on large firms' service pages: a real person to write to.
+function personCard(lang, service) {
+  const fr = lang === "fr";
+  return `<aside class="i-person" aria-label="${fr ? "Votre interlocuteur" : "Your contact"}">
+      <p class="i-tag">${fr ? "Votre interlocuteur" : "Your contact"}</p>
+      <div class="i-person__id"><span class="i-person__avatar" aria-hidden="true">DO</span>
+        <div><p class="i-person__name">Dhia Ouni</p><p class="i-person__role">${fr ? "Expert financier · Gérant" : "Financial expert · Managing director"}</p><p class="i-person__meta">${fr ? "Certifié RGPD · La Nouvelle Soukra, Tunisie" : "GDPR certified · La Nouvelle Soukra, Tunisia"}</p></div></div>
+      <p>${fr ? "Il lit chaque demande, vous rappelle pour comprendre votre situation et définit avec vous le périmètre de la mission." : "He reads every request, calls you back to understand your situation and defines the scope of the engagement with you."}</p>
+      <a class="btn btn--primary btn--block" href="${contactUrl(lang, service)}">${fr ? "Envoyer un message" : "Send a message"} ${icon("arrowRight")}</a>
+    </aside>`;
+}
+
+// Closing contact tiles: four ways to reach us, each one a real channel.
+function contactTiles(lang) {
+  const fr = lang === "fr"; const c = config.contact;
+  const tile = (href, ic, title, text, ext = false) => `<li><a class="i-tile" href="${href}"${ext ? ' target="_blank" rel="noopener noreferrer" data-track="whatsapp_click"' : ""}>${icon(ic)}<strong>${title}</strong><span>${text}</span></a></li>`;
+  return `<section class="section section--light i-contact" aria-labelledby="home-contact">
+  <div class="container">
+    <p class="i-tag">${fr ? "Contact" : "Contact"}</p>
+    ${head(fr ? "Un besoin ? Parlons de votre situation." : "A need? Let’s talk about your situation.", fr ? "Choisissez le moyen qui vous convient : la réponse vient toujours de Dhia Ouni." : "Choose whichever suits you: the reply always comes from Dhia Ouni.", "home-contact")}
+    <ul class="i-tiles">
+      ${tile(contactUrl(lang), "arrowRight", fr ? "Présenter mon besoin" : "Tell us what you need", fr ? "Le formulaire, en quelques minutes" : "The form, in a few minutes")}
+      ${tile(`mailto:${c.email}`, "mail", fr ? "Écrire un email" : "Send an email", c.email)}
+      ${tile(`tel:${c.phoneE164}`, "phone", fr ? "Appeler" : "Call", c.phoneDisplay)}
+      ${tile(waLink(fr ? "Bonjour, je souhaite échanger avec CDO Consulting." : "Hello, I would like to talk to CDO Consulting."), "whatsapp", fr ? "Échanger sur WhatsApp" : "Chat on WhatsApp", fr ? "Aux horaires de bureau français" : "During French office hours", true)}
+    </ul>
+  </div>
+</section>`;
+}
+
 // =============================================================================
 // HOME
 // =============================================================================
 export function home(lang, v) {
   const t = T(lang); const fr = lang === "fr";
   const body = `
-<section class="hero hero--home x-hero" aria-labelledby="hero-title">
-  <div class="container x-hero__grid">
-    <div class="x-hero__copy">
-      <p class="x-kicker">${fr ? "Conseil financier · Stratégie · Performance" : "Financial consulting · Strategy · Performance"}</p>
-      <h1 id="hero-title">${fr ? "Des chiffres fiables.<br><em>Des décisions éclairées.</em>" : "Reliable figures.<br><em>Informed decisions.</em>"}</h1>
-      <p class="x-hero__lead">${fr ? "CDO Consulting accompagne les dirigeants, les PME, les ETI et les groupes dans leurs décisions financières, stratégiques et organisationnelles." : "CDO Consulting supports business leaders, SMEs, mid-sized companies and groups in their financial, strategic and organisational decisions."}</p>
-      <div class="x-hero__actions">
-        <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a>
-        <a class="h-link h-link--light" href="${url("expertises", lang)}">${fr ? "Découvrir nos expertises" : "Explore our expertise"}</a>
-      </div>
+<section class="hero hero--home x-hero i-hero" aria-labelledby="hero-title">
+  <div class="i-hero__media" aria-hidden="true">${photo("hero", lang, { eager: true, decorative: true })}</div>
+  <div class="container i-hero__inner">
+    <p class="i-tag i-tag--light">${fr ? "Conseil financier · Stratégie · Performance" : "Financial consulting · Strategy · Performance"}</p>
+    <h1 id="hero-title">${fr ? "Des chiffres fiables.<br><em>Des décisions éclairées.</em>" : "Reliable figures.<br><em>Informed decisions.</em>"}</h1>
+    <p class="i-hero__lead">${fr ? "CDO Consulting accompagne les dirigeants, les PME, les ETI et les groupes dans leurs décisions financières, stratégiques et organisationnelles." : "CDO Consulting supports business leaders, SMEs, mid-sized companies and groups in their financial, strategic and organisational decisions."}</p>
+    <div class="i-hero__actions">
+      <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a>
+      <a class="h-link h-link--light" href="${url("expertises", lang)}">${fr ? "Découvrir nos expertises" : "Explore our expertise"}</a>
     </div>
-    <aside class="h-note" aria-label="${fr ? "Un mot de Dhia Ouni" : "A word from Dhia Ouni"}">
-      <p class="h-note__kicker">${fr ? "Un mot avant de commencer" : "A word before we start"}</p>
-      <p class="h-note__text">${fr ? "« Derrière chaque chiffre, il y a une décision à prendre. Notre travail consiste à rendre vos chiffres fiables, lisibles et utiles, puis à vous aider à agir. Écrivez-nous : j’étudie personnellement chaque demande. »" : "“Behind every figure, there is a decision to make. Our job is to make your figures reliable, readable and useful, then to help you act. Write to us: I personally review every request.”"}</p>
-      <p class="h-note__sign"><span class="h-note__name">Dhia Ouni</span><span class="h-note__role">${fr ? "Expert financier, gérant de CDO Consulting" : "Financial expert, managing director of CDO Consulting"}</span></p>
-    </aside>
   </div>
-  <div class="container">
-    <ol class="x-hero__index x-hero__index--5">
-      ${EXPERTISES.map((s, n) => `<li><a href="${offerUrl(s, lang)}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}
-    </ol>
-  </div>
+  <nav class="i-hero__poles" aria-label="${fr ? "Nos cinq pôles" : "Our five service areas"}">
+    <ol class="container">${EXPERTISES.map((s, n) => `<li><a href="${offerUrl(s, lang)}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ol>
+  </nav>
 </section>
 
-<section class="section section--white" aria-labelledby="home-position">
+<section class="section section--white" aria-labelledby="home-help">
   <div class="container x-intro">
-    <h2 id="home-position" class="x-intro__title">${fr ? "Un cabinet de conseil qui part de vos chiffres pour éclairer vos décisions." : "A consulting firm that starts from your figures to inform your decisions."}</h2>
-    <div class="x-intro__body">
-      <p class="x-lead">${fr ? "Nous analysons, nous structurons et nous accompagnons la mise en œuvre. Retrouvez votre situation pour accéder au pôle concerné." : "We analyse, structure and support implementation. Find your situation to go to the right service area."}</p>
-      <ul class="x-situations">${SITUATIONS.map(x => `<li><a href="${offerUrl(offerById[x.to], lang)}"><strong>${t(x.t)}</strong><span>${t(x.d)}</span>${icon("arrowRight")}</a></li>`).join("")}</ul>
+    <div>
+      <p class="i-tag">${fr ? "Votre situation" : "Your situation"}</p>
+      <h2 id="home-help" class="x-intro__title">${fr ? "Comment pouvons-nous vous aider ?" : "How can we help?"}</h2>
+      <p class="x-lead">${fr ? "Nous partons de vos chiffres pour éclairer vos décisions : nous analysons, nous structurons, puis nous accompagnons la mise en œuvre." : "We start from your figures to inform your decisions: we analyse, we structure, then we support implementation."}</p>
     </div>
+    <ul class="x-situations">${SITUATIONS.map(x => `<li><a href="${offerUrl(offerById[x.to], lang)}"><strong>${t(x.t)}</strong><span>${t(x.d)}</span>${icon("arrowRight")}</a></li>`).join("")}</ul>
   </div>
 </section>
 
-<section class="section section--warm" aria-labelledby="home-expertises">
-  <div class="container x-split x-split--cards">
-    <div class="x-split__aside">
-      ${head(fr ? "Nos expertises" : "Our expertise", fr ? "Cinq pôles complémentaires, un même objectif : que vos décisions reposent sur des chiffres justes." : "Five complementary areas, one aim: decisions that rest on accurate figures.", "home-expertises")}
+<section class="section section--light" aria-labelledby="home-expertises">
+  <div class="container">
+    <div class="x-headrow">
+      <div><p class="i-tag">${fr ? "Nos expertises" : "Our expertise"}</p>
+      ${head(fr ? "Cinq pôles, un même objectif : des décisions qui reposent sur des chiffres justes" : "Five areas, one aim: decisions that rest on accurate figures", "", "home-expertises")}</div>
       ${arrow(url("expertises", lang), fr ? "Toutes nos expertises" : "All areas of expertise")}
     </div>
-    <ol class="x-index">${EXPERTISES.map((s, n) => `<li class="x-index__item">
-      <span class="x-index__n">${pad(n + 1)}</span>
-      <div>
-        <h3><a href="${offerUrl(s, lang)}">${t(s.name)}</a></h3>
-        <p>${t(s.short)}</p>
-        <p class="x-index__more">${s.offer.slice(0, 3).map(g => t(g.t)).join(" · ")}</p>
-      </div>
-    </li>`).join("")}</ol>
+    <ul class="i-cards">${EXPERTISES.map((s, n) => `<li class="i-card">
+      <a href="${offerUrl(s, lang)}">
+        <figure class="i-card__media">${photo(s.photo, lang, { sizes: "(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw", decorative: true })}</figure>
+        <div class="i-card__body">
+          <p class="i-tag">${fr ? "Pôle" : "Area"} ${pad(n + 1)}</p>
+          <h3>${t(s.name)}</h3>
+          <p>${t(s.short)}</p>
+          <span class="i-card__more">${fr ? "En savoir plus" : "Learn more"} ${icon("arrowRight")}</span>
+        </div>
+      </a></li>`).join("")}
+      <li class="i-card i-card--cta">
+        <a href="${contactUrl(lang)}">
+          <div class="i-card__body">
+            <p class="i-tag i-tag--light">${fr ? "Besoin d’orientation ?" : "Not sure where to start?"}</p>
+            <h3>${fr ? "Décrivez votre situation, nous vous orientons vers le bon pôle." : "Describe your situation and we will point you to the right area."}</h3>
+            <span class="i-card__more">${fr ? "Présenter mon besoin" : "Tell us what you need"} ${icon("arrowRight")}</span>
+          </div>
+        </a></li>
+    </ul>
   </div>
 </section>
 
-<section class="section section--navy x-bpo" aria-labelledby="home-bpo">
-  <div class="container x-split x-split--cards">
-    <div class="x-split__aside">
-      ${head(fr ? "Externaliser vos fonctions support, sans perdre la main" : "Outsource support functions without losing control", "", "home-bpo", "x-head--light")}
-      <p class="x-lead x-lead--light">${fr ? "Une équipe dédiée prend le relais de tâches administratives précises. Le périmètre, les responsabilités et le calendrier sont écrits ; chaque livrable est relu avant de vous être remis ; les décisions restent les vôtres." : "A dedicated team takes over specific administrative tasks. Scope, responsibilities and timetable are in writing; every deliverable is reviewed before it reaches you; decisions stay with you."}</p>
-      ${arrow(url("bpo", lang), fr ? "L’externalisation en détail" : "Outsourcing in detail", "link-arrow--light")}
+<section class="i-facts" aria-label="${fr ? "CDO Consulting en chiffres" : "CDO Consulting in figures"}">
+  <ul class="container">
+    <li><strong>${EXPERTISES.length}</strong><span>${fr ? "pôles d’expertise en conseil financier, stratégique et organisationnel" : "service areas in financial, strategic and organisational consulting"}</span></li>
+    <li><strong>${ITEMS.length}</strong><span>${fr ? "prestations détaillées, décrites selon leur périmètre réel" : "detailed services, described as they really are"}</span></li>
+    <li><strong>${BPO.length}</strong><span>${fr ? "fonctions support que vous pouvez externaliser" : "support functions you can outsource"}</span></li>
+    <li><strong>1</strong><span>${fr ? "interlocuteur : chaque demande est lue par Dhia Ouni" : "point of contact: every request is read by Dhia Ouni"}</span></li>
+  </ul>
+</section>
+
+<section class="section section--white" aria-labelledby="home-bpo">
+  <div class="container">
+    <div class="x-headrow">
+      <div><p class="i-tag">${fr ? "Externalisation" : "Outsourcing"}</p>
+      ${head(fr ? "Externaliser vos fonctions support, sans perdre la main" : "Outsource support functions without losing control", fr ? "Une équipe dédiée prend le relais de tâches précises. Le périmètre et les responsabilités sont écrits ; chaque livrable est relu ; les décisions restent les vôtres." : "A dedicated team takes over specific tasks. Scope and responsibilities are in writing; every deliverable is reviewed; decisions stay with you.", "home-bpo")}</div>
+      ${arrow(url("bpo", lang), fr ? "L’externalisation en détail" : "Outsourcing in detail")}
     </div>
-    <ul class="x-rows x-rows--light">${BPO.map(s => `<li><a href="${offerUrl(s, lang)}"><strong>${t(s.name)}</strong><span>${t(s.short)}</span></a></li>`).join("")}</ul>
+    <ul class="i-cards i-cards--3">${BPO.map(s => `<li class="i-card">
+      <a href="${offerUrl(s, lang)}">
+        <figure class="i-card__media">${photo(s.photo, lang, { sizes: "(max-width: 699px) 100vw, 33vw", decorative: true })}</figure>
+        <div class="i-card__body">
+          <p class="i-tag">${fr ? "Externalisation" : "Outsourcing"}</p>
+          <h3>${t(s.name)}</h3>
+          <p>${t(s.short)}</p>
+          <span class="i-card__more">${fr ? "En savoir plus" : "Learn more"} ${icon("arrowRight")}</span>
+        </div>
+      </a></li>`).join("")}</ul>
+  </div>
+</section>
+
+<section class="i-founder" aria-labelledby="home-founder">
+  <div class="container i-founder__grid">
+    <div>
+      <p class="i-tag">${fr ? "Un mot avant de commencer" : "A word before we start"}</p>
+      <h2 id="home-founder" class="sr-only">${fr ? "Le mot de Dhia Ouni" : "A word from Dhia Ouni"}</h2>
+      <blockquote class="i-founder__quote"><p>${fr ? "« Derrière chaque chiffre, il y a une décision à prendre. Notre travail consiste à rendre vos chiffres fiables, lisibles et utiles, puis à vous aider à agir. Écrivez-nous : j’étudie personnellement chaque demande. »" : "“Behind every figure, there is a decision to make. Our job is to make your figures reliable, readable and useful, then to help you act. Write to us: I personally review every request.”"}</p></blockquote>
+    </div>
+    ${personCard(lang)}
   </div>
 </section>
 
@@ -160,7 +225,8 @@ export function home(lang, v) {
 
 <section class="section section--white" aria-labelledby="home-why">
   <div class="container">
-    ${head(fr ? "Pourquoi CDO Consulting" : "Why CDO Consulting", fr ? "Pas de promesse spectaculaire : une façon de travailler." : "No spectacular promises: a way of working.", "home-why")}
+    <p class="i-tag">${fr ? "Notre différence" : "What sets us apart"}</p>
+    ${head(fr ? "Pourquoi nous choisir ?" : "Why choose us?", fr ? "Pas de promesse spectaculaire : une façon de travailler." : "No spectacular promises: a way of working.", "home-why")}
     <ol class="x-why">${WHY.map((w, n) => `<li><span class="x-why__n">${pad(n + 1)}</span><h3>${t(w.t)}</h3><p>${t(w.d)}</p></li>`).join("")}</ol>
   </div>
 </section>
@@ -168,7 +234,8 @@ export function home(lang, v) {
 <section class="section section--light" aria-labelledby="home-sectors">
   <div class="container">
     <div class="x-headrow">
-      ${head(fr ? "Les secteurs que nous accompagnons" : "Sectors we work with", fr ? "Les enjeux financiers changent d’un métier à l’autre ; la méthode, elle, s’adapte." : "Financial issues differ from one business to another; the method adapts.", "home-sectors")}
+      <div><p class="i-tag">${fr ? "Secteurs" : "Sectors"}</p>
+      ${head(fr ? "Les secteurs que nous accompagnons" : "Sectors we work with", fr ? "Les enjeux financiers changent d’un métier à l’autre ; la méthode, elle, s’adapte." : "Financial issues differ from one business to another; the method adapts.", "home-sectors")}</div>
       ${arrow(url("sectors", lang), fr ? "Voir les secteurs" : "See sectors")}
     </div>
     <ul class="x-sectors">${SECTORS.map(s => `<li><h3>${t(s.t)}</h3><p>${t(s.d)}</p></li>`).join("")}</ul>
@@ -177,7 +244,8 @@ export function home(lang, v) {
 
 <section class="section section--white" aria-labelledby="home-method">
   <div class="container">
-    ${head(fr ? "Notre méthode" : "Our method", fr ? "Cinq étapes, les mêmes pour une mission de conseil ou d’externalisation." : "Five steps, the same for an advisory or an outsourcing engagement.", "home-method")}
+    <p class="i-tag">${fr ? "Méthode" : "Method"}</p>
+    ${head(fr ? "Comment se déroule une mission" : "How an engagement runs", fr ? "Cinq étapes, les mêmes pour une mission de conseil ou d’externalisation." : "Five steps, the same for an advisory or an outsourcing engagement.", "home-method")}
     ${methodSteps(lang)}
   </div>
 </section>
@@ -202,7 +270,7 @@ export function home(lang, v) {
     ${faq(lang, HOME_FAQ)}
   </div>
 </section>
-${ctaBand(lang, { id: "home" })}`;
+${contactTiles(lang)}`;
   return page(lang, {
     key: "home", v, path: url("home", lang), alt: ROUTES.home, navKey: "home", bodyClass: "is-home",
     title: fr ? "Conseil financier et stratégique aux PME | CDO Consulting" : "Financial & strategic consulting | CDO Consulting",
@@ -417,6 +485,16 @@ ${isExp ? servicePicker(lang, s) : offerList(lang, s)}
       ${head(fr ? "Ce que vous recevez" : "What you receive", fr ? "Des livrables concrets, relus avant de vous être remis." : "Concrete deliverables, reviewed before they reach you.", "livrables")}
     </div>
     <dl class="x-deliv">${s.deliverables.map(x => `<div><dt>${t(x.t)}</dt><dd>${t(x.d)}</dd></div>`).join("")}</dl>
+  </div>
+</section>
+
+<section class="section section--light x-section-tight" aria-label="${fr ? "Votre interlocuteur" : "Your contact"}">
+  <div class="container i-person-row">
+    <div>
+      <h2 class="x-intro__title">${fr ? "Parlons de votre situation" : "Let’s talk about your situation"}</h2>
+      <p class="x-lead">${fr ? "Un premier échange permet de comprendre votre besoin et de vous dire, simplement, si nous pouvons vous aider." : "A first conversation lets us understand your need and tell you, plainly, whether we can help."}</p>
+    </div>
+    ${personCard(lang, s.id)}
   </div>
 </section>
 ${s.frame ? `
