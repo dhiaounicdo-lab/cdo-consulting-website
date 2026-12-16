@@ -292,6 +292,7 @@ ${alt.fr ? `<link rel="alternate" hreflang="fr" href="${abs(alt.fr)}">
 <meta property="og:image:alt" content="CDO Consulting — ${lang === "fr" ? "Des chiffres fiables. Des décisions éclairées." : "Reliable figures. Informed decisions."}">
 <meta name="twitter:card" content="summary_large_image">
 <script src="/assets/js/boot.js?v=${p.v}"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css?v=${p.v}">
 <script src="/assets/js/site-config.js?v=${p.v}" defer></script>
 <script src="/assets/js/main.js?v=${p.v}" defer></script>${config.cfAnalyticsToken && config.cfAnalyticsManualSnippet ? `
