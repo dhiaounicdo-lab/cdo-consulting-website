@@ -28,7 +28,7 @@ export const config = {
   // Official social accounts. Leave empty ("") until the accounts exist:
   // empty entries are shown as "bientôt disponible" and are NOT clickable.
   social: {
-    linkedin: "https://www.linkedin.com/in/cdo-consulting-b26b4a456/",
+    linkedin: "",
     facebook: "https://www.facebook.com/profile.php?id=61597365508323",
     instagram: "https://www.instagram.com/cdo_consulting/",
     tiktok: "",
