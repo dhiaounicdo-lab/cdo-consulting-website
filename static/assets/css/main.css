@@ -1723,8 +1723,8 @@ h1, h2, h3, .x-hero h1 em, .x-sectorlist h3, .x-index h3, .x-rows strong, .x-pil
   .x-split--cards .x-index__item:last-child { grid-column: 1 / -1; }
   .x-sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* Between the burger menu and wide screens the header button does not fit: Contact stays in the menu. */
-@media (min-width: 1024px) and (max-width: 1290px) { .site-header .header-cta { display: none; } }
+/* Between the burger menu and wide screens: tighter nav, "Contact" link hidden (the button leads there). */
+@media (min-width: 1024px) and (max-width: 1290px) { .nav__item--contact { display: none; } .nav__link { padding: 10px 8px; font-size: .9rem; } .site-header__inner { gap: 14px; } .site-header .header-cta { padding-inline: .95em; } }
 @media (max-width: 1023px) {
   /* FR / EN next to the menu button */
   .site-header__actions { gap: 8px; }
@@ -1889,3 +1889,20 @@ h1 { font-weight: 800; letter-spacing: -.03em; }
 .soc-btns--card .btn:not(:first-child) .soc-btns__long { display: none; }
 .soc-btns--card .btn:not(:first-child) .soc-btns__short { display: inline; }
 .soc-btns--footer { align-items: flex-start; margin-top: 18px; }
+
+/* "Présenter mon besoin" stays reachable on every screen size, even while scrolling:
+   header button (fixed header) from 600px up, bottom dock on phones. */
+.cta-dock { display: none; }
+@media (min-width: 600px) and (max-width: 1023px) {
+  .site-header .header-cta { display: inline-flex; }
+}
+@media (max-width: 599px) {
+  .cta-dock { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 95; gap: 10px; align-items: center; padding: 10px var(--gutter, 16px) calc(10px + env(safe-area-inset-bottom)); background: rgba(11, 24, 40, .96); border-top: 1px solid rgba(197, 164, 109, .35); box-shadow: 0 -10px 28px -14px rgba(0, 0, 0, .5); backdrop-filter: blur(8px); transition: transform .3s var(--ease), opacity .3s; }
+  .cta-dock__btn { flex: 1; min-height: 48px; }
+  .cta-dock__wa { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: #1F9D55; color: #fff; }
+  .cta-dock__wa .ic { width: 26px; height: 26px; }
+  .wa-float { display: none !important; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  body.menu-open .cta-dock, body.consent-visible .cta-dock { transform: translateY(110%); opacity: 0; pointer-events: none; }
+}
+@media print { .cta-dock { display: none !important; } }

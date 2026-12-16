@@ -210,7 +210,11 @@ function footer(lang) {
     </ul>
   </div>
 </footer>
-<a class="wa-float" href="${waLink()}" target="_blank" rel="noopener noreferrer" aria-label="${t(UI.whatsapp)}" data-track="whatsapp_click">${icon("whatsapp")}</a>`;
+<a class="wa-float" href="${waLink()}" target="_blank" rel="noopener noreferrer" aria-label="${t(UI.whatsapp)}" data-track="whatsapp_click">${icon("whatsapp")}</a>
+<div class="cta-dock" aria-label="${fr ? "Contact rapide" : "Quick contact"}" role="region">
+  <a class="btn btn--gold cta-dock__btn" href="${contactUrl(lang)}" data-track="dock_cta">${t(UI.cta)} ${icon("arrowRight")}</a>
+  <a class="cta-dock__wa" href="${waLink()}" target="_blank" rel="noopener noreferrer" aria-label="${t(UI.whatsapp)}" data-track="whatsapp_click">${icon("whatsapp")}</a>
+</div>`;
 }
 
 // ---------------------------------------------------------------- consent UI
