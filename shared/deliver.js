@@ -5,7 +5,8 @@
 //  2. Email notification, through either:
 //     - Cloudflare Email (preferred): the "MAILER" send_email binding (wrangler.jsonc) and the
 //       MAIL_TO secret, a verified Email Routing destination address. Sender: MAIL_SENDER, or
-//       site@consulting-cdo.com by default (the domain uses Cloudflare Email Routing); or
+//       site@notify.consulting-cdo.com by default (subdomain set up in Cloudflare Email Sending:
+//       the main domain's mail stays with Microsoft 365); or
 //     - Resend: RESEND_API_KEY + MAIL_FROM.
 // The visitor is told "sent" ONLY if at least one of them really succeeded:
 // the email provider accepted the message, or D1 confirmed the insert.
@@ -13,7 +14,7 @@
 import { saveLead, setEmailStatus } from "./leads-store.js";
 
 const DEFAULT_TO = "dhiaouni@consulting-cdo.com";
-const DEFAULT_SENDER = "site@consulting-cdo.com";
+const DEFAULT_SENDER = "site@notify.consulting-cdo.com";
 
 // EmailMessage comes from the Workers runtime module "cloudflare:email" (loaded only when used,
 // so the code also runs in Node tests, which inject a stand-in with _setEmailMessageClass).

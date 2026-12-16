@@ -79,7 +79,7 @@ Dès qu'un pixel est renseigné, le bandeau cookies apparaît automatiquement (T
 | Variable | Obligatoire | Exemple / rôle |
 |---|---|---|
 | `MAIL_TO` | non* | **Secret.** Adresse qui reçoit les demandes par email via Cloudflare Email (liaison `MAILER`). Doit être une adresse de destination **vérifiée** dans Email Routing (actuellement la boîte Gmail vers laquelle `dhiaouni@consulting-cdo.com` est redirigée) |
-| `MAIL_SENDER` | non | Expéditeur Cloudflare Email. Par défaut : `site@consulting-cdo.com` |
+| `MAIL_SENDER` | non | Expéditeur Cloudflare Email. Par défaut : `site@notify.consulting-cdo.com` (sous-domaine activé dans Cloudflare Email Sending) |
 | `RESEND_API_KEY` | non | Alternative à Cloudflare Email : clé API Resend (`re_…`). **Ne jamais la mettre dans le code** |
 | `MAIL_FROM` | non | Avec Resend : `CDO Consulting <site@consulting-cdo.com>` — domaine vérifié dans Resend |
 | `TURNSTILE_SECRET` | non | Clé secrète Turnstile (si `turnstileSiteKey` est renseignée) |
@@ -140,7 +140,7 @@ En local (`npm run dev`), le tableau de bord est ouvert sans authentification su
 ### Emails : boîte Outlook et notifications du site (en place)
 - **Boîte aux lettres** : `dhiaouni@consulting-cdo.com` est une boîte **Microsoft 365** (Email Essentials, achetée chez GoDaddy, 3 licences, renouvellement le 4 décembre 2027). Webmail : https://outlook.office.com. Gestion des boîtes : GoDaddy → *Email & Office*.
 - DNS (Cloudflare) : MX `consultingcdo-com02e.mail.protection.outlook.com`, CNAME `autodiscover` → `autodiscover.outlook.com`, CNAME `email` → `email.secureserver.net`, TXT `MS=ms21376025`, SPF `include:secureserver.net include:_spf.mx.cloudflare.net`, DMARC `p=quarantine`. Cloudflare Email Routing est **désactivé** (il remplacerait les MX Microsoft).
-- **Notifications des formulaires** : envoyées par le Worker via la liaison `send_email` **`MAILER`** (`wrangler.jsonc`), de `site@consulting-cdo.com` vers `MAIL_TO` (secret : adresse de destination vérifiée dans Cloudflare Email Routing, actuellement la boîte Gmail de CDO Consulting).
+- **Notifications des formulaires** : envoyées par le Worker via la liaison `send_email` **`MAILER`** (`wrangler.jsonc`), de `site@notify.consulting-cdo.com` vers `MAIL_TO` (secret : adresse de destination vérifiée dans Cloudflare). Le sous-domaine `notify` est activé dans Cloudflare Email Sending ; la messagerie du domaine principal reste chez Microsoft 365, ne pas activer Email Routing sur le domaine principal.
 
 ### Alternative : Resend (envoi des emails)
 1. Créer un compte sur resend.com, ajouter le domaine `consulting-cdo.com`.

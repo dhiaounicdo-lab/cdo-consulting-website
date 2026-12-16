@@ -94,9 +94,9 @@ const MAILER = { async send(msg) { if (mailerFails) throw new Error("destination
 const before = resendCalls;
 r = await call(contactPost, post("/contact/", { ...contact, fullName: "Zoé Durand" }, 20000), { DB: DB2, MAILER, MAIL_TO: "owner@example.com", RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
 assert.equal(r.status, 200); assert.equal(r.body.emailed, true); assert.equal(resendCalls, before);
-assert.equal(sent.length, 1); assert.equal(sent[0].from, "site@consulting-cdo.com"); assert.equal(sent[0].to, "owner@example.com");
+assert.equal(sent.length, 1); assert.equal(sent[0].from, "site@notify.consulting-cdo.com"); assert.equal(sent[0].to, "owner@example.com");
 const mimeRaw = sent[0].raw;
-assert.match(mimeRaw, /^From: Site CDO Consulting <site@consulting-cdo\.com>\r\n/); assert.match(mimeRaw, /\r\nReply-To: <jean@exemple\.fr>\r\n/);
+assert.match(mimeRaw, /^From: Site CDO Consulting <site@notify\.consulting-cdo\.com>\r\n/); assert.match(mimeRaw, /\r\nReply-To: <jean@exemple\.fr>\r\n/);
 assert.match(mimeRaw, /\r\nSubject: =\?UTF-8\?B\?/); assert.match(mimeRaw, /multipart\/alternative/);
 const subj = mimeRaw.match(/\r\nSubject: ([\s\S]*?)\r\n(?! )/)[1].split(/\r\n /).map(w => Buffer.from(w.slice(10, -2), "base64").toString("utf8")).join("");
 assert.ok(subj.startsWith(`[${r.body.ref}] `), subj); assert.ok(subj.includes("Zoé"));
