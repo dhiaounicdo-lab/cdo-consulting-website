@@ -355,10 +355,9 @@ function servicePicker(lang, s) {
   const groups = s.offer;
   return `<section class="section section--light" id="offre" aria-labelledby="offre-h">
   <div class="container">
-    ${head(fr ? "Nos prestations" : "Our services", fr ? "Cochez celles qui vous intéressent : elles seront reprises dans votre demande. Le périmètre est ensuite écrit avec vous." : "Tick the ones you are interested in: they will be added to your request. The scope is then written with you.", "offre-h")}
+    ${head(fr ? "Nos prestations" : "Our services", fr ? "Le périmètre exact de chaque mission est défini et écrit avec vous." : "The exact scope of each engagement is defined and written with you.", "offre-h")}
     ${groups.length > 2 ? `<ul class="x-anchors">${groups.map(g => `<li><a href="#p-${g.id}">${t(g.t)}</a></li>`).join("")}</ul>` : ""}
-    <form class="x-picker" method="get" action="${url("contact", lang)}#formulaire" data-select>
-      <input type="hidden" name="service" value="${s.id}">
+    <div class="x-picker">
       ${groups.map(g => `<fieldset class="x-fam" id="p-${g.id}">
         <legend class="sr-only">${t(g.t)}</legend>
         <div class="x-fam__head">
@@ -367,11 +366,11 @@ function servicePicker(lang, s) {
           ${g.note ? `<p class="x-fam__note">${t(g.note)}</p>` : ""}
           ${g.see ? arrow(offerUrl(offerById[g.see], lang), fr ? `Voir aussi : ${t(offerById[g.see].name)}` : `See also: ${t(offerById[g.see].name)}`) : ""}
         </div>
-        <ul class="x-fam__items">${g.items.map(i => `<li><label class="x-item"><input type="checkbox" name="p" value="${i.v}"><span class="x-item__mark" aria-hidden="true">${icon("check")}</span><span>${t(i)}</span></label></li>`).join("")}</ul>
+        <ul class="x-fam__items">${g.items.map(i => `<li class="x-item x-item--static"><span class="x-item__mark" aria-hidden="true">${icon("check")}</span><span>${t(i)}</span></li>`).join("")}</ul>
       </fieldset>`).join("")}
-      <div class="x-picker__bar"><p data-select-count aria-live="polite" data-empty="${fr ? "Sélectionnez une ou plusieurs prestations." : "Select one or more services."}">${fr ? "Sélectionnez une ou plusieurs prestations." : "Select one or more services."}</p>
-        <button class="btn btn--gold" type="submit">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</button></div>
-    </form>
+      <div class="x-picker__bar"><p>${fr ? "Une ou plusieurs de ces prestations vous intéressent ?" : "Interested in one or more of these services?"}</p>
+        <a class="btn btn--gold" href="${contactUrl(lang, s.id)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a></div>
+    </div>
   </div>
 </section>`;
 }
@@ -727,11 +726,7 @@ function contactForm(lang) {
   const choice = (name, x) => `<label class="choice"><input type="checkbox" name="${name}" value="${x.v}"><span class="choice__mark">${icon("check")}</span><span>${esc(x[lang])}</span></label>`;
   const areas = SERVICES.filter(x => CATALOG[x.v]);
   const others = SERVICES.filter(x => !CATALOG[x.v]);
-  // Each area, with its detailed services in a closed <details>.
-  const area = x => `<div class="cf-area">${choice("services", x)}
-            <details class="cf-items" data-area="${x.v}"><summary>${fr ? "Préciser les prestations" : "Choose detailed services"}<span data-count></span>${icon("chevronDown")}</summary>
-              <div class="cf-items__list" tabindex="0" role="group" aria-label="${esc(x[lang])}">${CATALOG[x.v].map(g => `<fieldset><legend>${esc(g[lang])}</legend>${g.items.map(i => `<label class="x-item"><input type="checkbox" name="items" value="${i.v}"><span class="x-item__mark" aria-hidden="true">${icon("check")}</span><span>${esc(i[lang])}</span></label>`).join("")}</fieldset>`).join("")}</div>
-            </details><p class="cf-picked" data-picked hidden></p></div>`;
+  const area = x => choice("services", x);
   const select = (name, label, list, ph, req = false, help = "") => `<div class="field" data-field="${name}"><label for="cf-${name}">${label}${req ? "" : ` <span class="field__opt">${fr ? "(facultatif)" : "(optional)"}</span>`}</label>
           <select id="cf-${name}" name="${name}"${req ? " required" : ""} aria-describedby="${help ? `cf-${name}-help ` : ""}cf-${name}-err">${opt(list, ph)}</select>${help ? `<p class="field__help" id="cf-${name}-help">${help}</p>` : ""}${err(name)}</div>`;
   return `<form class="cf-form" id="contact-form" data-endpoint="/api/contact" novalidate hidden>
@@ -744,8 +739,8 @@ function contactForm(lang) {
         ${select("companyType", fr ? "Type d’entreprise" : "Company type", COMPANY_TYPES, fr ? "Choisir…" : "Choose…")}
         ${select("companySize", fr ? "Taille de l’entreprise" : "Company size", SIZES, fr ? "Choisir…" : "Choose…", true)}
         ${select("urgency", fr ? "Niveau d’urgence" : "Urgency", URGENCIES, fr ? "Non précisé" : "Not specified")}
-        <fieldset class="field field--full" data-field="services"><legend>${fr ? "Domaine d’intervention et prestations" : "Area of work and services"}</legend>
-          <p class="field__help" id="cf-services-help">${fr ? "Cochez un ou plusieurs domaines, puis précisez les prestations si vous le souhaitez." : "Tick one or more areas, then choose detailed services if you wish."}</p>
+        <fieldset class="field field--full" data-field="services"><legend>${fr ? "Domaine d’intervention" : "Area of work"}</legend>
+          <p class="field__help" id="cf-services-help">${fr ? "Cochez un ou plusieurs domaines. Précisez votre besoin dans la description." : "Tick one or more areas. Describe your need below."}</p>
           <div class="choices cf-services" aria-describedby="cf-services-help cf-services-err">
             <p class="cf-group">${fr ? "Conseil" : "Consulting"}</p>
             ${areas.map(area).join("")}

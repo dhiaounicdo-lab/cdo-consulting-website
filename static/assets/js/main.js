@@ -331,21 +331,6 @@
   });
   if (document.body.getAttribute("data-page") === "contact") window.CDO.track("contact_view");
 
-  /* ------------------------------------------------------------ service selection (service area pages) */
-  // The list is a plain GET form to the contact page: it also works without this script.
-  document.querySelectorAll("[data-select]").forEach(function (f) {
-    var out = f.querySelector("[data-select-count]");
-    var fr = doc.lang !== "en";
-    function update() {
-      var n = f.querySelectorAll('input[name="p"]:checked').length;
-      f.classList.toggle("has-selection", n > 0);
-      out.textContent = n === 0 ? out.dataset.empty : fr ? n + (n > 1 ? " prestations sélectionnées" : " prestation sélectionnée") : n + (n > 1 ? " services selected" : " service selected");
-    }
-    f.addEventListener("change", update);
-    window.addEventListener("pageshow", update);
-    update();
-  });
-
   // On narrow screens the five-area strip scrolls sideways: bring the current area into view.
   var currentArea = document.querySelector(".x-jump--poles a[aria-current]");
   if (currentArea) { var strip = currentArea.closest("ul"); strip.scrollLeft = currentArea.parentNode.offsetLeft - strip.offsetLeft - 16; }
