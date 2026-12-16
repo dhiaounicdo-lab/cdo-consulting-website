@@ -447,7 +447,7 @@ ${s.frame ? `
     <ul class="x-rows">${related.map(r => `<li><a href="${offerUrl(r, lang)}"><strong>${t(r.name)}</strong><span>${t(r.short)}</span></a></li>`).join("")}</ul>
   </div>
 </section>
-${ctaBand(lang, { id: "offer", service: s.id })}`;
+${ctaBand(lang, { id: "offer", service: s.id, ctaLabel: s.cta ? t(s.cta) : undefined })}`;
   return page(lang, {
     key: "x-" + s.id, v, path: offerUrl(s, lang), alt: ROUTES["x-" + s.id], navKey: hubKey, group: s.group,
     title: t(s.seoTitle), description: t(s.seoDesc),
