@@ -1,6 +1,7 @@
 // Site-wide editorial content: method, value proposition, sectors, resources, glossary, FAQ.
 // No invented facts: sectors describe typical financial issues, never references or clients.
 import { L } from "./i18n.mjs";
+import { ARTICLE_LIST } from "./articles.mjs";
 
 // ------------------------------------------------------------------ method
 export const METHOD = [
@@ -71,7 +72,7 @@ export const TOPICS = [
   { id: "digital", t: L("Digitalisation financière", "Digital finance") },
   { id: "excel-powerbi", t: L("Excel et Power BI", "Excel and Power BI") },
 ];
-export const ARTICLES = []; // { slug: L(), topic, title: L(), desc: L(), date, body: L(html), status: "draft" | "published" }
+export const ARTICLES = ARTICLE_LIST; // { slug: L(), topic, title: L(), desc: L(), date, body: L(html), status: "draft" | "published" }
 
 // Short, factual definitions (general financial knowledge).
 export const GLOSSARY = [

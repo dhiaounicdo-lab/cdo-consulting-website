@@ -18,7 +18,7 @@ export const config = {
     manager: "Dhia Ouni",
     address: {
       locality: "La Nouvelle Soukra",
-      region: "Tunis",
+      region: "Ariana",
       country: "Tunisie",
       countryEn: "Tunisia",
       countryCode: "TN",

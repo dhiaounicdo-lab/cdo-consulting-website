@@ -1906,3 +1906,8 @@ h1 { font-weight: 800; letter-spacing: -.03em; }
   body.menu-open .cta-dock, body.consent-visible .cta-dock { transform: translateY(110%); opacity: 0; pointer-events: none; }
 }
 @media print { .cta-dock { display: none !important; } }
+
+/* Hero H1 keyword kicker (SEO): small gold line above the slogan, inside the H1 */
+.i-hero h1 .i-tag { display: block; line-height: 1.5; max-width: none; }
+.prose ol { padding-left: 22px; display: grid; gap: 6px; margin-bottom: 1em; list-style: decimal; }
+.prose .article-meta { font-size: .9rem; color: var(--grey-2); margin-bottom: 1.6em; }

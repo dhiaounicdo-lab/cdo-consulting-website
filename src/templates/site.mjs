@@ -25,7 +25,7 @@ const pad = n => String(n).padStart(2, "0");
 const head = (title, intro = "", id = "", cls = "") => `<header class="x-head ${cls}"><h2${id ? ` id="${id}"` : ""}>${title}</h2>${intro ? `<p>${intro}</p>` : ""}</header>`;
 const arrow = (href, label, cls = "") => `<a class="link-arrow ${cls}" href="${href}">${label} ${icon("arrowRight")}</a>`;
 
-const PERSON = { "@type": "Person", name: "Dhia Ouni", jobTitle: "Expert financier, gérant / Financial expert, managing director" };
+const PERSON = { "@type": "Person", name: "Dhia Ouni", jobTitle: "Expert financier, gérant / Financial expert, managing director", sameAs: ["https://www.linkedin.com/in/dhia-ouni-7367b5385/"] };
 function orgLd(lang) {
   return {
     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": abs("/#organization"),
@@ -33,7 +33,7 @@ function orgLd(lang) {
     slogan: lang === "fr" ? "Des chiffres fiables. Des décisions éclairées." : "Reliable figures. Informed decisions.",
     email: config.contact.email, telephone: config.contact.phoneE164,
     address: { "@type": "PostalAddress", addressLocality: config.contact.address.locality, addressRegion: config.contact.address.region, addressCountry: config.contact.address.countryCode },
-    areaServed: [{ "@type": "Country", name: "France" }], availableLanguage: ["fr", "en"], employee: PERSON,
+    areaServed: [{ "@type": "Country", name: "Tunisia" }, { "@type": "Country", name: "France" }], availableLanguage: ["fr", "en"], employee: PERSON,
     sameAs: Object.values(config.social).filter(Boolean),
     knowsAbout: ["Conseil financier", "Conseil stratégique", "Corporate finance", "Contrôle de gestion", "Financial Planning & Analysis", "Gestion de trésorerie", "Contrôle interne", "Business plan", "Évaluation financière", "Power BI", "Externalisation des fonctions support"],
   };
@@ -118,9 +118,8 @@ export function home(lang, v) {
 <section class="hero hero--home x-hero i-hero" aria-labelledby="hero-title">
   <div class="i-hero__media" aria-hidden="true">${photo("hero", lang, { eager: true, decorative: true })}</div>
   <div class="container i-hero__inner">
-    <p class="i-tag i-tag--light">${fr ? "Conseil financier · Stratégie · Performance" : "Financial consulting · Strategy · Performance"}</p>
-    <h1 id="hero-title">${fr ? "Des chiffres fiables.<br><em>Des décisions éclairées.</em>" : "Reliable figures.<br><em>Informed decisions.</em>"}</h1>
-    <p class="i-hero__lead">${fr ? "CDO Consulting accompagne les dirigeants, les PME, les ETI et les groupes dans leurs décisions financières, stratégiques et organisationnelles." : "CDO Consulting supports business leaders, SMEs, mid-sized companies and groups in their financial, strategic and organisational decisions."}</p>
+    <h1 id="hero-title"><span class="i-tag i-tag--light">${fr ? "Cabinet de conseil financier et stratégique · Tunis" : "Financial & strategic consulting firm · Tunis"}</span> ${fr ? "Des chiffres fiables.<br><em>Des décisions éclairées.</em>" : "Reliable figures.<br><em>Informed decisions.</em>"}</h1>
+    <p class="i-hero__lead">${fr ? "Cabinet de conseil basé près de Tunis, CDO Consulting accompagne les dirigeants, les PME, les ETI et les groupes, en Tunisie et en France, dans leurs décisions financières, stratégiques et organisationnelles." : "Based near Tunis, CDO Consulting supports business leaders, SMEs, mid-sized companies and groups in Tunisia and France with their financial, strategic and organisational decisions."}</p>
     <div class="i-hero__actions">
       <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a>
       <a class="h-link h-link--light" href="${url("expertises", lang)}">${fr ? "Découvrir nos expertises" : "Explore our expertise"}</a>
@@ -274,8 +273,8 @@ export function home(lang, v) {
 ${contactTiles(lang)}`;
   return page(lang, {
     key: "home", v, path: url("home", lang), alt: ROUTES.home, navKey: "home", bodyClass: "is-home",
-    title: fr ? "Conseil financier et stratégique aux PME | CDO Consulting" : "Financial & strategic consulting | CDO Consulting",
-    description: fr ? "Conseil financier, corporate finance, contrôle de gestion, trésorerie, contrôle interne et Power BI : CDO Consulting accompagne dirigeants, PME, ETI et groupes." : "Financial consulting, corporate finance, management control, cash, internal control and Power BI for business leaders, SMEs, mid-sized companies and groups.",
+    title: fr ? "Cabinet de conseil financier à Tunis | CDO Consulting" : "Financial consulting firm in Tunis | CDO Consulting",
+    description: fr ? "Cabinet de conseil financier près de Tunis : business plan, contrôle de gestion, DAF externalisée, trésorerie, Power BI. Pour PME et groupes, Tunisie et France." : "Financial consulting firm near Tunis: business plans, management control, part-time CFO, cash, Power BI. For SMEs and groups in Tunisia and France.",
     ld: [orgLd(lang), { "@context": "https://schema.org", "@type": "WebSite", name: "CDO Consulting", url: abs(url("home", lang)), inLanguage: lang }, faqLd(lang, HOME_FAQ)],
     body,
   });
@@ -390,7 +389,7 @@ ${regulatedNote(lang)}
 ${ctaBand(lang, { id: "bpo", title: fr ? "Quelles tâches voulez-vous confier ?" : "Which tasks would you like to hand over?" })}`;
   return page(lang, {
     key: "bpo", v, path: url("bpo", lang), alt: ROUTES.bpo, navKey: "bpo",
-    title: fr ? "Externalisation des fonctions support (BPO) | CDO Consulting" : "Support-function outsourcing (BPO) | CDO Consulting",
+    title: fr ? "Externalisation des fonctions support en Tunisie | CDO" : "Back-office outsourcing to Tunisia (BPO) | CDO Consulting",
     description: fr ? "Back-office externalisé : administration RH et préparation de la paie, relation client, ADV et achats. Périmètre écrit, contrôle, confidentialité." : "Outsourced back office: HR admin and payroll prep, customer service, sales admin and purchasing. Written scope, quality checks, confidentiality.",
     ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: BPO.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
     body,
@@ -531,7 +530,7 @@ ${ctaBand(lang, { id: "offer", service: s.id, ctaLabel: s.cta ? t(s.cta) : undef
     title: t(s.seoTitle), description: t(s.seoDesc),
     ld: [breadcrumbLd(lang, crumbs), {
       "@context": "https://schema.org", "@type": "Service", name: t(s.name), description: t(s.seoDesc), serviceType: t(s.name),
-      provider: { "@id": abs("/#organization") }, areaServed: { "@type": "Country", name: "France" }, url: abs(offerUrl(s, lang)),
+      provider: { "@id": abs("/#organization") }, areaServed: [{ "@type": "Country", name: "Tunisia" }, { "@type": "Country", name: "France" }], url: abs(offerUrl(s, lang)),
     }, faqLd(lang, s.faq)],
     body,
   });
@@ -659,7 +658,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, straté
 ${ctaBand(lang, { id: "firm" })}`;
   return page(lang, {
     key: "firm", v, path: url("firm", lang), alt: ROUTES.firm, navKey: "firm",
-    title: fr ? "À propos du cabinet CDO Consulting" : "About CDO Consulting",
+    title: fr ? "Cabinet CDO Consulting : conseil financier, Tunis" : "About CDO Consulting, financial consulting in Tunis",
     description: fr ? "CDO Consulting, cabinet de conseil financier, stratégique et organisationnel dirigé par Dhia Ouni : vision, mission, valeurs et méthode." : "CDO Consulting, a financial, strategic and organisational consulting firm led by Dhia Ouni: vision, mission, values and method.",
     ld: [breadcrumbLd(lang, crumbs), orgLd(lang)],
     body,
@@ -787,10 +786,12 @@ export function articlePage(lang, a, v) {
   const crumbs = [{ name: t(UI.nav.resources), href: url("resources", lang) }, { name: t(a.title), href: articlePath(a, lang) }];
   const body = `
 ${pageHero(lang, { crumbs, title: t(a.title), lead: t(a.desc) })}
-<article class="section section--white"><div class="container narrow prose">${t(a.body)}</div></article>
+<article class="section section--white"><div class="container narrow prose">
+  <p class="article-meta">${fr ? "Par" : "By"} <a href="${url("firm", lang)}">Dhia Ouni</a>, ${fr ? "expert financier" : "financial expert"} · <time datetime="${a.date}">${new Date(a.date + "T12:00:00Z").toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" })}</time></p>
+  ${t(a.body)}</div></article>
 ${ctaBand(lang, { id: "article" })}`;
-  return page(lang, { key: "article", v, path: articlePath(a, lang), alt: { fr: articlePath(a, "fr"), en: articlePath(a, "en") }, navKey: "resources", title: `${t(a.title)} | CDO Consulting`, description: t(a.desc),
-    ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "Article", headline: t(a.title), datePublished: a.date, inLanguage: lang, author: PERSON, publisher: { "@id": abs("/#organization") } }], body });
+  return page(lang, { key: "article", v, path: articlePath(a, lang), alt: { fr: articlePath(a, "fr"), en: articlePath(a, "en") }, navKey: "resources", title: `${t(a.seoTitle || a.title)} | CDO Consulting`, description: t(a.desc),
+    ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "Article", headline: t(a.title), description: t(a.desc), datePublished: a.date, dateModified: a.updated || a.date, inLanguage: lang, mainEntityOfPage: abs(articlePath(a, lang)), image: abs(`/assets/img/og-${lang}.png`), author: PERSON, publisher: { "@id": abs("/#organization") } }], body });
 }
 
 // =============================================================================
