@@ -258,7 +258,7 @@ export function home(lang, v) {
     </div>
     <div class="h-bridge__copy">
       <h2 id="home-remote">${fr ? "Depuis Tunis, au rythme de la France" : "From Tunis, on French time"}</h2>
-      <p>${fr ? "Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français, en français, par les canaux que vous choisissez, avec des accès limités à votre mission. Selon les besoins, Dhia Ouni se déplace dans vos locaux." : "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours, in French, through the channels you choose, with access limited to your engagement. When needed, Dhia Ouni visits your premises."}</p>
+      <p>${fr ? "Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français, en français, par les canaux que vous choisissez, avec des accès limités à votre mission. Tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours, in French, through the channels you choose, with access limited to your engagement. All our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
       ${arrow(url("firm", lang), fr ? "Découvrir le cabinet" : "About the firm")}
     </div>
   </div>
@@ -599,7 +599,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, straté
     <h2 id="presentation" class="x-intro__title">${fr ? "Le cabinet" : "The firm"}</h2>
     <div class="x-intro__body">
       <p class="x-lead">${fr ? "Notre métier principal est l’analyse et le conseil financier : piloter la performance, diagnostiquer, modéliser, financer. Nous y ajoutons une capacité opérationnelle, l’externalisation des fonctions support, parce que la qualité d’une décision dépend aussi de la qualité des processus qui produisent les chiffres." : "Our core business is financial analysis and advice: steering performance, diagnosing, modelling, financing. We add an operational capability, support-function outsourcing, because the quality of a decision also depends on the quality of the processes that produce the figures."}</p>
-      <p>${fr ? "Le cabinet est basé à La Nouvelle Soukra, près de Tunis. Nous travaillons à distance pour des entreprises établies en France, aux horaires français et en français. Nous n’avons pas de bureau en France ; selon les besoins de la mission, Dhia Ouni se déplace chez nos clients." : "The firm is based in La Nouvelle Soukra, near Tunis. We work remotely for companies established in France, on French hours and in French. We have no office in France; as the engagement requires, Dhia Ouni visits clients."}</p>
+      <p>${fr ? "Le cabinet est basé à La Nouvelle Soukra, près de Tunis. Nous travaillons à distance pour des entreprises établies en France, aux horaires français et en français. Nous n’avons pas de bureau en France et nous ne recevons pas de public : tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "The firm is based in La Nouvelle Soukra, near Tunis. We work remotely for companies established in France, on French hours and in French. We have no office in France and do not receive visitors: all our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
     </div>
   </div>
 </section>
