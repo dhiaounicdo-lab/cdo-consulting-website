@@ -105,7 +105,7 @@ export function home(lang, v) {
   <div class="i-hero__media" aria-hidden="true">${photo("hero", lang, { eager: true, decorative: true })}</div>
   <div class="container i-hero__inner">
     <h1 id="hero-title"><span class="i-tag i-tag--light">${fr ? "Externalisation et conseil financier · Tunis" : "Outsourcing & financial consulting · Tunis"}</span> ${fr ? "Votre gestion au quotidien,<br><em>sans recruter.</em>" : "Your day-to-day management,<br><em>without hiring.</em>"}</h1>
-    <p class="i-hero__lead">${fr ? "Basée près de Tunis, notre équipe épaule les PME, les ETI et les groupes, en Tunisie et en France : finance, RH, achats, suivi des fournisseurs et des clients, pilotage. Vous gardez les décisions." : "Based near Tunis, our team backs up SMEs, mid-sized companies and groups in Tunisia and France: finance, HR, purchasing, supplier and customer follow-up, and steering. You keep the decisions."}</p>
+    <p class="i-hero__lead">${fr ? "Basée à Tunis, en Tunisie, notre équipe épaule les PME, les ETI et les groupes, ici et en France : finance, RH, achats, suivi des fournisseurs et des clients, pilotage. Vous gardez les décisions." : "Based in Tunis, Tunisia, our team backs up SMEs, mid-sized companies and groups, here and in France: finance, HR, purchasing, supplier and customer follow-up, and steering. You keep the decisions."}</p>
     <div class="i-hero__actions">
       <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Présenter mon besoin" : "Tell us what you need"} ${icon("arrowRight")}</a>
       <a class="h-link h-link--light" href="#services">${fr ? "Voir nos services" : "See our services"}</a>
@@ -157,7 +157,7 @@ export function home(lang, v) {
     </div>
     <div class="h-bridge__copy">
       <h2 id="home-remote">${fr ? "Depuis Tunis, au rythme de la France" : "From Tunis, on French time"}</h2>
-      <p>${fr ? "Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français, en français, par les canaux que vous choisissez, avec des accès limités à votre mission et un calendrier fixé au démarrage. Tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours, in French, through the channels you choose, with access limited to your engagement and a timetable set at the start. All our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
+      <p>${fr ? "Notre équipe est basée à Tunis, en Tunisie (La Nouvelle Soukra). Elle travaille aux horaires français, en français, par les canaux que vous choisissez, avec des accès limités à votre mission et un calendrier fixé au démarrage. Tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "Our team is based in Tunis, Tunisia (La Nouvelle Soukra). It works French hours, in French, through the channels you choose, with access limited to your engagement and a timetable set at the start. All our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
     </div>
   </div>
 </section>
@@ -172,7 +172,7 @@ ${contactTiles(lang)}`;
   return page(lang, {
     key: "home", v, path: url("home", lang), alt: ROUTES.home, navKey: "home", bodyClass: "is-home",
     title: fr ? "Externalisation de la gestion des PME | CDO Consulting" : "Outsourced business admin for SMEs | CDO Consulting",
-    description: fr ? "Finance, RH, achats, suivi des fournisseurs et des clients, DAF à temps partagé : une équipe externalisée près de Tunis, pour PME en Tunisie et en France." : "Finance, HR, purchasing, supplier and customer follow-up, part-time CFO: one outsourced team near Tunis, for SMEs in Tunisia and France.",
+    description: fr ? "Finance, RH, achats, suivi des fournisseurs et des clients, DAF à temps partagé : une équipe externalisée à Tunis, pour PME en Tunisie et en France." : "Finance, HR, purchasing, supplier and customer follow-up, part-time CFO: one outsourced team in Tunis, for SMEs in Tunisia and France.",
     ld: [orgLd(lang), { "@context": "https://schema.org", "@type": "WebSite", name: "CDO Consulting", url: abs(url("home", lang)), inLanguage: lang }, faqLd(lang, HOME_FAQ)],
     body,
   });
@@ -421,7 +421,7 @@ ${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, straté
     <h2 id="presentation" class="x-intro__title">${fr ? "Le cabinet" : "The firm"}</h2>
     <div class="x-intro__body">
       <p class="x-lead">${fr ? "Notre métier principal est l’analyse et le conseil financier : piloter la performance, diagnostiquer, modéliser, financer. Nous y ajoutons une capacité opérationnelle, l’externalisation des fonctions support, parce que la qualité d’une décision dépend aussi de la qualité des processus qui produisent les chiffres." : "Our core business is financial analysis and advice: steering performance, diagnosing, modelling, financing. We add an operational capability, support-function outsourcing, because the quality of a decision also depends on the quality of the processes that produce the figures."}</p>
-      <p>${fr ? "Le cabinet est basé à La Nouvelle Soukra, près de Tunis. Nous travaillons à distance pour des entreprises établies en France, aux horaires français et en français. Nous n’avons pas de bureau en France et nous ne recevons pas de public : tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "The firm is based in La Nouvelle Soukra, near Tunis. We work remotely for companies established in France, on French hours and in French. We have no office in France and do not receive visitors: all our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
+      <p>${fr ? "Le cabinet est basé à Tunis, en Tunisie (La Nouvelle Soukra). Nous travaillons à distance pour des entreprises établies en France, aux horaires français et en français. Nous n’avons pas de bureau en France et nous ne recevons pas de public : tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "The firm is based in Tunis, Tunisia (La Nouvelle Soukra). We work remotely for companies established in France, on French hours and in French. We have no office in France and do not receive visitors: all our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
     </div>
   </div>
 </section>

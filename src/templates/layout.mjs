@@ -44,7 +44,7 @@ const UI = {
   menu: L("Menu", "Menu"), close: L("Fermer", "Close"),
   homeCrumb: L("Accueil", "Home"),
   tagline: L("Des chiffres fiables. Des décisions éclairées.", "Reliable figures. Informed decisions."),
-  footerAbout: L("Une équipe basée près de Tunis, aux horaires français, qui aide les entreprises à tenir leur gestion et à décider.", "A team based near Tunis, working French hours, that helps companies run their administration and make decisions."),
+  footerAbout: L("Une équipe basée à Tunis, en Tunisie, aux horaires français, qui aide les entreprises à tenir leur gestion et à décider.", "A team based in Tunis, Tunisia, working French hours, that helps companies run their administration and make decisions."),
   follow: L("Suivez-nous", "Follow us"), soon: L("bientôt disponible", "coming soon"),
   legal: L("Mentions légales", "Legal notice"), privacy: L("Confidentialité", "Privacy"), cookies: L("Cookies", "Cookies"), manageCookies: L("Gérer les cookies", "Manage cookies"),
   rights: L("Tous droits réservés.", "All rights reserved."),
