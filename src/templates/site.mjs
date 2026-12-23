@@ -367,17 +367,17 @@ export function sectorsPage(lang, v) {
   const t = T(lang); const fr = lang === "fr";
   const crumbs = [{ name: t(UI.nav.sectors), href: url("sectors", lang) }];
   const body = `
-${pageHero(lang, { crumbs, title: fr ? "Pour qui nous travaillons" : "Who we work for",
+${pageHero(lang, { crumbs, title: fr ? "Une expertise adaptée à votre secteur" : "Expertise suited to your sector",
     lead: fr ? "Une PME industrielle ne se pilote pas comme une entreprise de services ou un e-commerçant. Notre méthode part de votre modèle économique pour choisir les bons indicateurs et les bons leviers." : "A manufacturing SME is not steered like a services firm or an online retailer. Our method starts from your business model to pick the right indicators and levers." })}
 <section class="section section--light" aria-labelledby="clients">
   <div class="container x-split">
-    <div class="x-split__aside">${head(fr ? "Vous êtes" : "You are", "", "clients")}</div>
+    <div class="x-split__aside">${head(fr ? "À qui nous nous adressons" : "Who we work with", "", "clients")}</div>
     <dl class="x-deliv">${CLIENTS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
   </div>
 </section>
 <section class="section section--white" aria-labelledby="sect-list">
   <div class="container">
-    ${head(fr ? "Votre secteur" : "Your sector", "", "sect-list")}
+    ${head(fr ? "Secteurs d’activité" : "Business sectors", "", "sect-list")}
     <ol class="x-sectorlist">${SECTORS.map((s, n) => `<li id="${s.id}">
       <span class="x-sectorlist__n">${pad(n + 1)}</span>
       <h3>${t(s.t)}</h3>

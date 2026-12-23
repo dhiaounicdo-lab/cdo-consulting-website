@@ -36,7 +36,7 @@ export const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": 
 const UI = {
   skip: L("Aller au contenu", "Skip to content"),
   nav: {
-    expertises: L("Nos services", "Services"), bpo: L("L’externalisation, comment ça marche", "How outsourcing works"), sectors: L("Pour qui", "Who we help"),
+    expertises: L("Nos services", "Services"), bpo: L("L’externalisation, comment ça marche", "How outsourcing works"), sectors: L("Secteurs", "Sectors"),
     firm: L("Le cabinet", "The firm"), resources: L("Ressources", "Resources"), contact: L("Contact", "Contact"), quality: L("Qualité & confidentialité", "Quality & confidentiality"),
     allExpertises: L("Voir tous nos services", "See all our services"),
   },
