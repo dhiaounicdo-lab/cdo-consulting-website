@@ -1,7 +1,7 @@
 # CDO Consulting — site web officiel
 
 Site vitrine bilingue (FR / EN) de **CDO Consulting — Cabinet Dhia Ouni De Consulting**, orienté marché français :
-conseil financier, stratégique et organisationnel (cinq pôles) et externalisation de fonctions support.
+conseil financier, stratégique et organisationnel et externalisation : huit services en deux groupes.
 
 - **Site statique** généré par un script Node sans dépendance (`build.mjs`) → dossier `dist/`
 - **Formulaire de demande en 7 étapes** avec envoi réel par email (Cloudflare Pages Function + Resend) et message WhatsApp prérempli
@@ -28,8 +28,8 @@ Sans clé, le formulaire affiche honnêtement « votre demande n'a pas été tra
 ```
 build.mjs                     Générateur (pages FR + EN, sitemap, robots, manifest)
 src/config.mjs                ★ Configuration PUBLIQUE : contact, réseaux sociaux, pixels, Turnstile
-shared/catalog.js             ★ Catalogue des prestations des 5 pôles (FR/EN) : pages, formulaire, emails
-src/content/offer.mjs         Contenu des pages de pôle et d'externalisation (FR/EN)
+shared/catalog.js             ★ Catalogue des prestations des services de conseil (FR/EN) : pages, formulaire, emails
+src/content/offer.mjs         Contenu des 8 pages de service (FR/EN)
 shared/contact-schema.js      Champs et validation du formulaire de contact — partagé client/serveur
 src/templates/layout.mjs      En-tête dynamique, méga-menu, menu mobile, pied de page, consentement
 src/templates/pages.mjs       Toutes les pages (accueil, services, cabinet, qualité, demande, contact, légal)
@@ -46,7 +46,7 @@ URLs : le français est à la racine (`/`, `/services/comptabilite-fiscalite/`�
 
 ### Ajouter ou modifier une prestation
 
-Modifier `shared/catalog.js` uniquement : la page du pôle, le formulaire, les emails et le tableau de bord suivent.
+Modifier `shared/catalog.js` uniquement : la page du service, le formulaire, les emails et le tableau de bord suivent.
 Ne jamais réutiliser ni renommer un identifiant existant (il est enregistré avec les demandes reçues).
 
 ## 3. Configuration publique (`src/config.mjs`)

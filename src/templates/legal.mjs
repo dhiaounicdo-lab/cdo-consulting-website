@@ -380,7 +380,7 @@ export function notFound(v) {
     <p class="hero__lead">La page demandée n’existe pas ou a été déplacée. <span lang="en">The page you requested does not exist or has moved.</span></p>
     <div class="hero__actions hero__actions--center">
       <a class="btn btn--gold" href="/">Retour à l’accueil</a><a class="btn btn--ghost-light" href="/en/" lang="en">Back to home</a>
-      <a class="btn btn--ghost-light" href="/expertises/">Nos expertises</a>
+      <a class="btn btn--ghost-light" href="/expertises/">Nos services</a>
     </div>
   </div></section>`;
   return page("fr", { key: "404", v, path: "/404", navKey: "", noindex: true, title: "Page introuvable — CDO Consulting", description: "Page introuvable.", body });

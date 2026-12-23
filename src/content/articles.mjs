@@ -46,7 +46,7 @@ export const ARTICLE_LIST = [
   <li><strong>Un point régulier</strong> avec le dirigeant pour transformer les chiffres en décisions.</li>
 </ol>
 
-<p>CDO Consulting propose ce type d’accompagnement dans son pôle <a href="/expertises/direction-financiere-performance/">contrôle de gestion, FP&amp;A et DAF externalisée</a>, pour des entreprises en Tunisie et en France. Pour en parler, <a href="/contact/">présentez-nous votre besoin</a>.</p>
+<p>CDO Consulting propose ce type d’accompagnement dans son service <a href="/expertises/direction-financiere-performance/">contrôle de gestion, FP&amp;A et DAF externalisée</a>, pour des entreprises en Tunisie et en France. Pour en parler, <a href="/contact/">présentez-nous votre besoin</a>.</p>
 `, `
 <p>Many SMEs grow with up-to-date bookkeeping but nobody to turn those figures into decisions. The owner ends up steering by the bank balance. A part-time (or outsourced) finance director fills that gap without the cost of a full-time hire.</p>
 
@@ -116,7 +116,7 @@ export const ARTICLE_LIST = [
 <h2>7. Des chiffres qui se recoupent</h2>
 <p>Compte de résultat, plan de trésorerie et bilan prévisionnels doivent être cohérents entre eux. Une incohérence, même minime, fait douter de l’ensemble.</p>
 
-<p>CDO Consulting construit et revoit des business plans et des dossiers de financement dans son pôle <a href="/expertises/corporate-finance/">corporate finance et business plan</a>. Il s’agit de missions de conseil : la décision de financement appartient à la banque, et nous ne recherchons pas de financement pour votre compte. Pour en parler, <a href="/contact/">présentez-nous votre projet</a>.</p>
+<p>CDO Consulting construit et revoit des business plans et des dossiers de financement dans son service <a href="/expertises/corporate-finance/">corporate finance et business plan</a>. Il s’agit de missions de conseil : la décision de financement appartient à la banque, et nous ne recherchons pas de financement pour votre compte. Pour en parler, <a href="/contact/">présentez-nous votre projet</a>.</p>
 `, `
 <p>A business plan presented to a bank is not a marketing document. It is a costed demonstration that the business will be able to repay. The analyst reading it looks for weaknesses first. These are the points they almost always examine, and how to prepare them.</p>
 
@@ -188,7 +188,7 @@ export const ARTICLE_LIST = [
 <h2>Par où commencer ?</h2>
 <p>Commencez par un fichier simple, alimenté à la main pendant deux ou trois mois. Vous verrez vite quels indicateurs vous servent vraiment. L’automatisation vient ensuite, sur une base stable.</p>
 
-<p>CDO Consulting conçoit des tableaux de bord et des reportings dans ses pôles <a href="/expertises/direction-financiere-performance/">contrôle de gestion et FP&amp;A</a> et <a href="/expertises/data-analytics-digitalisation/">Power BI et digitalisation</a>. Pour en parler, <a href="/contact/">présentez-nous votre besoin</a>.</p>
+<p>CDO Consulting conçoit des tableaux de bord et des reportings dans ses services <a href="/expertises/direction-financiere-performance/">contrôle de gestion et FP&amp;A</a> et <a href="/expertises/data-analytics-digitalisation/">Power BI et digitalisation</a>. Pour en parler, <a href="/contact/">présentez-nous votre besoin</a>.</p>
 `, `
 <p>A good dashboard fits on one page and can be read in five minutes. It does not replace the accounts: it extracts what you need to decide. These are the indicators we recommend an SME tracks every month, and a few rules to make them useful.</p>
 

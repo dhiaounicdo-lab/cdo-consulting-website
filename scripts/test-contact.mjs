@@ -30,7 +30,7 @@ let r = await run(req(payload()));
 assert.equal(r.status, 200); assert.equal(r.body.ok, true); assert.ok(r.body.id);
 const m = sent[0];
 assert.deepEqual(m.to, ["dhiaouni@consulting-cdo.com"]); assert.equal(m.reply_to, "camille@exemple.fr");
-for (const s of ["Camille Martin", "Atelier Martin SAS", "Directrice générale", "10 à 49 salariés", "Performance & pilotage de gestion", "RH & paie", "Rolling Forecast", "Définition et suivi des KPI", "ETI", "Dans un à trois mois", "De 5 000 à 15 000 €", "tableau de bord mensuel"]) assert.ok(m.text.includes(s), s);
+for (const s of ["Camille Martin", "Atelier Martin SAS", "Directrice générale", "10 à 49 salariés", "Pilotage et DAF à temps partagé", "RH et paie", "Rolling Forecast", "Définition et suivi des KPI", "ETI", "Dans un à trois mois", "De 5 000 à 15 000 €", "tableau de bord mensuel"]) assert.ok(m.text.includes(s), s);
 assert.ok(m.subject.includes("Camille Martin") && m.subject.includes("Atelier Martin SAS")); ok("valid request → email with all fields, labels, reply-to");
 
 sent = []; r = await run(req(payload({ ...base, phone: "", role: "", budget: "", items: [], companyType: "", urgency: "" })));
@@ -49,7 +49,7 @@ for (const [field, value, code] of [["fullName", "", "required"], ["company", ""
 }
 ok("missing/invalid fields rejected (422) with field codes");
 assert.deepEqual(validateContact(base), {}); assert.equal(validateContactField("email", "x@y"), "email"); ok("client schema mirrors server validation");
-assert.ok(contactText(base, "en").includes("HR & payroll support")); ok("summary text is bilingual");
+assert.ok(contactText(base, "en").includes("HR and payroll")); ok("summary text is bilingual");
 
 sent = []; r = await run(req(payload(base, { hp: "bot" }))); assert.equal(r.status, 400); assert.equal(sent.length, 0); ok("honeypot blocks");
 r = await run(req(payload(base, { elapsedMs: 500 }))); assert.equal(r.body.code, "too_fast"); ok("too-fast submissions blocked");

@@ -61,7 +61,7 @@ ok("database only (email not set up) → stored with reference, reported as rece
 r = await call(contactPost, post("/contact/", contact, 20000), { DB, RESEND_API_KEY: "re_x", MAIL_FROM: "a@b.c" });
 assert.equal(r.status, 200); assert.equal(r.body.stored, true); assert.equal(r.body.emailed, true);
 row = await DB.prepare("SELECT * FROM leads WHERE id = ?").bind(r.body.id).first();
-assert.equal(row.email_status, "sent"); assert.equal(row.form, "contact"); assert.equal(row.services, "RH & paie");
+assert.equal(row.email_status, "sent"); assert.equal(row.form, "contact"); assert.equal(row.services, "RH et paie");
 const year = new Date().toISOString().slice(0, 4);
 assert.match(r.body.ref, new RegExp(`^CDO-${year}-0002$`)); assert.equal(row.ref, r.body.ref);
 assert.ok(lastMail.subject.startsWith(`[${r.body.ref}] `)); assert.ok(lastMail.html.includes(`Référence ${r.body.ref}`));

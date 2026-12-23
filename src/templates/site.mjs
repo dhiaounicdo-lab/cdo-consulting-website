@@ -6,12 +6,11 @@
 import { config } from "../config.mjs";
 import { icon } from "./icons.mjs";
 import { L } from "../content/i18n.mjs";
-import { EXPERTISES, BPO, OFFER, offerById, NOTE_REGULATED } from "../content/offer.mjs";
-import { METHOD, WHY, SITUATIONS, TEAMS, CLIENTS, MODES, SECTORS, TOPICS, ARTICLES, GLOSSARY, HOME_FAQ } from "../content/site.mjs";
-import { CATALOG, ITEMS } from "../../shared/catalog.js";
+import { OFFER, SERVICE_GROUPS, offerById, NOTE_REGULATED } from "../content/offer.mjs";
+import { METHOD, WHY, WHEN, CLIENTS, MODES, SECTORS, ARTICLES, GLOSSARY, HOME_FAQ } from "../content/site.mjs";
 import { PHOTOS } from "../content/photos.mjs";
 import { SERVICES, SIZES, BUDGETS, COMPANY_TYPES, URGENCIES } from "../../shared/contact-schema.js";
-import { url, abs, T, esc, page, ctaBand, socialButtons, breadcrumbs, breadcrumbLd, waLink, UI, ROUTES, offerUrl, contactUrl } from "./layout.mjs";
+import { url, abs, T, esc, page, ctaBand, breadcrumbs, breadcrumbLd, waLink, UI, ROUTES, offerUrl, contactUrl } from "./layout.mjs";
 
 // ---------------------------------------------------------------- helpers
 function photo(slot, lang, { cls = "", sizes = "100vw", eager = false, decorative = false } = {}) {
@@ -78,19 +77,6 @@ function regulatedNote(lang, id = "cadre") {
 }
 
 
-// Named contact card, as on large firms' service pages: a real person to write to.
-function personCard(lang, service) {
-  const fr = lang === "fr";
-  return `<aside class="i-person" aria-label="${fr ? "Votre interlocuteur" : "Your contact"}">
-      <p class="i-tag">${fr ? "Votre interlocuteur" : "Your contact"}</p>
-      <div class="i-person__id"><span class="i-person__avatar" aria-hidden="true">DO</span>
-        <div><p class="i-person__name">Dhia Ouni</p><p class="i-person__role">${fr ? "Expert financier · Gérant" : "Financial expert · Managing director"}</p><p class="i-person__meta">${fr ? "Certifié RGPD · La Nouvelle Soukra, Tunisie" : "GDPR certified · La Nouvelle Soukra, Tunisia"}</p></div></div>
-      <p>${fr ? "Il lit chaque demande, vous rappelle pour comprendre votre situation et définit avec vous le périmètre de la mission." : "He reads every request, calls you back to understand your situation and defines the scope of the engagement with you."}</p>
-      <a class="btn btn--primary btn--block" href="${contactUrl(lang, service)}">${fr ? "Envoyer un message" : "Send a message"} ${icon("arrowRight")}</a>
-      ${socialButtons(lang, "soc-btns--card")}
-    </aside>`;
-}
-
 // Closing contact tiles: four ways to reach us, each one a real channel.
 function contactTiles(lang) {
   const fr = lang === "fr"; const c = config.contact;
@@ -121,131 +107,45 @@ export function home(lang, v) {
     <h1 id="hero-title"><span class="i-tag i-tag--light">${fr ? "Externalisation et conseil financier · Tunis" : "Outsourcing & financial consulting · Tunis"}</span> ${fr ? "Votre gestion au quotidien,<br><em>sans recruter.</em>" : "Your day-to-day management,<br><em>without hiring.</em>"}</h1>
     <p class="i-hero__lead">${fr ? "Basée près de Tunis, notre équipe épaule les PME, les ETI et les groupes, en Tunisie et en France : finance, RH, achats, suivi des fournisseurs et des clients, pilotage. Vous gardez les décisions." : "Based near Tunis, our team backs up SMEs, mid-sized companies and groups in Tunisia and France: finance, HR, purchasing, supplier and customer follow-up, and steering. You keep the decisions."}</p>
     <div class="i-hero__actions">
-      <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a>
-      <a class="h-link h-link--light" href="${url("expertises", lang)}">${fr ? "Découvrir nos expertises" : "Explore our expertise"}</a>
+      <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Présenter mon besoin" : "Tell us what you need"} ${icon("arrowRight")}</a>
+      <a class="h-link h-link--light" href="#services">${fr ? "Voir nos services" : "See our services"}</a>
     </div>
   </div>
-  <nav class="i-hero__poles" aria-label="${fr ? "Ce que vous pouvez nous confier" : "What you can hand over to us"}">
-    <ol class="container">${TEAMS.map((x, n) => `<li><a href="${offerUrl(offerById[x.to], lang)}"><span>${pad(n + 1)}</span>${t(x.n)}</a></li>`).join("")}</ol>
-  </nav>
 </section>
 
-<section class="section section--light" aria-labelledby="home-bpo">
+<section class="section section--light" id="services" aria-labelledby="home-services">
   <div class="container">
-    <div class="x-headrow">
-      <div><p class="i-tag">${fr ? "Ce que vous pouvez nous confier" : "What you can hand over to us"}</p>
-      ${head(fr ? "Toute la gestion de votre entreprise, avec une seule équipe" : "Your whole business administration, with one team", fr ? "Notre équipe prend le relais de tâches précises. Le périmètre et les responsabilités sont écrits ; chaque livrable est relu ; les décisions restent les vôtres." : "Our team takes over specific tasks. Scope and responsibilities are in writing; every deliverable is reviewed; decisions stay with you.", "home-bpo")}</div>
-      ${arrow(url("bpo", lang), fr ? "L’externalisation en détail" : "Outsourcing in detail")}
-    </div>
-    <ul class="i-cards i-cards--3">${TEAMS.map(x => { const s = offerById[x.to]; return `<li class="i-card">
+    ${head(fr ? "Toute la gestion de votre entreprise, avec une seule équipe" : "Your whole business administration, with one team", "", "home-services")}
+    <div class="s-group">
+      <div class="s-group__head"><h3>${t(SERVICE_GROUPS[0].t)}</h3><p>${t(SERVICE_GROUPS[0].d)}</p></div>
+      <ul class="i-cards i-cards--4">${SERVICE_GROUPS[0].list.map(s => `<li class="i-card">
       <a href="${offerUrl(s, lang)}">
-        <figure class="i-card__media">${photo(x.photo, lang, { sizes: "(max-width: 699px) 100vw, 33vw", decorative: true })}</figure>
+        <figure class="i-card__media">${photo(s.photo, lang, { sizes: "(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 25vw", decorative: true })}</figure>
         <div class="i-card__body">
-          <h3>${t(x.t)}</h3>
-          <p>${t(x.d)}</p>
-          <span class="i-card__more">${fr ? "En savoir plus" : "Learn more"} ${icon("arrowRight")}</span>
-        </div>
-      </a></li>`; }).join("")}</ul>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="home-help">
-  <div class="container x-intro">
-    <div>
-      <p class="i-tag">${fr ? "Votre situation" : "Your situation"}</p>
-      <h2 id="home-help" class="x-intro__title">${fr ? "Comment pouvons-nous vous aider ?" : "How can we help?"}</h2>
-      <p class="x-lead">${fr ? "Nous partons de vos chiffres pour éclairer vos décisions : nous analysons, nous structurons, puis nous accompagnons la mise en œuvre." : "We start from your figures to inform your decisions: we analyse, we structure, then we support implementation."}</p>
-    </div>
-    <ul class="x-situations">${SITUATIONS.map(x => `<li><a href="${offerUrl(offerById[x.to], lang)}"><strong>${t(x.t)}</strong><span>${t(x.d)}</span>${icon("arrowRight")}</a></li>`).join("")}</ul>
-  </div>
-</section>
-
-<section class="section section--light" aria-labelledby="home-expertises">
-  <div class="container">
-    <div class="x-headrow">
-      <div><p class="i-tag">${fr ? "Nos expertises" : "Our expertise"}</p>
-      ${head(fr ? "Cinq pôles, un même objectif : des décisions qui reposent sur des chiffres justes" : "Five areas, one aim: decisions that rest on accurate figures", "", "home-expertises")}</div>
-      ${arrow(url("expertises", lang), fr ? "Toutes nos expertises" : "All areas of expertise")}
-    </div>
-    <ul class="i-cards">${EXPERTISES.map((s, n) => `<li class="i-card">
-      <a href="${offerUrl(s, lang)}">
-        <figure class="i-card__media">${photo(s.photo, lang, { sizes: "(max-width: 699px) 100vw, (max-width: 1099px) 50vw, 33vw", decorative: true })}</figure>
-        <div class="i-card__body">
-          <p class="i-tag">${fr ? "Pôle" : "Area"} ${pad(n + 1)}</p>
-          <h3>${t(s.name)}</h3>
+          <h4>${t(s.name)}</h4>
           <p>${t(s.short)}</p>
-          <span class="i-card__more">${fr ? "En savoir plus" : "Learn more"} ${icon("arrowRight")}</span>
         </div>
-      </a></li>`).join("")}
-      <li class="i-card i-card--cta">
-        <a href="${contactUrl(lang)}">
-          <div class="i-card__body">
-            <p class="i-tag i-tag--light">${fr ? "Besoin d’orientation ?" : "Not sure where to start?"}</p>
-            <h3>${fr ? "Décrivez votre situation, nous vous orientons vers le bon pôle." : "Describe your situation and we will point you to the right area."}</h3>
-            <span class="i-card__more">${fr ? "Présenter mon besoin" : "Tell us what you need"} ${icon("arrowRight")}</span>
-          </div>
-        </a></li>
-    </ul>
-  </div>
-</section>
-
-<section class="i-facts" aria-label="${fr ? "CDO Consulting en chiffres" : "CDO Consulting in figures"}">
-  <ul class="container">
-    <li><strong>${EXPERTISES.length}</strong><span>${fr ? "pôles d’expertise en conseil financier, stratégique et organisationnel" : "service areas in financial, strategic and organisational consulting"}</span></li>
-    <li><strong>${ITEMS.length}</strong><span>${fr ? "prestations détaillées, décrites selon leur périmètre réel" : "detailed services, described as they really are"}</span></li>
-    <li><strong>${TEAMS.length}</strong><span>${fr ? "domaines de gestion que vous pouvez nous confier" : "management areas you can hand over to us"}</span></li>
-    <li><strong>1</strong><span>${fr ? "interlocuteur : chaque demande est lue par Dhia Ouni" : "point of contact: every request is read by Dhia Ouni"}</span></li>
-  </ul>
-</section>
-
-<section class="i-founder" aria-labelledby="home-founder">
-  <div class="container i-founder__grid">
-    <div>
-      <p class="i-tag">${fr ? "Un mot avant de commencer" : "A word before we start"}</p>
-      <h2 id="home-founder" class="sr-only">${fr ? "Le mot de Dhia Ouni" : "A word from Dhia Ouni"}</h2>
-      <blockquote class="i-founder__quote"><p>${fr ? "« Derrière chaque chiffre, il y a une décision à prendre. Notre travail consiste à rendre vos chiffres fiables, lisibles et utiles, puis à vous aider à agir. Écrivez-nous : j’étudie personnellement chaque demande. »" : "“Behind every figure, there is a decision to make. Our job is to make your figures reliable, readable and useful, then to help you act. Write to us: I personally review every request.”"}</p></blockquote>
+      </a></li>`).join("")}</ul>
     </div>
-    ${personCard(lang)}
-  </div>
-</section>
-
-<section class="section section--light" aria-labelledby="home-who">
-  <div class="container x-duo">
-    <div>
-      ${head(fr ? "À qui nous nous adressons" : "Who we work for", "", "home-who")}
-      <dl class="x-duo__list">${CLIENTS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
+    <div class="s-group">
+      <div class="s-group__head"><h3>${t(SERVICE_GROUPS[1].t)}</h3><p>${t(SERVICE_GROUPS[1].d)}</p></div>
+      <ul class="x-rows">${SERVICE_GROUPS[1].list.map(s => `<li><a href="${offerUrl(s, lang)}"><strong>${t(s.name)}</strong><span>${t(WHEN[s.id])}</span></a></li>`).join("")}</ul>
     </div>
-    <div>
-      ${head(fr ? "Comment nous intervenons" : "How we work with you")}
-      <dl class="x-duo__list">${MODES.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
-    </div>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="home-why">
-  <div class="container">
-    <p class="i-tag">${fr ? "Notre différence" : "What sets us apart"}</p>
-    ${head(fr ? "Pourquoi nous choisir ?" : "Why choose us?", fr ? "Pas de promesse spectaculaire : une façon de travailler." : "No spectacular promises: a way of working.", "home-why")}
-    <ol class="x-why">${WHY.map((w, n) => `<li><span class="x-why__n">${pad(n + 1)}</span><h3>${t(w.t)}</h3><p>${t(w.d)}</p></li>`).join("")}</ol>
-  </div>
-</section>
-
-<section class="section section--light" aria-labelledby="home-sectors">
-  <div class="container">
-    <div class="x-headrow">
-      <div><p class="i-tag">${fr ? "Secteurs" : "Sectors"}</p>
-      ${head(fr ? "Les secteurs que nous accompagnons" : "Sectors we work with", fr ? "Les enjeux financiers changent d’un métier à l’autre ; la méthode, elle, s’adapte." : "Financial issues differ from one business to another; the method adapts.", "home-sectors")}</div>
-      ${arrow(url("sectors", lang), fr ? "Voir les secteurs" : "See sectors")}
-    </div>
-    <ul class="x-sectors">${SECTORS.map(s => `<li><h3>${t(s.t)}</h3><p>${t(s.d)}</p></li>`).join("")}</ul>
   </div>
 </section>
 
 <section class="section section--white" aria-labelledby="home-method">
   <div class="container">
-    <p class="i-tag">${fr ? "Méthode" : "Method"}</p>
-    ${head(fr ? "Comment se déroule une mission" : "How an engagement runs", fr ? "Cinq étapes, les mêmes pour une mission de conseil ou d’externalisation." : "Five steps, the same for an advisory or an outsourcing engagement.", "home-method")}
+    ${head(fr ? "Comment ça se passe" : "How it works", fr ? "Les mêmes étapes, que vous nous confiiez une tâche ou une étude." : "The same steps, whether you hand us a task or a study.", "home-method")}
     ${methodSteps(lang)}
+  </div>
+</section>
+
+<section class="i-founder" aria-labelledby="home-founder">
+  <div class="container narrow">
+    <h2 id="home-founder" class="sr-only">${fr ? "Le mot de Dhia Ouni" : "A word from Dhia Ouni"}</h2>
+    <blockquote class="i-founder__quote"><p>${fr ? "« Derrière chaque chiffre, il y a une décision à prendre. Notre travail consiste à rendre vos chiffres fiables, lisibles et utiles, puis à vous aider à agir. Écrivez-nous : j’étudie personnellement chaque demande. »" : "“Behind every figure, there is a decision to make. Our job is to make your figures reliable, readable and useful, then to help you act. Write to us: I personally review every request.”"}</p></blockquote>
+    <p class="i-founder__sign"><strong>Dhia Ouni</strong>, ${fr ? "expert financier et gérant" : "financial expert and managing director"}. ${arrow(url("firm", lang), fr ? "Découvrir le cabinet" : "About the firm")}</p>
   </div>
 </section>
 
@@ -257,13 +157,12 @@ export function home(lang, v) {
     </div>
     <div class="h-bridge__copy">
       <h2 id="home-remote">${fr ? "Depuis Tunis, au rythme de la France" : "From Tunis, on French time"}</h2>
-      <p>${fr ? "Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français, en français, par les canaux que vous choisissez, avec des accès limités à votre mission. Tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours, in French, through the channels you choose, with access limited to your engagement. All our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
-      ${arrow(url("firm", lang), fr ? "Découvrir le cabinet" : "About the firm")}
+      <p>${fr ? "Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français, en français, par les canaux que vous choisissez, avec des accès limités à votre mission et un calendrier fixé au démarrage. Tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp." : "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours, in French, through the channels you choose, with access limited to your engagement and a timetable set at the start. All our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp."}</p>
     </div>
   </div>
 </section>
 
-<section class="section section--light" aria-labelledby="home-faq">
+<section class="section section--white" aria-labelledby="home-faq">
   <div class="container narrow">
     ${head(fr ? "Les questions qu’on nous pose souvent" : "Questions we are often asked", "", "home-faq", "x-head--center")}
     ${faq(lang, HOME_FAQ)}
@@ -280,54 +179,46 @@ ${contactTiles(lang)}`;
 }
 
 // =============================================================================
-// HUBS
+// SERVICES PAGE: the eight services, in two groups
 // =============================================================================
-function offerBlocks(lang, list, shift = 0) {
-  const t = T(lang); const fr = lang === "fr";
-  return list.map((s, n0) => { const n = n0 + shift; return `
-<section class="section ${n % 2 ? "section--light" : "section--white"} x-block-wrap" aria-labelledby="b-${s.id}">
-  <div class="container x-block${n % 2 ? " x-block--rev" : ""}">
-    <figure class="x-block__media">${photo(s.photo, lang, { sizes: "(max-width: 899px) 100vw, 44vw", decorative: true })}</figure>
-    <div class="x-block__body">
-      <p class="x-block__n">${pad(n0 + 1)}${s.tag ? ` <span>${t(s.tag).split(" · ")[1] || ""}</span>` : ""}</p>
-      <h2 id="b-${s.id}">${t(s.name)}</h2>
-      <p class="x-lead">${t(s.problem[0])}</p>
-      <ul class="x-ticks">${s.offer.map(g => `<li>${t(g.t)}</li>`).join("")}</ul>
-      ${arrow(offerUrl(s, lang), s.group === "expertise" ? (fr ? `Voir les ${ITEMS.filter(x => x.pole === s.id).length} prestations` : `See the ${ITEMS.filter(x => x.pole === s.id).length} services`) : (fr ? "Voir le détail" : "See the details"))}
-    </div>
-  </div>
-</section>`; }).join("");
-}
-
 export function expertisesPage(lang, v) {
   const t = T(lang); const fr = lang === "fr";
   const crumbs = [{ name: t(UI.nav.expertises), href: url("expertises", lang) }];
+  const all = SERVICE_GROUPS.flatMap(g => g.list);
   const body = `
-${pageHero(lang, { crumbs, title: fr ? "Cinq pôles au service de vos décisions" : "Five service areas that serve your decisions",
-    lead: fr ? "Finance, stratégie, performance, risques et digital : choisissez un pôle, puis les prestations qui vous sont utiles." : "Finance, strategy, performance, risk and digital: choose an area, then the services you need.",
-    actions: `<a class="btn btn--gold" href="${contactUrl(lang)}">${fr ? "Présenter votre besoin" : "Tell us what you need"} ${icon("arrowRight")}</a>` })}
-<nav class="x-jump" aria-label="${fr ? "Nos pôles" : "Service areas"}"><div class="container"><ul>${EXPERTISES.map((s, n) => `<li><a href="#b-${s.id}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ul></div></nav>
-${offerBlocks(lang, EXPERTISES)}
-<section class="section section--warm" aria-labelledby="exp-method">
+${pageHero(lang, { crumbs, title: fr ? "Nos services" : "Our services",
+    lead: fr ? "Il y a ce que nous faisons pour vous, et ce que nous préparons pour vous aider à décider. Vous prenez un seul service ou plusieurs, comme cela vous arrange." : "Some things we do for you, others we prepare to help you decide. Take one service or several, whatever suits you." })}
+${SERVICE_GROUPS.map((g, n) => `<section class="section ${n ? "section--light" : "section--white"}" aria-labelledby="g-${g.id}">
   <div class="container">
-    ${head(fr ? "Comment se déroule une mission" : "How an engagement runs", fr ? "Chaque mission a un périmètre écrit, des livrables définis et un calendrier." : "Every engagement has a written scope, defined deliverables and a timetable.", "exp-method")}
-    ${methodSteps(lang)}
+    ${head(t(g.t), t(g.d), `g-${g.id}`)}
+    <ul class="s-list">${g.list.map(s => `<li><h3><a href="${offerUrl(s, lang)}">${t(s.name)}</a></h3>
+      <ul class="x-ticks">${s.offer.map(o => `<li>${t(o.t)}</li>`).join("")}</ul>
+      ${arrow(offerUrl(s, lang), fr ? "Voir le détail" : "See the details")}</li>`).join("")}</ul>
+  </div>
+</section>`).join("\n")}
+<section class="section section--white" aria-labelledby="modes">
+  <div class="container x-split">
+    <div class="x-split__aside">
+      ${head(fr ? "À votre rythme" : "At your pace", fr ? "Vous choisissez la formule, et elle peut changer en cours de route." : "You choose the arrangement, and it can change along the way.", "modes")}
+      ${arrow(url("bpo", lang), fr ? "L’externalisation, comment ça marche" : "How outsourcing works")}
+    </div>
+    <dl class="x-deliv">${MODES.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
   </div>
 </section>
 ${regulatedNote(lang)}
 ${ctaBand(lang, { id: "expertises" })}`;
   return page(lang, {
     key: "expertises", v, path: url("expertises", lang), alt: ROUTES.expertises, navKey: "expertises",
-    title: fr ? "Nos expertises en conseil financier | CDO Consulting" : "Our financial consulting expertise | CDO Consulting",
-    description: fr ? "Cinq pôles : assistance financière, corporate finance et stratégie, pilotage de la performance, risques et gouvernance, digital et opérations." : "Five areas: finance support, corporate finance and strategy, performance management, risk and governance, digital and operations.",
-    ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: EXPERTISES.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
+    title: fr ? "Nos services : gestion externalisée et conseil | CDO" : "Services: outsourced admin and advice | CDO Consulting",
+    description: fr ? "Finance, RH et paie, achats, clients, DAF à temps partagé, business plan, diagnostic et tableaux de bord : les huit services de CDO Consulting." : "Finance, HR and payroll, purchasing, customers, part-time CFO, business plans, diagnostics and dashboards: the eight services of CDO Consulting.",
+    ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: all.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
     body,
   });
 }
 
 export function bpoPage(lang, v) {
   const t = T(lang); const fr = lang === "fr";
-  const crumbs = [{ name: t(UI.nav.bpo), href: url("bpo", lang) }];
+  const crumbs = [{ name: t(UI.nav.expertises), href: url("expertises", lang) }, { name: fr ? "Externalisation" : "Outsourcing", href: url("bpo", lang) }];
   const reasons = [
     [L("Se recentrer", "Refocus"), L("Vos équipes consacrent leur temps à ce qui demande leur jugement et leur connaissance du métier.", "Your teams spend their time on what needs their judgement and business knowledge.")],
     [L("Gagner en régularité", "Gain regularity"), L("Les tâches récurrentes sont faites à date fixe, avec la même méthode, même pendant les congés.", "Recurring tasks are done on fixed dates, with the same method, even during holidays.")],
@@ -341,15 +232,9 @@ export function bpoPage(lang, v) {
     [L("Production et contrôle", "Production and checks"), L("Les travaux sont réalisés selon le calendrier, puis relus avant de vous être remis.", "Work is carried out on schedule, then reviewed before it reaches you.")],
     [L("Suivi et ajustement", "Review and adjustment"), L("Un point régulier sur les volumes, les délais et la qualité ; le périmètre évolue avec vous.", "A regular review of volumes, lead times and quality; the scope evolves with you.")],
   ];
-  const modes = [
-    [L("Récurrent", "Recurring"), L("Une prise en charge continue, au mois.", "Ongoing support, month by month.")],
-    [L("Renfort de pointe", "Peak support"), L("Pour une saison, un pic d’activité, un remplacement.", "For a season, a busy period, a replacement.")],
-    [L("Projet", "Project"), L("Une reprise d’historique, une réorganisation, une migration.", "A backlog clean-up, a reorganisation, a migration.")],
-  ];
   const body = `
 ${pageHero(lang, { crumbs, title: fr ? "Externalisation des fonctions support" : "Support-function outsourcing",
-    lead: fr ? "Administration RH, relation client, achats : une équipe dédiée prend le relais de vos tâches de support, dans un cadre écrit, avec des contrôles et sous votre autorité." : "HR administration, customer service, purchasing: a dedicated team takes over your support tasks, within a written framework, with checks and under your authority.",
-    actions: `<a class="btn btn--gold" href="${contactUrl(lang)}">${fr ? "Demander un devis" : "Request a quote"} ${icon("arrowRight")}</a>` })}
+    lead: fr ? "Vous nous confiez une tâche, nous la faisons, vous gardez la main. Voici comment, étape par étape." : "You hand us a task, we do it, you stay in control. Here is how, step by step." })}
 <section class="section section--white" aria-labelledby="bpo-why">
   <div class="container x-intro">
     <h2 id="bpo-why" class="x-intro__title">${fr ? "Pourquoi externaliser ?" : "Why outsource?"}</h2>
@@ -359,38 +244,25 @@ ${pageHero(lang, { crumbs, title: fr ? "Externalisation des fonctions support" :
     </div>
   </div>
 </section>
-${offerBlocks(lang, BPO, 1)}
 <section class="section section--navy" aria-labelledby="bpo-how">
   <div class="container">
     ${head(fr ? "Comment se passe la collaboration" : "How we work together", "", "bpo-how", "x-head--light")}
     <ol class="x-method x-method--light">${steps.map(([a, b], n) => `<li><span class="x-method__n">${pad(n + 1)}</span><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join("")}</ol>
   </div>
 </section>
-<section class="section section--white" aria-labelledby="bpo-resp">
-  <div class="container x-split">
-    <div class="x-split__aside">
-      ${head(fr ? "Qui fait quoi" : "Who does what", fr ? "Les responsabilités sont écrites avant de commencer. Il n’y a pas de zone grise." : "Responsibilities are written down before we start. There are no grey areas.", "bpo-resp")}
-      ${arrow(url("quality", lang), fr ? "Qualité et confidentialité" : "Quality and confidentiality")}
-    </div>
-    <div class="x-resp">
-      <div><h3>${fr ? "Nous" : "We"}</h3><ul class="x-ticks">${[L("Réalisons les tâches convenues, au calendrier convenu", "Carry out the agreed tasks on the agreed timetable"), L("Relisons chaque livrable avant de vous le remettre", "Review every deliverable before handing it over"), L("Vous signalons toute anomalie ou information manquante", "Flag any anomaly or missing information"), L("Rendons compte de l’activité", "Report on activity")].map(x => `<li>${t(x)}</li>`).join("")}</ul></div>
-      <div><h3>${fr ? "Vous" : "You"}</h3><ul class="x-ticks">${[L("Transmettez les informations nécessaires", "Provide the necessary information"), L("Validez, décidez et signez, selon vos délégations", "Approve, decide and sign, under your delegations"), L("Conservez les missions confiées à vos professionnels réglementés", "Keep engagements entrusted to your regulated professionals"), L("Fixez les règles que nous appliquons", "Set the rules we apply")].map(x => `<li>${t(x)}</li>`).join("")}</ul></div>
-    </div>
-  </div>
-</section>
-<section class="section section--warm" aria-labelledby="bpo-modes">
+<section class="section section--white" aria-labelledby="bpo-list">
   <div class="container">
-    ${head(fr ? "Un dispositif adapté à votre besoin" : "A set-up adapted to your needs", fr ? "Le dispositif se construit à partir de votre situation, et peut évoluer." : "The set-up is built around your situation, and can evolve.", "bpo-modes")}
-    <ul class="x-modes">${modes.map(([a, b]) => `<li><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join("")}</ul>
+    <div class="x-headrow">${head(fr ? "Ce que vous pouvez nous confier" : "What you can hand over to us", "", "bpo-list")}
+    ${arrow(url("quality", lang), fr ? "Qui fait quoi, et comment nous contrôlons" : "Who does what, and how we check")}</div>
+    <ul class="x-rows">${SERVICE_GROUPS[0].list.map(s => `<li><a href="${offerUrl(s, lang)}"><strong>${t(s.name)}</strong><span>${t(s.short)}</span></a></li>`).join("")}</ul>
   </div>
 </section>
-${regulatedNote(lang)}
 ${ctaBand(lang, { id: "bpo", title: fr ? "Quelles tâches voulez-vous confier ?" : "Which tasks would you like to hand over?" })}`;
   return page(lang, {
-    key: "bpo", v, path: url("bpo", lang), alt: ROUTES.bpo, navKey: "bpo",
+    key: "bpo", v, path: url("bpo", lang), alt: ROUTES.bpo, navKey: "expertises",
     title: fr ? "Externalisation des fonctions support en Tunisie | CDO" : "Back-office outsourcing to Tunisia (BPO) | CDO Consulting",
     description: fr ? "Back-office externalisé : administration RH et préparation de la paie, relation client, ADV et achats. Périmètre écrit, contrôle, confidentialité." : "Outsourced back office: HR admin and payroll prep, customer service, sales admin and purchasing. Written scope, quality checks, confidentiality.",
-    ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: BPO.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
+    ld: [breadcrumbLd(lang, crumbs), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: SERVICE_GROUPS[0].list.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: t(s.name), url: abs(offerUrl(s, lang)) })) }],
     body,
   });
 }
@@ -398,66 +270,33 @@ ${ctaBand(lang, { id: "bpo", title: fr ? "Quelles tâches voulez-vous confier ?"
 // =============================================================================
 // OFFER PAGE (expertise or outsourcing line)
 // =============================================================================
-// Strip linking the five service areas together (hub order), shown under the page hero.
-function poleNav(lang, current) {
-  const t = T(lang);
-  return `<nav class="x-jump x-jump--poles" aria-label="${lang === "fr" ? "Nos pôles" : "Service areas"}"><div class="container"><ul>${EXPERTISES.map((s, n) => `<li><a href="${offerUrl(s, lang)}"${s.id === current ? ' aria-current="page"' : ""}><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ul></div></nav>`;
-}
-
-// Outsourcing pages: plain list of tasks.
-function offerList(lang, s) {
+// Everything we do for this service, one family per line: click to open.
+function offerDetails(lang, s) {
   const t = T(lang); const fr = lang === "fr";
   return `<section class="section section--light" id="offre" aria-labelledby="offre-h">
-  <div class="container">
-    ${head(fr ? "Ce que nous faisons" : "What we do", fr ? "Vous retenez ce qui vous est utile : le périmètre est écrit avec vous avant de commencer." : "You choose what is useful to you: the scope is written with you before we start.", "offre-h")}
-    <div class="x-offer">${s.offer.map(g => `<div class="x-offer__group"><h3>${t(g.t)}</h3><ul>${g.items.map(i => `<li>${t(i)}</li>`).join("")}</ul></div>`).join("")}</div>
-  </div>
-</section>`;
-}
-
-// Service area pages: every service can be ticked, then sent to the contact form.
-// Plain GET form (works without JavaScript); main.js only adds the counter.
-function servicePicker(lang, s) {
-  const t = T(lang); const fr = lang === "fr";
-  const groups = s.offer;
-  return `<section class="section section--light" id="offre" aria-labelledby="offre-h">
-  <div class="container">
-    ${head(fr ? "Nos prestations" : "Our services", fr ? "Le périmètre exact de chaque mission est défini et écrit avec vous." : "The exact scope of each engagement is defined and written with you.", "offre-h")}
-    ${groups.length > 2 ? `<ul class="x-anchors">${groups.map(g => `<li><a href="#p-${g.id}">${t(g.t)}</a></li>`).join("")}</ul>` : ""}
-    <div class="x-picker">
-      ${groups.map(g => `<fieldset class="x-fam" id="p-${g.id}">
-        <legend class="sr-only">${t(g.t)}</legend>
-        <div class="x-fam__head">
-          <h3>${t(g.t)}</h3>
-          ${g.intro ? `<p>${t(g.intro)}</p>` : ""}
-          ${g.note ? `<p class="x-fam__note">${t(g.note)}</p>` : ""}
-          ${g.see ? arrow(offerUrl(offerById[g.see], lang), fr ? `Voir aussi : ${t(offerById[g.see].name)}` : `See also: ${t(offerById[g.see].name)}`) : ""}
-        </div>
-        <ul class="x-fam__items">${g.items.map(i => `<li class="x-item x-item--static"><span class="x-item__mark" aria-hidden="true">${icon("check")}</span><span>${t(i)}</span></li>`).join("")}</ul>
-      </fieldset>`).join("")}
-      <div class="x-picker__bar"><p>${fr ? "Une ou plusieurs de ces prestations vous intéressent ?" : "Interested in one or more of these services?"}</p>
-        <a class="btn btn--gold" href="${contactUrl(lang, s.id)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a></div>
-    </div>
+  <div class="container x-split">
+    <div class="x-split__aside">${head(fr ? "Ce que nous faisons" : "What we do", fr ? "Prenez ce qui vous est utile. Nous écrivons le périmètre avec vous avant de commencer." : "Take what is useful to you. We write the scope with you before starting.", "offre-h")}</div>
+    <div class="faq s-details">${s.offer.map((g, n) => `<details class="faq__item"${g.id ? ` id="p-${g.id}"` : ""}${n ? "" : " open"}><summary><span>${t(g.t)}</span>${icon("chevronDown")}</summary><div class="faq__body">
+        ${g.intro ? `<p>${t(g.intro)}</p>` : ""}
+        <ul class="x-ticks">${g.items.map(i => `<li>${t(i)}</li>`).join("")}</ul>
+        ${g.note ? `<p class="x-fam__note">${t(g.note)}</p>` : ""}
+        ${g.see ? arrow(offerUrl(offerById[g.see], lang), fr ? `Voir aussi : ${t(offerById[g.see].name)}` : `See also: ${t(offerById[g.see].name)}`) : ""}</div></details>`).join("")}</div>
   </div>
 </section>`;
 }
 
 export function offerPage(lang, s, v) {
   const t = T(lang); const fr = lang === "fr";
-  const isExp = s.group === "expertise";
-  const hubKey = isExp ? "expertises" : "bpo";
-  const crumbs = [{ name: t(isExp ? UI.nav.expertises : UI.nav.bpo), href: url(hubKey, lang) }, { name: t(s.name), href: offerUrl(s, lang) }];
+  const crumbs = [{ name: t(UI.nav.expertises), href: url("expertises", lang) }, { name: t(s.name), href: offerUrl(s, lang) }];
   const related = s.related.map(id => offerById[id]).filter(Boolean);
   const body = `
 ${pageHero(lang, { crumbs, title: t(s.heroTitle), lead: t(s.heroLead), cls: "x-phero--offer",
-    actions: `<a class="btn btn--gold" href="${contactUrl(lang, s.id)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a><a class="h-link h-link--light" href="#offre">${isExp ? (fr ? "Voir les prestations" : "See the services") : (fr ? "Ce que nous faisons" : "What we do")}</a>`,
-    aside: `<p class="x-phero__tag">${t(s.tag || s.name)}</p>` })}
-${isExp ? poleNav(lang, s.id) : ""}
+    actions: `<a class="btn btn--gold" href="${contactUrl(lang, s.id)}">${t(UI.cta)} ${icon("arrowRight")}</a>` })}
 
 <section class="section section--white" aria-labelledby="probleme">
   <div class="container x-intro">
     <div>
-      <h2 id="probleme" class="x-intro__title">${fr ? "Le problème que nous traitons" : "The problem we address"}</h2>
+      <h2 id="probleme" class="x-intro__title">${fr ? "Votre situation" : "Your situation"}</h2>
       <div class="x-forwhom">
         <h3>${fr ? "Pour qui" : "Who it is for"}</h3>
         <ul>${s.forWhom.map(x => `<li>${t(x)}</li>`).join("")}</ul>
@@ -469,31 +308,18 @@ ${isExp ? poleNav(lang, s.id) : ""}
   </div>
 </section>
 
-${isExp ? servicePicker(lang, s) : offerList(lang, s)}
-
-<section class="section section--navy" aria-labelledby="valeur">
-  <div class="container">
-    ${head(fr ? "Ce que vous y gagnez" : "What you gain", "", "valeur", "x-head--light")}
-    <ul class="x-value">${s.value.map(x => `<li><h3>${t(x.t)}</h3><p>${t(x.d)}</p></li>`).join("")}</ul>
-  </div>
-</section>
+${offerDetails(lang, s)}
 
 <section class="section section--white" aria-labelledby="livrables">
-  <div class="container x-split">
-    <div class="x-split__aside">
-      ${head(fr ? "Ce que vous recevez" : "What you receive", fr ? "Des livrables concrets, relus avant de vous être remis." : "Concrete deliverables, reviewed before they reach you.", "livrables")}
-    </div>
-    <dl class="x-deliv">${s.deliverables.map(x => `<div><dt>${t(x.t)}</dt><dd>${t(x.d)}</dd></div>`).join("")}</dl>
-  </div>
-</section>
-
-<section class="section section--light x-section-tight" aria-label="${fr ? "Votre interlocuteur" : "Your contact"}">
-  <div class="container i-person-row">
+  <div class="container x-duo">
     <div>
-      <h2 class="x-intro__title">${fr ? "Parlons de votre situation" : "Let’s talk about your situation"}</h2>
-      <p class="x-lead">${fr ? "Un premier échange permet de comprendre votre besoin et de vous dire, simplement, si nous pouvons vous aider." : "A first conversation lets us understand your need and tell you, plainly, whether we can help."}</p>
+      ${head(fr ? "Ce que vous recevez" : "What you receive", "", "livrables")}
+      <dl class="x-duo__list">${s.deliverables.map(x => `<div><dt>${t(x.t)}</dt><dd>${t(x.d)}</dd></div>`).join("")}</dl>
     </div>
-    ${personCard(lang, s.id)}
+    <div>
+      ${head(fr ? "Ce que ça change pour vous" : "What it changes for you", "", "valeur")}
+      <dl class="x-duo__list">${s.value.map(x => `<div><dt>${t(x.t)}</dt><dd>${t(x.d)}</dd></div>`).join("")}</dl>
+    </div>
   </div>
 </section>
 ${s.frame ? `
@@ -503,9 +329,8 @@ ${s.frame ? `
       <h2 id="cadre">${t(s.frame.title)}</h2>
       <p class="x-lead">${t(s.frame.text)}</p>
     </div>
-    ${s.frame.we ? `<div class="x-resp">
-      <div><h3>${fr ? "Ce que nous prenons en charge" : "What we take on"}</h3><ul class="x-ticks">${s.frame.we.map(x => `<li>${t(x)}</li>`).join("")}</ul></div>
-      <div><h3>${fr ? "Ce qui reste de votre ressort" : "What stays with you"}</h3><ul class="x-ticks x-ticks--muted">${s.frame.them.map(x => `<li>${t(x)}</li>`).join("")}</ul></div>
+    ${s.frame.them ? `<div>
+      <h3>${fr ? "Ce qui reste de votre ressort" : "What stays with you"}</h3><ul class="x-ticks">${s.frame.them.map(x => `<li>${t(x)}</li>`).join("")}</ul>
     </div>` : ""}
   </div>
 </section>` : ""}
@@ -523,9 +348,9 @@ ${s.frame ? `
     <ul class="x-rows">${related.map(r => `<li><a href="${offerUrl(r, lang)}"><strong>${t(r.name)}</strong><span>${t(r.short)}</span></a></li>`).join("")}</ul>
   </div>
 </section>
-${ctaBand(lang, { id: "offer", service: s.id, ctaLabel: s.cta ? t(s.cta) : undefined })}`;
+${ctaBand(lang, { id: "offer", service: s.id })}`;
   return page(lang, {
-    key: "x-" + s.id, v, path: offerUrl(s, lang), alt: ROUTES["x-" + s.id], navKey: hubKey, group: s.group,
+    key: "x-" + s.id, v, path: offerUrl(s, lang), alt: ROUTES["x-" + s.id], navKey: "expertises",
     title: t(s.seoTitle), description: t(s.seoDesc),
     ld: [breadcrumbLd(lang, crumbs), {
       "@context": "https://schema.org", "@type": "Service", name: t(s.name), description: t(s.seoDesc), serviceType: t(s.name),
@@ -542,11 +367,17 @@ export function sectorsPage(lang, v) {
   const t = T(lang); const fr = lang === "fr";
   const crumbs = [{ name: t(UI.nav.sectors), href: url("sectors", lang) }];
   const body = `
-${pageHero(lang, { crumbs, title: fr ? "Votre métier a ses propres enjeux financiers" : "Your business has its own financial issues",
+${pageHero(lang, { crumbs, title: fr ? "Pour qui nous travaillons" : "Who we work for",
     lead: fr ? "Une PME industrielle ne se pilote pas comme une entreprise de services ou un e-commerçant. Notre méthode part de votre modèle économique pour choisir les bons indicateurs et les bons leviers." : "A manufacturing SME is not steered like a services firm or an online retailer. Our method starts from your business model to pick the right indicators and levers." })}
+<section class="section section--light" aria-labelledby="clients">
+  <div class="container x-split">
+    <div class="x-split__aside">${head(fr ? "Vous êtes" : "You are", "", "clients")}</div>
+    <dl class="x-deliv">${CLIENTS.map(([a, b]) => `<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl>
+  </div>
+</section>
 <section class="section section--white" aria-labelledby="sect-list">
   <div class="container">
-    <h2 id="sect-list" class="sr-only">${fr ? "Secteurs" : "Sectors"}</h2>
+    ${head(fr ? "Votre secteur" : "Your sector", "", "sect-list")}
     <ol class="x-sectorlist">${SECTORS.map((s, n) => `<li id="${s.id}">
       <span class="x-sectorlist__n">${pad(n + 1)}</span>
       <h3>${t(s.t)}</h3>
@@ -582,14 +413,6 @@ export function firmPage(lang, v) {
     [L("Mission", "Mission"), L("Rendre vos chiffres fiables et lisibles, éclairer vos décisions, et prendre en charge les fonctions support qui vous détournent de l’essentiel.", "Make your figures reliable and readable, inform your decisions, and take on the support functions that distract you from what matters.")],
     [L("Valeurs", "Values"), L("Rigueur dans l’analyse. Transparence sur ce que nous faisons et ne faisons pas. Confidentialité. Respect des engagements de délai.", "Rigour in analysis. Transparency about what we do and do not do. Confidentiality. Keeping to agreed deadlines.")],
   ];
-  const org = [
-    [L("Un interlocuteur désigné", "A designated contact"), L("Vous savez toujours à qui vous adresser.", "You always know who to contact.")],
-    [L("Production", "Production"), L("Les travaux sont réalisés selon la méthode et le calendrier convenus.", "Work is carried out using the agreed method and timetable.")],
-    [L("Relecture", "Review"), L("Un second regard vérifie chaque livrable : exactitude, complétude, cohérence.", "A second pair of eyes checks every deliverable: accuracy, completeness, consistency.")],
-    [L("Supervision", "Supervision"), L("Dhia Ouni supervise les missions et valide les travaux qui engagent une analyse ou une recommandation.", "Dhia Ouni supervises engagements and signs off work involving analysis or recommendations.")],
-    [L("Votre validation", "Your approval"), L("Rien n’est envoyé à un tiers ni déposé sans votre accord.", "Nothing is sent to a third party or filed without your agreement.")],
-  ];
-  const E = config.contact;
   const body = `
 ${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, stratégique et organisationnel" : "A financial, strategic and organisational consulting firm",
     lead: fr ? "CDO Consulting accompagne les dirigeants, les PME, les ETI, les groupes et les investisseurs, en France et à l’international." : "CDO Consulting supports business leaders, SMEs, mid-sized companies, groups and investors, in France and internationally." })}
@@ -627,31 +450,11 @@ ${pageHero(lang, { crumbs, title: fr ? "Un cabinet de conseil financier, straté
   </div>
 </section>
 
-<section class="section section--warm" id="organisation" aria-labelledby="org-h">
+<section class="section section--light" aria-labelledby="pourquoi">
   <div class="container">
-    ${head(fr ? "Comment une mission est organisée" : "How an engagement is organised", fr ? "La même organisation, que la mission soit ponctuelle ou durable." : "The same organisation, whether the engagement is one-off or ongoing.", "org-h")}
-    <ol class="x-method">${org.map(([a, b], n) => `<li><span class="x-method__n">${pad(n + 1)}</span><h3>${t(a)}</h3><p>${t(b)}</p></li>`).join("")}</ol>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="approche">
-  <div class="container">
-    ${head(fr ? "Notre approche" : "Our approach", fr ? "Comprendre avant de proposer, mesurer après avoir agi." : "Understand before proposing, measure after acting.", "approche")}
-    ${methodSteps(lang)}
-  </div>
-</section>
-
-<section class="section section--light x-section-tight" aria-labelledby="identite">
-  <div class="container x-legalid">
-    <h2 id="identite">${fr ? "Identité" : "Company details"}</h2>
-    <dl>
-      <div><dt>${fr ? "Dénomination" : "Registered name"}</dt><dd>Dhia Ouni de Consulting</dd></div>
-      <div><dt>${fr ? "Nom commercial" : "Trading name"}</dt><dd>CDO Consulting</dd></div>
-      <div><dt>${fr ? "Forme juridique" : "Legal form"}</dt><dd>${fr ? "SUARL de droit tunisien" : "SUARL (Tunisian single-member limited liability company)"}</dd></div>
-      <div><dt>${fr ? "Capital" : "Share capital"}</dt><dd>1 000 TND</dd></div>
-      <div><dt>${fr ? "Siège" : "Registered office"}</dt><dd>${E.address.locality}, ${E.address.region}, ${fr ? E.address.country : E.address.countryEn}</dd></div>
-    </dl>
-    ${arrow(url("legal", lang), fr ? "Mentions légales" : "Legal notice")}
+    <div class="x-headrow">${head(fr ? "Pourquoi travailler avec nous" : "Why work with us", "", "pourquoi")}
+    ${arrow(url("quality", lang), fr ? "Comment nous contrôlons notre travail" : "How we check our work")}</div>
+    <ol class="x-why">${WHY.map((w, n) => `<li><span class="x-why__n">${pad(n + 1)}</span><h3>${t(w.t)}</h3><p>${t(w.d)}</p></li>`).join("")}</ol>
   </div>
 </section>
 ${ctaBand(lang, { id: "firm" })}`;
@@ -689,7 +492,9 @@ export function qualityPage(lang, v) {
     [L("Tenue des comptes, comptes annuels et déclarations", "Keeping the books, annual accounts and tax returns"), "", "x"],
     [L("Relecture de chaque livrable", "Reviewing every deliverable"), "x", ""],
     [L("Supervision des analyses et recommandations", "Supervising analysis and recommendations"), "x", ""],
+    [L("Signalement des anomalies et compte rendu d’activité", "Flagging anomalies and reporting on activity"), "x", ""],
     [L("Transmission des informations", "Providing information"), "", "x"],
+    [L("Règles à appliquer", "Setting the rules to apply"), "", "x"],
     [L("Décisions, validations et signatures", "Decisions, approvals and signatures"), "", "x"],
   ];
   const body = `
@@ -753,16 +558,7 @@ export function resourcesPage(lang, v) {
   const body = `
 ${pageHero(lang, { crumbs, title: fr ? "Ressources" : "Resources",
     lead: fr ? "Des repères clairs sur la finance d’entreprise, le pilotage et l’externalisation, écrits pour les dirigeants et les directions financières." : "Clear guidance on corporate finance, steering and outsourcing, written for business leaders and finance teams." })}
-<section class="section section--white" aria-labelledby="themes">
-  <div class="container x-split">
-    <div class="x-split__aside">
-      ${head(fr ? "Nos thèmes" : "Our topics", "", "themes")}
-      <p>${arts.length ? (fr ? "Retrouvez nos publications par thème." : "Browse our publications by topic.") : (fr ? "Nos premières publications sont en préparation. Elles porteront sur ces thèmes." : "Our first publications are being prepared. They will cover these topics.")}</p>
-    </div>
-    <ul class="x-topics">${TOPICS.map(x => `<li>${t(x.t)}</li>`).join("")}</ul>
-  </div>
-</section>
-${arts.length ? `<section class="section section--light" aria-labelledby="articles"><div class="container">${head(fr ? "Publications" : "Publications", "", "articles")}
+${arts.length ? `<section class="section section--white" aria-labelledby="articles"><div class="container">${head(fr ? "Nos articles" : "Our articles", "", "articles")}
   <ul class="x-rows">${arts.map(a => `<li><a href="${articlePath(a, lang)}"><strong>${t(a.title)}</strong><span>${t(a.desc)}</span></a></li>`).join("")}</ul></div></section>` : ""}
 <section class="section section--light" aria-labelledby="glossaire">
   <div class="container">
@@ -797,15 +593,13 @@ ${ctaBand(lang, { id: "article" })}`;
 // CONTACT
 // =============================================================================
 function contactForm(lang) {
+  const t = T(lang);
   const fr = lang === "fr";
   const err = n => `<p class="field__error" id="cf-${n}-err" data-error-for="${n}"></p>`;
   const opt = (list, ph) => `<option value="">${ph}</option>` + list.map(o => `<option value="${o.v}">${esc(o[lang])}</option>`).join("");
   const input = (name, label, { type = "text", req = false, auto = "", max = 120, help = "", ph = "" } = {}) => `<div class="field" data-field="${name}"><label for="cf-${name}">${label}${req ? "" : ` <span class="field__opt">${fr ? "(facultatif)" : "(optional)"}</span>`}</label>
       <input id="cf-${name}" name="${name}" type="${type}"${auto ? ` autocomplete="${auto}"` : ""} maxlength="${max}"${req ? " required" : ""}${ph ? ` placeholder="${ph}"` : ""} aria-describedby="${help ? `cf-${name}-help ` : ""}cf-${name}-err">${help ? `<p class="field__help" id="cf-${name}-help">${help}</p>` : ""}${err(name)}</div>`;
   const choice = (name, x) => `<label class="choice"><input type="checkbox" name="${name}" value="${x.v}"><span class="choice__mark">${icon("check")}</span><span>${esc(x[lang])}</span></label>`;
-  const areas = SERVICES.filter(x => CATALOG[x.v]);
-  const others = SERVICES.filter(x => !CATALOG[x.v]);
-  const area = x => choice("services", x);
   const select = (name, label, list, ph, req = false, help = "") => `<div class="field" data-field="${name}"><label for="cf-${name}">${label}${req ? "" : ` <span class="field__opt">${fr ? "(facultatif)" : "(optional)"}</span>`}</label>
           <select id="cf-${name}" name="${name}"${req ? " required" : ""} aria-describedby="${help ? `cf-${name}-help ` : ""}cf-${name}-err">${opt(list, ph)}</select>${help ? `<p class="field__help" id="cf-${name}-help">${help}</p>` : ""}${err(name)}</div>`;
   return `<form class="cf-form" id="contact-form" data-endpoint="/api/contact" novalidate hidden>
@@ -821,10 +615,9 @@ function contactForm(lang) {
         <fieldset class="field field--full" data-field="services"><legend>${fr ? "Domaine d’intervention" : "Area of work"}</legend>
           <p class="field__help" id="cf-services-help">${fr ? "Cochez un ou plusieurs domaines. Précisez votre besoin dans la description." : "Tick one or more areas. Describe your need below."}</p>
           <div class="choices cf-services" aria-describedby="cf-services-help cf-services-err">
-            <p class="cf-group">${fr ? "Conseil" : "Consulting"}</p>
-            ${areas.map(area).join("")}
-            <p class="cf-group">${fr ? "Externalisation et autres demandes" : "Outsourcing and other requests"}</p>
-            ${others.map(x => choice("services", x)).join("")}
+            ${SERVICE_GROUPS.map(g => `<p class="cf-group">${t(g.t)}</p>${g.list.map(x => choice("services", SERVICES.find(o => o.v === x.id))).join("")}`).join("")}
+            <p class="cf-group">${fr ? "Autre" : "Other"}</p>
+            ${choice("services", SERVICES.find(o => o.v === "autre"))}
           </div>${err("services")}</fieldset>
         <div class="field field--full" data-field="description"><label for="cf-description">${fr ? "Description du besoin" : "Description of your need"}</label>
           <textarea id="cf-description" name="description" maxlength="3000" required aria-describedby="cf-description-help cf-description-err" placeholder="${fr ? "Ex. : PME industrielle de 40 salariés, nous voulons un tableau de bord mensuel et un prévisionnel de trésorerie." : "E.g. a 40-employee manufacturing SME; we want a monthly dashboard and a cash forecast."}"></textarea>

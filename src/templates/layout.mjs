@@ -1,7 +1,7 @@
 import { config } from "../config.mjs";
 import { icon } from "./icons.mjs";
 import { L } from "../content/i18n.mjs";
-import { EXPERTISES, BPO, OFFER } from "../content/offer.mjs";
+import { EXPERTISES, BPO, OFFER, SERVICE_GROUPS } from "../content/offer.mjs";
 
 // ---------------------------------------------------------------- routing
 // French is the default language (no prefix); English lives under /en/.
@@ -36,15 +36,15 @@ export const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": 
 const UI = {
   skip: L("Aller au contenu", "Skip to content"),
   nav: {
-    expertises: L("Nos expertises", "Expertise"), bpo: L("Externalisation", "Outsourcing"), sectors: L("Secteurs", "Sectors"),
-    firm: L("À propos", "About"), resources: L("Ressources", "Resources"), contact: L("Contact", "Contact"), quality: L("Qualité & confidentialité", "Quality & confidentiality"),
-    allExpertises: L("Toutes nos expertises", "All areas of expertise"), allBpo: L("L’externalisation en détail", "Outsourcing in detail"),
+    expertises: L("Nos services", "Services"), bpo: L("L’externalisation, comment ça marche", "How outsourcing works"), sectors: L("Pour qui", "Who we help"),
+    firm: L("Le cabinet", "The firm"), resources: L("Ressources", "Resources"), contact: L("Contact", "Contact"), quality: L("Qualité & confidentialité", "Quality & confidentiality"),
+    allExpertises: L("Voir tous nos services", "See all our services"),
   },
   cta: L("Présenter mon besoin", "Tell us what you need"),
   menu: L("Menu", "Menu"), close: L("Fermer", "Close"),
   homeCrumb: L("Accueil", "Home"),
   tagline: L("Des chiffres fiables. Des décisions éclairées.", "Reliable figures. Informed decisions."),
-  footerAbout: L("Cabinet de conseil financier, stratégique et organisationnel, au service des dirigeants, des PME, des ETI et des groupes. Équipe basée à Tunis, aux horaires français.", "Financial, strategic and organisational consulting for business leaders, SMEs, mid-sized companies and groups. Team based in Tunis, working French hours."),
+  footerAbout: L("Une équipe basée près de Tunis, aux horaires français, qui aide les entreprises à tenir leur gestion et à décider.", "A team based near Tunis, working French hours, that helps companies run their administration and make decisions."),
   follow: L("Suivez-nous", "Follow us"), soon: L("bientôt disponible", "coming soon"),
   legal: L("Mentions légales", "Legal notice"), privacy: L("Confidentialité", "Privacy"), cookies: L("Cookies", "Cookies"), manageCookies: L("Gérer les cookies", "Manage cookies"),
   rights: L("Tous droits réservés.", "All rights reserved."),
@@ -91,18 +91,13 @@ export function waLink(text) {
 }
 
 // ---------------------------------------------------------------- header
-function megaPanel(lang, id, list, kicker, text, hubKey, hubLabel, extra = "") {
+function servicesPanel(lang) {
   const t = T(lang);
-  return `<div class="mega" id="${id}" hidden>
-            <div class="mega__inner">
-              <ul class="mega__grid">${list.map((s, n) => `<li><a class="mega__item" href="${offerUrl(s, lang)}">
-                <span class="mega__n" aria-hidden="true">0${n + 1}</span>
-                <span><strong>${t(s.name)}</strong><small>${t(s.short)}</small></span></a></li>`).join("")}</ul>
-              <div class="mega__aside">
-                <p class="mega__kicker">${kicker}</p>
-                <p>${text}</p>
-                <a class="link-arrow link-arrow--light" href="${url(hubKey, lang)}">${t(hubLabel)} ${icon("arrowRight")}</a>${extra}
-              </div>
+  return `<div class="mega" id="mega-services" hidden>
+            <div class="mega__inner mega__inner--two">
+              ${SERVICE_GROUPS.map(g => `<div><p class="mega__title">${t(g.t)}</p>
+              <ul>${g.list.map(s => `<li><a class="mega__item" href="${offerUrl(s, lang)}"><span><strong>${t(s.name)}</strong><small>${t(s.short)}</small></span></a></li>`).join("")}</ul></div>`).join("")}
+              <p class="mega__all"><a class="link-arrow" href="${url("expertises", lang)}">${t(UI.nav.allExpertises)} ${icon("arrowRight")}</a></p>
             </div>
           </div>`;
 }
@@ -113,7 +108,6 @@ function header(lang, page) {
   const other = fr ? "en" : "fr";
   const altHref = page.alt ? page.alt[other] : url("home", other);
   const cur = k => (page.navKey === k ? ' aria-current="page"' : "");
-  const group = page.group; // "expertise" | "bpo" on offer pages
   const link = (k, label) => `<li class="nav__item nav__item--${k}"><a class="nav__link" href="${url(k, lang)}"${cur(k)}>${t(label)}</a></li>`;
   return `<header class="site-header" data-header>
   <div class="container site-header__inner">
@@ -121,13 +115,8 @@ function header(lang, page) {
     <nav class="nav" aria-label="${fr ? "Navigation principale" : "Main navigation"}">
       <ul class="nav__list">
         <li class="nav__item has-mega">
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-expertises"${page.navKey === "expertises" || group === "expertise" ? ' data-current="true"' : ""}>${t(UI.nav.expertises)} ${icon("chevronDown", "nav__chev")}</button>
-          ${megaPanel(lang, "mega-expertises", EXPERTISES, fr ? "Conseil financier & stratégique" : "Financial & strategic consulting", fr ? "Cinq pôles pour analyser, décider, financer et piloter." : "Five service areas to analyse, decide, finance and steer.", "expertises", UI.nav.allExpertises)}
-        </li>
-        <li class="nav__item has-mega">
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-bpo"${page.navKey === "bpo" || group === "bpo" ? ' data-current="true"' : ""}>${t(UI.nav.bpo)} ${icon("chevronDown", "nav__chev")}</button>
-          ${megaPanel(lang, "mega-bpo", BPO, fr ? "Externalisation des fonctions support" : "Support-function outsourcing", fr ? "Une équipe dédiée qui prend le relais de vos tâches administratives, avec des responsabilités écrites." : "A dedicated team taking over your administrative work, with responsibilities in writing.", "bpo", UI.nav.allBpo,
-            `<a class="mega__sub" href="${url("quality", lang)}">${t(UI.nav.quality)}</a>`)}
+          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="mega-services"${page.navKey === "expertises" ? ' data-current="true"' : ""}>${t(UI.nav.expertises)} ${icon("chevronDown", "nav__chev")}</button>
+          ${servicesPanel(lang)}
         </li>
         ${link("sectors", UI.nav.sectors)}
         ${link("firm", UI.nav.firm)}
@@ -146,14 +135,10 @@ function header(lang, page) {
   <div class="mobile-menu" id="mobile-menu" hidden>
     <div class="mobile-menu__panel" role="dialog" aria-modal="true" aria-label="${t(UI.menu)}">
       <nav aria-label="${fr ? "Navigation mobile" : "Mobile navigation"}">
-        <p class="mobile-menu__label">${t(UI.nav.expertises)}</p>
-        <ul class="mobile-menu__list">${EXPERTISES.map(s => `<li><a href="${offerUrl(s, lang)}">${t(s.name)}</a></li>`).join("")}
-          <li><a class="mobile-menu__hub" href="${url("expertises", lang)}">${t(UI.nav.allExpertises)}</a></li></ul>
-        <p class="mobile-menu__label">${t(UI.nav.bpo)}</p>
-        <ul class="mobile-menu__list">${BPO.map(s => `<li><a href="${offerUrl(s, lang)}">${t(s.name)}</a></li>`).join("")}
-          <li><a class="mobile-menu__hub" href="${url("bpo", lang)}">${t(UI.nav.allBpo)}</a></li></ul>
+        ${SERVICE_GROUPS.map(g => `<p class="mobile-menu__label">${t(g.t)}</p>
+        <ul class="mobile-menu__list">${g.list.map(s => `<li><a href="${offerUrl(s, lang)}">${t(s.name)}</a></li>`).join("")}</ul>`).join("")}
         <ul class="mobile-menu__main">
-          <li><a href="${url("home", lang)}">${t(UI.homeCrumb)}</a></li>
+          <li><a href="${url("expertises", lang)}">${t(UI.nav.allExpertises)}</a></li>
           <li><a href="${url("sectors", lang)}">${t(UI.nav.sectors)}</a></li>
           <li><a href="${url("firm", lang)}">${t(UI.nav.firm)}</a></li>
           <li><a href="${url("resources", lang)}">${t(UI.nav.resources)}</a></li>
@@ -184,9 +169,8 @@ function footer(lang) {
       <p class="site-footer__tagline">${t(UI.tagline)}</p>
       <p>${t(UI.footerAbout)}</p>
     </div>
-    ${col(t(UI.nav.expertises), [...EXPERTISES.map(s => [offerUrl(s, lang), t(s.name)]), [url("expertises", lang), t(UI.nav.allExpertises)]])}
-    ${col(t(UI.nav.bpo), [...BPO.map(s => [offerUrl(s, lang), t(s.name)]), [url("bpo", lang), t(UI.nav.allBpo)]])}
-    ${col(fr ? "Le cabinet" : "The firm", [[url("firm", lang), t(UI.nav.firm)], [url("quality", lang), t(UI.nav.quality)], [url("sectors", lang), t(UI.nav.sectors)], [url("resources", lang), t(UI.nav.resources)]])}
+    ${col(t(UI.nav.expertises), SERVICE_GROUPS.flatMap(g => g.list).map(s => [offerUrl(s, lang), t(s.name)]))}
+    ${col("CDO Consulting", [[url("firm", lang), t(UI.nav.firm)], [url("sectors", lang), t(UI.nav.sectors)], [url("bpo", lang), fr ? "L’externalisation" : "Outsourcing"], [url("quality", lang), t(UI.nav.quality)], [url("resources", lang), t(UI.nav.resources)]])}
     <div>
       <h2 class="site-footer__title">${t(UI.nav.contact)}</h2>
       <ul class="site-footer__contact">
@@ -195,13 +179,11 @@ function footer(lang) {
         <li>${icon("whatsapp")}<a href="${waLink()}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">WhatsApp</a></li>
         <li>${icon("pin")}<span>${c.address.locality}, ${c.address.region}, ${fr ? c.address.country : c.address.countryEn}</span></li>
       </ul>
-      <a class="link-arrow link-arrow--light site-footer__cta" href="${contactUrl(lang)}">${t(UI.cta)} ${icon("arrowRight")}</a>
       ${socialButtons(lang, "soc-btns--footer")}
     </div>
   </div>
   <div class="container site-footer__bottom">
     <p>© ${new Date().getFullYear()} CDO Consulting${fr ? " (Dhia Ouni de Consulting)" : " (Dhia Ouni de Consulting)"}. ${t(UI.rights)}</p>
-    ${socialLinks(lang, "social--sm")}
     <ul class="site-footer__legal">
       <li><a href="${url("legal", lang)}">${t(UI.legal)}</a></li>
       <li><a href="${url("privacy", lang)}">${t(UI.privacy)}</a></li>
@@ -334,8 +316,8 @@ ${consentUI(lang)}
 export function ctaBand(lang, opts = {}) {
   const t = T(lang);
   const fr = lang === "fr";
-  const title = opts.title || (fr ? "Parlons de votre projet" : "Let’s talk about your project");
-  const text = opts.text || (fr ? "Décrivez votre situation en quelques lignes. Dhia Ouni, expert financier, étudie personnellement chaque demande et vous propose un premier échange." : "Describe your situation in a few lines. Dhia Ouni, financial expert, personally reviews every request and suggests a first conversation.");
+  const title = opts.title || (fr ? "Parlons de votre situation" : "Let’s talk about your situation");
+  const text = opts.text || (fr ? "Quelques lignes suffisent. Dhia Ouni lit chaque demande et vous propose un premier échange." : "A few lines are enough. Dhia Ouni reads every request and suggests a first conversation.");
   return `<section class="cta-band" aria-labelledby="cta-${opts.id || "band"}">
   <div class="container cta-band__inner">
     <div>
@@ -343,9 +325,9 @@ export function ctaBand(lang, opts = {}) {
       <p>${text}</p>
     </div>
     <div class="cta-band__actions">
-      <a class="btn btn--gold btn--lg" href="${contactUrl(lang, opts.service)}">${opts.ctaLabel || (fr ? "Demander un accompagnement" : "Request support")} ${icon("arrowRight")}</a>
+      <a class="btn btn--gold btn--lg" href="${contactUrl(lang, opts.service)}">${t(UI.cta)} ${icon("arrowRight")}</a>
       <a class="cta-band__mail" href="mailto:${config.contact.email}" data-track="email_click">${icon("mail")} ${config.contact.email}</a>
-      <a class="cta-band__mail" href="${waLink(fr ? "Bonjour, je souhaite échanger avec CDO Consulting au sujet d’un projet." : "Hello, I would like to talk to CDO Consulting about a project.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} ${fr ? "Échanger avec un consultant" : "Talk to a consultant"}</a>
+      <a class="cta-band__mail" href="${waLink(fr ? "Bonjour, je souhaite échanger avec CDO Consulting au sujet d’un projet." : "Hello, I would like to talk to CDO Consulting about a project.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">${icon("whatsapp")} ${fr ? "WhatsApp" : "WhatsApp"}</a>
     </div>
   </div>
 </section>`;

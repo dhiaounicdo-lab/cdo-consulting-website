@@ -11,14 +11,14 @@ const o = (v, fr, en) => ({ v, fr, en });
 
 // Ids match the offer pages (src/content/offer.mjs), so ?service=<id> preselects a box.
 export const SERVICES = [
-  o("admin-fin", "Assistance financière & fonctions comptables", "Finance & accounting support"),
-  o("corporate", "Corporate finance & stratégie", "Corporate finance & strategy"),
-  o("performance", "Performance & pilotage de gestion", "Performance & business management"),
-  o("diagnostic", "Risques, gouvernance & transformation", "Risk, governance & transformation"),
-  o("data", "Digital, opérations & durabilité", "Digital, operations & sustainability"),
-  o("rh", "RH & paie", "HR & payroll support"),
-  o("relation-client", "Relation client & ADV", "Customer service & sales admin"),
-  o("achats", "Achats & approvisionnement", "Procurement & supply"),
+  o("admin-fin", "Finance et suivi des comptes", "Finance and accounts support"),
+  o("corporate", "Business plan et financement", "Business plans and financing"),
+  o("performance", "Pilotage et DAF à temps partagé", "Steering and part-time CFO"),
+  o("diagnostic", "Diagnostic, risques et trésorerie", "Diagnostic, risks and cash"),
+  o("data", "Tableaux de bord et opérations", "Dashboards and operations"),
+  o("rh", "RH et paie", "HR and payroll"),
+  o("relation-client", "Clients et ventes", "Customers and sales"),
+  o("achats", "Achats et fournisseurs", "Purchasing and suppliers"),
   o("autre", "Autre demande", "Other request"),
 ];
 

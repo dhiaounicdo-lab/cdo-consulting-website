@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// CDO Consulting — the offer: 5 consulting service areas + 3 outsourcing (BPO) lines.
+// CDO Consulting — the offer: 8 services, shown to visitors in two groups (SERVICE_GROUPS, end of file).
 // The detailed services of the 5 areas live in shared/catalog.js (also used by the contact form).
 // Every page answers the same questions: which problem, what we do, what you gain,
 // what you receive, and (where relevant) what stays with you or with a regulated professional.
@@ -32,10 +32,9 @@ export const EXPERTISES = [
   // -------------------------------------------------------------------------
   {
     id: "admin-fin", group: "expertise", photo: "compta",
-    tag: L("Pôle 1 · Finance & Accounting Support", "Service area 1"),
     slug: L("assistance-financiere-comptable", "finance-accounting-support"),
-    name: L("Assistance financière & fonctions comptables", "Finance & accounting support"),
-    short: L("Cohérence des données, analyse des comptes, rapprochements, échéances et préparation des clôtures.", "Data consistency, account analysis, reconciliations, due dates and closing preparation."),
+    name: L("Finance et suivi des comptes", "Finance and accounts support"),
+    short: L("Factures, échéances, rapprochements, analyse des comptes et préparation des clôtures.", "Invoices, due dates, reconciliations, account analysis and closing preparation."),
     seoTitle: L("Équipe financière externalisée pour PME | CDO Consulting", "Outsourced finance team for SMEs | CDO Consulting"),
     seoDesc: L("Assistance aux directions financières : contrôle de cohérence, analyse des balances et des comptes de tiers, rapprochements, échéances et dossiers de clôture.", "Support for finance departments: consistency checks, trial balance and third-party account analysis, reconciliations, due dates and closing files."),
     heroTitle: L("Une équipe financière externalisée, aux côtés de la vôtre", "An outsourced finance team, alongside yours"),
@@ -71,11 +70,9 @@ export const EXPERTISES = [
   // -------------------------------------------------------------------------
   {
     id: "corporate", group: "expertise", photo: "consulting",
-    tag: L("Pôle 2 · Corporate Finance & Strategy", "Service area 2"),
     slug: L("corporate-finance", "corporate-finance"),
-    cta: L("Demander une étude", "Request a study"),
-    name: L("Corporate finance & stratégie", "Corporate finance & strategy"),
-    short: L("Business plans, modélisation, évaluation, financement, acquisitions et scénarios de croissance.", "Business plans, modelling, valuation, financing, acquisitions and growth scenarios."),
+    name: L("Business plan et financement", "Business plans and financing"),
+    short: L("Business plan, évaluation, dossier de financement, acquisition ou nouveau projet.", "Business plan, valuation, financing file, acquisition or new project."),
     seoTitle: L("Business plan et corporate finance en Tunisie | CDO", "Corporate finance & business plans | CDO Consulting"),
     seoDesc: L("Business plan, modélisation financière à trois états, évaluation financière, dossiers de financement, due diligence et scénarios de croissance.", "Business plans, three-statement financial models, valuation, financing files, financial due diligence and growth scenarios."),
     heroTitle: L("Des projets chiffrés avec rigueur, et défendables devant ceux qui financent", "Projects costed rigorously, and defensible in front of those who fund them"),
@@ -109,10 +106,9 @@ export const EXPERTISES = [
   // -------------------------------------------------------------------------
   {
     id: "performance", group: "expertise", photo: "finance",
-    tag: L("Pôle 3 · Performance & Business Management", "Service area 3"),
     slug: L("direction-financiere-performance", "finance-performance"),
-    name: L("Performance & pilotage de gestion", "Performance & business management"),
-    short: L("Budgets, prévisions, FP&A, coûts et marges, KPI, tableaux de bord et DAF à temps partagé.", "Budgets, forecasts, FP&A, costs and margins, KPIs, dashboards and part-time CFO."),
+    name: L("Pilotage et DAF à temps partagé", "Steering and part-time CFO"),
+    short: L("Budget, trésorerie, marges et tableaux de bord, quelques jours par mois.", "Budget, cash, margins and dashboards, a few days a month."),
     seoTitle: L("DAF externalisée et contrôle de gestion en Tunisie | CDO", "Part-time CFO & management control, Tunisia | CDO Consulting"),
     seoDesc: L("Pilotage de la performance : budgets, rolling forecast, FP&A, contrôle de gestion, coûts de revient, marges, KPI et reporting pour PME et ETI.", "Performance management: budgets, rolling forecasts, FP&A, management control, costing, margins, KPIs and reporting for SMEs and mid-sized companies."),
     heroTitle: L("Piloter avec des chiffres que vous comprenez, au moment où vous en avez besoin", "Steer with figures you understand, when you need them"),
@@ -146,11 +142,9 @@ export const EXPERTISES = [
   // -------------------------------------------------------------------------
   {
     id: "diagnostic", group: "expertise", photo: "quality",
-    tag: L("Pôle 4 · Risk, Governance & Transformation", "Service area 4"),
     slug: L("audit-diagnostic-risques", "audit-diagnostic-risk"),
-    cta: L("Demander une étude", "Request a study"),
-    name: L("Risques, gouvernance & transformation", "Risk, governance & transformation"),
-    short: L("Contrôle interne, cartographie des risques, trésorerie et BFR, stratégie et organisation.", "Internal control, risk mapping, cash and working capital, strategy and organisation."),
+    name: L("Diagnostic, risques et trésorerie", "Diagnostic, risks and cash"),
+    short: L("Contrôle interne, risques, trésorerie, BFR et organisation.", "Internal control, risks, cash, working capital and organisation."),
     seoTitle: L("Diagnostic financier et contrôle interne | CDO Consulting", "Internal control, risk, cash & strategy | CDO Consulting"),
     seoDesc: L("Risk management, contrôle interne, gestion de trésorerie, optimisation du BFR, conseil stratégique et transformation organisationnelle pour PME et ETI.", "Risk management, internal control, cash management, working capital, strategic advice and organisational change for SMEs and mid-sized companies."),
     heroTitle: L("Comprendre ce qui ne tourne pas rond, avant que cela coûte cher", "Understand what isn’t working before it gets expensive"),
@@ -184,10 +178,9 @@ export const EXPERTISES = [
   // -------------------------------------------------------------------------
   {
     id: "data", group: "expertise", photo: "remote",
-    tag: L("Pôle 5 · Digital, Operations & Sustainability", "Service area 5"),
     slug: L("data-analytics-digitalisation", "data-analytics-digital-finance"),
-    name: L("Digital, opérations & durabilité", "Digital, operations & sustainability"),
-    short: L("Power BI et automatisation, achats et stocks, pilotage RH, assistance documentaire fiscale, ESG.", "Power BI and automation, purchasing and inventory, HR steering, tax paperwork support, ESG."),
+    name: L("Tableaux de bord et opérations", "Dashboards and operations"),
+    short: L("Power BI, reporting automatisé, stocks, pilotage RH et ESG.", "Power BI, automated reporting, inventory, HR steering and ESG."),
     seoTitle: L("Tableaux de bord Power BI et digitalisation | CDO Consulting", "Power BI dashboards & digital finance | CDO Consulting"),
     seoDesc: L("Transformation digitale, tableaux de bord Power BI, performance opérationnelle, achats et stocks, pilotage RH, assistance documentaire et ESG.", "Digital transformation, Power BI dashboards, operational performance, purchasing and inventory, HR steering, documentary support and ESG."),
     heroTitle: L("Des outils et des opérations au service de votre performance", "Tools and operations that serve your performance"),
@@ -227,8 +220,8 @@ export const BPO = [
   {
     id: "rh", group: "bpo", photo: "paie",
     slug: L("rh-paie", "hr-payroll"),
-    name: L("RH & paie", "HR & payroll support"),
-    short: L("Préparation des variables de paie, administration du personnel, absences et congés, assistance au recrutement.", "Payroll input preparation, HR administration, absence and leave tracking, recruitment support."),
+    name: L("RH et paie", "HR and payroll"),
+    short: L("Variables de paie, dossiers du personnel, absences et congés, aide au recrutement.", "Payroll input, employee files, absences and leave, recruitment support."),
     seoTitle: L("Externalisation RH et préparation paie | CDO Consulting", "Outsourced HR admin & payroll prep | CDO Consulting"),
     seoDesc: L("Assistance administrative RH : préparation des variables de paie, dossiers salariés, absences et congés, sourcing et préqualification de candidats.", "HR administrative support: payroll input preparation, employee files, absence and leave tracking, candidate sourcing and screening."),
     heroTitle: L("Une équipe RH dédiée, pour une paie bien préparée", "A dedicated HR team, for well-prepared payroll"),
@@ -282,8 +275,8 @@ export const BPO = [
   {
     id: "relation-client", group: "bpo", photo: "contact",
     slug: L("relation-client-adv", "customer-service-sales-admin"),
-    name: L("Relation client & administration des ventes", "Customer service & sales administration"),
-    short: L("Appels et emails entrants, suivi des demandes et des commandes, réclamations, ADV et mise à jour du CRM.", "Inbound calls and emails, request and order follow-up, complaints, sales administration and CRM updates."),
+    name: L("Clients et ventes", "Customers and sales"),
+    short: L("Appels, emails, commandes et réclamations, suivis jusqu’au bout.", "Calls, emails, orders and complaints, followed through to the end."),
     seoTitle: L("Externalisation relation client et ADV | CDO Consulting", "Outsourced customer service & sales admin | CDO Consulting"),
     seoDesc: L("Relation client externalisée en français : appels et emails entrants, suivi des commandes, réclamations, administration des ventes et mise à jour du CRM.", "Outsourced French-language customer service: inbound calls and emails, order follow-up, complaints, sales administration and CRM updates."),
     heroTitle: L("Vos clients reçoivent une réponse, et vos commerciaux retrouvent du temps", "Your customers get an answer, and your sales team gets time back"),
@@ -306,7 +299,7 @@ export const BPO = [
         L("Mise à jour du CRM", "CRM updates"),
         L("Support administratif aux équipes commerciales", "Administrative support to sales teams"),
       ] },
-      { t: L("Pilotage", "Monitoring"), items: [
+      { t: L("Reporting régulier", "Regular reporting"), items: [
         L("Reporting de l’activité : volumes, délais de réponse, motifs de contact", "Activity reporting: volumes, response times, contact reasons"),
         L("Remontée des irritants clients et propositions d’amélioration", "Reporting customer pain points and suggesting improvements"),
       ] },
@@ -334,8 +327,8 @@ export const BPO = [
   {
     id: "achats", group: "bpo", photo: "firm",
     slug: L("achats-approvisionnement", "procurement-supply"),
-    name: L("Achats & approvisionnement", "Procurement & supply support"),
-    short: L("Sourcing fournisseurs, demandes de devis, comparaison des offres, suivi des commandes, livraisons et factures.", "Supplier sourcing, requests for quotes, bid comparison, order, delivery and invoice follow-up."),
+    name: L("Achats et fournisseurs", "Purchasing and suppliers"),
+    short: L("Recherche de fournisseurs, devis, commandes, livraisons et factures.", "Supplier search, quotes, orders, deliveries and invoices."),
     seoTitle: L("Externalisation des achats et du sourcing | CDO Consulting", "Outsourced procurement & sourcing | CDO Consulting"),
     seoDesc: L("Assistance achats externalisée : recherche de fournisseurs, demandes de devis, comparaison des offres, suivi des commandes, livraisons, factures et reporting.", "Outsourced procurement support: supplier search, requests for quotes, bid comparison, order, delivery and invoice follow-up, and reporting."),
     heroTitle: L("Acheter mieux, sans y passer vos journées", "Buy better, without spending your days on it"),
@@ -356,7 +349,7 @@ export const BPO = [
         L("Suivi des livraisons et relance des retards", "Tracking deliveries and chasing delays"),
         L("Suivi des factures fournisseurs et rapprochement commande, livraison, facture", "Supplier invoice follow-up and order-delivery-invoice matching"),
       ] },
-      { t: L("Pilotage", "Monitoring"), items: [
+      { t: L("Reporting régulier", "Regular reporting"), items: [
         L("Reporting achats : volumes, fournisseurs, délais, écarts", "Purchasing reports: volumes, suppliers, lead times, gaps"),
         L("Assistance à la gestion des approvisionnements", "Support with supply management"),
       ] },
@@ -386,3 +379,13 @@ export const BPO = [
 export const OFFER = [...EXPERTISES, ...BPO];
 export const offerById = Object.fromEntries(OFFER.map(s => [s.id, s]));
 export { NOTE_REGULATED };
+
+// How visitors see the offer everywhere (menu, home, services page, footer): two groups of four.
+export const SERVICE_GROUPS = [
+  { id: "confier", t: L("Nous nous en occupons", "We take care of it"),
+    d: L("Vous nous confiez une tâche, notre équipe la prend en main. Chaque travail est relu, et les décisions restent les vôtres.", "You hand us a task and our team takes it on. All work is reviewed, and decisions stay with you."),
+    list: ["admin-fin", "rh", "achats", "relation-client"].map(id => offerById[id]) },
+  { id: "decider", t: L("Nous vous aidons à décider", "We help you decide"),
+    d: L("Vous avez une décision à prendre, nous préparons les chiffres et nous en parlons avec vous.", "You have a decision to make: we prepare the figures and talk them through with you."),
+    list: ["performance", "corporate", "diagnostic", "data"].map(id => offerById[id]) },
+];

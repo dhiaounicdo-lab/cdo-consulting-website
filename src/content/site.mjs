@@ -14,32 +14,18 @@ export const METHOD = [
 
 // ------------------------------------------------------------------ why CDO
 export const WHY = [
-  { t: L("Un regard financier et opérationnel", "A financial and operational perspective"), d: L("Nous analysons les chiffres et nous savons aussi faire tourner les processus qui les produisent. Les deux se nourrissent.", "We analyse the figures and we also know how to run the processes that produce them. Each informs the other.") },
-  { t: L("Une méthode écrite", "A written method"), d: L("Périmètre, livrables, calendrier et responsabilités sont formalisés avant de commencer. Vous savez ce que vous recevez, et quand.", "Scope, deliverables, timetable and responsibilities are set out before we start. You know what you will receive, and when.") },
-  { t: L("Des décisions appuyées sur les données", "Decisions grounded in data"), d: L("Nos recommandations s’appuient sur vos données, retraitées et vérifiées, pas sur des intuitions.", "Our recommendations rest on your data, adjusted and checked, not on hunches.") },
-  { t: L("Un accompagnement à votre mesure", "Support sized to you"), d: L("Une mission ponctuelle, quelques jours par mois ou un renfort durable : le dispositif s’ajuste à vos besoins.", "A one-off engagement, a few days a month or ongoing support: the set-up adjusts to your needs.") },
-  { t: L("Finance et opérations réunies", "Finance and operations together"), d: L("Le même cabinet peut diagnostiquer un processus, le reprendre en main et mesurer le résultat.", "The same firm can diagnose a process, take it in hand and measure the result.") },
+  { t: L("Les chiffres et le terrain", "Figures and day-to-day work"), d: L("Nous analysons vos chiffres et nous savons aussi faire tourner les tâches qui les produisent. Le même cabinet peut repérer un problème, le reprendre en main et mesurer le résultat.", "We analyse your figures and we also know how to run the tasks that produce them. The same firm can spot a problem, take it in hand and measure the result.") },
+  { t: L("Tout est écrit avant de commencer", "Everything is in writing first"), d: L("Vous savez ce que vous recevez, quand, et qui fait quoi.", "You know what you will receive, when, and who does what.") },
+  { t: L("Vos données, pas des intuitions", "Your data, not hunches"), d: L("Nos recommandations s’appuient sur vos chiffres, retraités et vérifiés.", "Our recommendations rest on your figures, adjusted and checked.") },
 ];
 
-// ------------------------------------------------------------------ outsourced teams (home page, first offer)
-// We sell a service with a written scope, never staff placed under the client's authority.
-export const TEAMS = [
-  { to: "admin-fin", photo: "compta", n: L("Finance", "Finance"), t: L("Équipe financière externalisée", "Outsourced finance team"), d: L("Factures, échéances, aide aux rapprochements, analyse des comptes et préparation des clôtures, aux côtés de votre expert-comptable.", "Invoices, due dates, reconciliation support, account analysis and closing preparation, alongside your chartered accountant.") },
-  { to: "rh", photo: "paie", n: L("RH et paie", "HR & payroll"), t: L("Équipe RH dédiée", "Dedicated HR team"), d: L("Variables de paie contrôlées, dossiers du personnel, absences et congés, assistance au recrutement.", "Checked payroll input, employee files, absences and leave, recruitment support.") },
-  { to: "achats", photo: "firm", n: L("Achats", "Purchasing"), t: L("Service achats", "Purchasing support"), d: L("Recherche de fournisseurs, demandes de devis et comparaison des offres. Vous choisissez, sur une synthèse claire.", "Supplier search, requests for quotes and bid comparison. You choose, from a clear summary.") },
-  { to: "achats", photo: "remote", n: L("Suivi fournisseurs", "Supplier follow-up"), t: L("Suivi des fournisseurs", "Supplier follow-up"), d: L("Commandes, livraisons et retards suivis, factures rapprochées avant votre validation.", "Orders, deliveries and delays tracked, invoices matched before your approval.") },
-  { to: "relation-client", photo: "contact", n: L("Suivi clients", "Customer follow-up"), t: L("Suivi des clients et des ventes", "Customer and sales follow-up"), d: L("Appels, emails, commandes et réclamations suivis jusqu’à leur clôture, CRM à jour.", "Calls, emails, orders and complaints followed through to closure, with an up-to-date CRM.") },
-  { to: "performance", photo: "finance", n: L("Pilotage et DAF", "Steering & CFO"), t: L("Pilotage et DAF à temps partagé", "Steering and part-time CFO"), d: L("Budget, trésorerie, tableaux de bord et échanges avec la banque, quelques jours par mois.", "Budget, cash, dashboards and bank discussions, a few days a month.") },
-];
-
-// ------------------------------------------------------------------ typical situations → service area
-export const SITUATIONS = [
-  { to: "admin-fin", t: L("Vos chiffres ne sont pas fiables", "Your figures are not reliable"), d: L("Écarts inexpliqués, clôtures difficiles, données dispersées.", "Unexplained differences, difficult closings, scattered data.") },
-  { to: "corporate", t: L("Vous préparez un projet ou une acquisition", "You are planning a project or an acquisition"), d: L("Business plan, évaluation, dossier pour les financeurs.", "Business plan, valuation, a file for funders.") },
-  { to: "performance", t: L("Vous pilotez sans visibilité", "You are steering without visibility"), d: L("Budget, marges, indicateurs et reporting à construire.", "Budgets, margins, indicators and reporting to build.") },
-  { to: "diagnostic", t: L("La trésorerie est tendue ou les risques mal maîtrisés", "Cash is tight or risks are poorly controlled"), d: L("BFR, contrôle interne, organisation à revoir.", "Working capital, internal control, organisation to review.") },
-  { to: "data", t: L("Vos équipes perdent du temps", "Your teams are losing time"), d: L("Reporting manuel, processus lents, stocks et achats peu suivis.", "Manual reporting, slow processes, poorly tracked inventory and purchasing.") },
-];
+// ------------------------------------------------------------------ when to call us (advice services)
+export const WHEN = {
+  performance: L("Vous avancez sans visibilité sur vos marges ou votre budget.", "You are moving forward without a clear view of margins or budget."),
+  corporate: L("Vous préparez un projet, un prêt ou une acquisition.", "You are preparing a project, a loan or an acquisition."),
+  diagnostic: L("La trésorerie est tendue, ou quelque chose tourne mal sans que vous sachiez quoi.", "Cash is tight, or something is going wrong and you cannot tell what."),
+  data: L("Vos équipes passent trop de temps sur des fichiers et des reportings manuels.", "Your teams spend too long on files and manual reporting."),
+};
 
 // ------------------------------------------------------------------ who we work for / how we work
 export const CLIENTS = [
@@ -49,10 +35,11 @@ export const CLIENTS = [
   [L("Investisseurs et repreneurs", "Investors and business buyers"), L("Une lecture financière claire avant de vous engager.", "A clear financial reading before you commit.")],
 ];
 export const MODES = [
-  [L("Mission ponctuelle", "One-off engagement"), L("Un diagnostic, un business plan, une étude.", "A diagnostic, a business plan, a study.")],
-  [L("Temps partagé", "Part-time"), L("Quelques jours par mois à vos côtés.", "A few days a month at your side.")],
-  [L("Renfort d’équipe", "Team support"), L("Pour une période chargée ou une transition.", "For a busy period or a transition.")],
-  [L("Projet de transformation", "Transformation project"), L("Du cadrage à la mise en œuvre.", "From scoping to implementation.")],
+  [L("Une mission ponctuelle", "A one-off engagement"), L("Un diagnostic, un business plan, une étude.", "A diagnostic, a business plan, a study.")],
+  [L("Chaque mois", "Every month"), L("Une tâche que nous prenons en charge en continu.", "A task we take on continuously.")],
+  [L("À temps partagé", "Part-time"), L("Quelques jours par mois à vos côtés.", "A few days a month at your side.")],
+  [L("En renfort", "As back-up"), L("Pour un pic d’activité, un remplacement ou une transition.", "For a busy period, a replacement or a transition.")],
+  [L("Sur un projet", "On a project"), L("Reprise d’historique, réorganisation ou migration, du cadrage à la mise en œuvre.", "Backlog clean-up, reorganisation or migration, from scoping to implementation.")],
 ];
 
 // ------------------------------------------------------------------ sectors
@@ -69,20 +56,7 @@ export const SECTORS = [
 ];
 
 // ------------------------------------------------------------------ resources
-// Editorial themes. Articles: add objects to ARTICLES with status "published" to put them online.
-export const TOPICS = [
-  { id: "finance-entreprise", t: L("Finance d’entreprise", "Corporate finance basics") },
-  { id: "pme", t: L("Gestion financière des PME", "SME financial management") },
-  { id: "controle-gestion", t: L("Contrôle de gestion", "Management control") },
-  { id: "tresorerie", t: L("Trésorerie et BFR", "Cash and working capital") },
-  { id: "performance", t: L("Performance financière", "Financial performance") },
-  { id: "corporate", t: L("Corporate finance", "Corporate finance") },
-  { id: "business-plan", t: L("Business planning", "Business planning") },
-  { id: "bpo", t: L("Externalisation", "Outsourcing") },
-  { id: "rh-paie", t: L("RH et paie", "HR and payroll") },
-  { id: "digital", t: L("Digitalisation financière", "Digital finance") },
-  { id: "excel-powerbi", t: L("Excel et Power BI", "Excel and Power BI") },
-];
+// Articles: add objects to ARTICLES with status "published" to put them online.
 export const ARTICLES = ARTICLE_LIST; // { slug: L(), topic, title: L(), desc: L(), date, body: L(html), status: "draft" | "published" }
 
 // Short, factual definitions (general financial knowledge).
@@ -106,10 +80,6 @@ export const GLOSSARY = [
 
 // ------------------------------------------------------------------ home FAQ
 export const HOME_FAQ = [
-  [L("Que fait CDO Consulting ?", "What does CDO Consulting do?"),
-   L("CDO Consulting est un cabinet de conseil financier, stratégique et organisationnel. Nos cinq pôles : assistance aux équipes financières, corporate finance et stratégie, pilotage de la performance, risques et transformation, digital et opérations. Nous prenons aussi en charge des fonctions support : administration RH, relation client et achats.", "CDO Consulting is a financial, strategic and organisational consulting firm. Our five service areas are support for finance teams, corporate finance and strategy, performance management, risk and transformation, and digital and operations. We also take on support functions: HR administration, customer service and purchasing.")],
-  [L("Comment travaillez-vous avec une entreprise française depuis la Tunisie ?", "How do you work with a French company from Tunisia?"),
-   L("Notre équipe est basée à La Nouvelle Soukra, près de Tunis. Elle travaille aux horaires français et en français. Les échanges passent par les canaux convenus (email, téléphone, espace de partage sécurisé), selon un calendrier fixé au démarrage. Tous nos rendez-vous se tiennent en ligne, sur Google Meet, Microsoft Teams ou WhatsApp.", "Our team is based in La Nouvelle Soukra, near Tunis. It works French hours and in French. We communicate through agreed channels (email, phone, secure file sharing) on a timetable set at the start. All our meetings are held online, on Google Meet, Microsoft Teams or WhatsApp.")],
   [L("Peut-on confier une seule mission ?", "Can we start with a single engagement?"),
    L("Oui. Un diagnostic, un business plan, un tableau de bord ou un renfort ponctuel sont des points de départ fréquents. Le dispositif peut ensuite évoluer.", "Yes. A diagnostic, a business plan, a dashboard or short-term support are common starting points. The set-up can then evolve.")],
   [L("Comment sont fixés les honoraires ?", "How are fees set?"),
