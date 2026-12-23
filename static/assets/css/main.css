@@ -1912,5 +1912,11 @@ h1 { font-weight: 800; letter-spacing: -.03em; }
 .prose ol { padding-left: 22px; display: grid; gap: 6px; margin-bottom: 1em; list-style: decimal; }
 .prose .article-meta { font-size: .9rem; color: var(--grey-2); margin-bottom: 1.6em; }
 
-/* Home: link line under the outsourced teams */
-.i-more { margin-top: 28px; }
+/* Home: six management areas under the hero */
+@media (min-width: 1100px) { .i-hero__poles ol { grid-template-columns: repeat(6, minmax(0, 1fr)); } .i-hero__poles a { font-size: 1.02rem; padding: 26px 16px; } }
+.i-hero__poles, .i-hero__poles ol.container { width: 100%; }
+@media (max-width: 699px) {
+  .i-hero__poles ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .i-hero__poles li:nth-child(2) { border-top: 0; }
+  .i-hero__poles a { font-size: 1.02rem; }
+}
