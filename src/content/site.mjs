@@ -21,6 +21,14 @@ export const WHY = [
   { t: L("Finance et opérations réunies", "Finance and operations together"), d: L("Le même cabinet peut diagnostiquer un processus, le reprendre en main et mesurer le résultat.", "The same firm can diagnose a process, take it in hand and measure the result.") },
 ];
 
+// ------------------------------------------------------------------ outsourced teams (home page, first offer)
+// We sell a service with a written scope, never staff placed under the client's authority.
+export const TEAMS = [
+  { to: "admin-fin", k: L("Finance", "Finance"), t: L("Équipe financière externalisée", "Outsourced finance team"), d: L("Rapprochements, suivi des factures et des échéances, analyse des comptes et préparation des clôtures, aux côtés de votre expert-comptable.", "Reconciliations, invoice and due date tracking, account analysis and closing preparation, alongside your chartered accountant.") },
+  { to: "rh", k: L("Ressources humaines", "Human resources"), t: L("Équipe RH dédiée", "Dedicated HR team"), d: L("Variables de paie contrôlées, dossiers du personnel, absences et congés, assistance au recrutement.", "Checked payroll input, employee files, absences and leave, recruitment support.") },
+  { to: "performance", k: L("Direction financière", "Finance leadership"), t: L("DAF à temps partagé", "Part-time CFO"), d: L("Budget, trésorerie, tableaux de bord et échanges avec la banque, quelques jours par mois.", "Budget, cash, dashboards and bank discussions, a few days a month.") },
+];
+
 // ------------------------------------------------------------------ typical situations → service area
 export const SITUATIONS = [
   { to: "admin-fin", t: L("Vos chiffres ne sont pas fiables", "Your figures are not reliable"), d: L("Écarts inexpliqués, clôtures difficiles, données dispersées.", "Unexplained differences, difficult closings, scattered data.") },

@@ -36,10 +36,10 @@ export const EXPERTISES = [
     slug: L("assistance-financiere-comptable", "finance-accounting-support"),
     name: L("Assistance financière & fonctions comptables", "Finance & accounting support"),
     short: L("Cohérence des données, analyse des comptes, rapprochements, échéances et préparation des clôtures.", "Data consistency, account analysis, reconciliations, due dates and closing preparation."),
-    seoTitle: L("Assistance comptable et financière aux PME | CDO Consulting", "Finance & accounting team support | CDO Consulting"),
+    seoTitle: L("Équipe financière externalisée pour PME | CDO Consulting", "Outsourced finance team for SMEs | CDO Consulting"),
     seoDesc: L("Assistance aux directions financières : contrôle de cohérence, analyse des balances et des comptes de tiers, rapprochements, échéances et dossiers de clôture.", "Support for finance departments: consistency checks, trial balance and third-party account analysis, reconciliations, due dates and closing files."),
-    heroTitle: L("Des données financières fiables, sans épuiser vos équipes", "Reliable financial data, without exhausting your teams"),
-    heroLead: L("Nous épaulons votre direction financière et vos équipes comptables : analyse des comptes, contrôles de cohérence, suivi des échéances et préparation des clôtures.", "We back up your finance department and accounting teams: account analysis, consistency checks, due date tracking and closing preparation."),
+    heroTitle: L("Une équipe financière externalisée, aux côtés de la vôtre", "An outsourced finance team, alongside yours"),
+    heroLead: L("Notre équipe épaule votre direction financière et vos équipes comptables : analyse des comptes, contrôles de cohérence, suivi des échéances et préparation des clôtures.", "Our team backs up your finance department and accounting staff: account analysis, consistency checks, due date tracking and closing preparation."),
     problem: [
       L("Des soldes que personne n’explique, des rapprochements repoussés à la fin du mois, une clôture préparée dans l’urgence : ces retards coûtent du temps, et surtout de la confiance dans les chiffres.", "Balances nobody can explain, reconciliations pushed to month-end, a close prepared in a rush: these delays cost time and, above all, confidence in the figures."),
       L("Nous apportons à vos équipes de la méthode et de la régularité. Les écarts sont repérés, documentés et expliqués, et votre expert-comptable reçoit des dossiers complets.", "We bring your teams method and regularity. Differences are found, documented and explained, and your chartered accountant receives complete files."),
@@ -231,7 +231,7 @@ export const BPO = [
     short: L("Préparation des variables de paie, administration du personnel, absences et congés, assistance au recrutement.", "Payroll input preparation, HR administration, absence and leave tracking, recruitment support."),
     seoTitle: L("Externalisation RH et préparation paie | CDO Consulting", "Outsourced HR admin & payroll prep | CDO Consulting"),
     seoDesc: L("Assistance administrative RH : préparation des variables de paie, dossiers salariés, absences et congés, sourcing et préqualification de candidats.", "HR administrative support: payroll input preparation, employee files, absence and leave tracking, candidate sourcing and screening."),
-    heroTitle: L("Des éléments de paie justes, et une administration RH à jour", "Accurate payroll input, and HR admin kept up to date"),
+    heroTitle: L("Une équipe RH dédiée, pour une paie bien préparée", "A dedicated HR team, for well-prepared payroll"),
     heroLead: L("Nous préparons et contrôlons tout ce dont votre paie a besoin, nous tenons vos dossiers du personnel et nous vous aidons à recruter, dans le respect des règles françaises.", "We prepare and check everything your payroll needs, keep your employee files and help you recruit, in line with French rules."),
     problem: [
       L("Une erreur de paie commence presque toujours avant la paie : une absence non transmise, une prime oubliée, un avenant qui n’est pas arrivé. Et le temps passé à courir après ces informations, à tenir les dossiers et à trier des candidatures n’est pas passé avec les équipes.", "A payroll error almost always starts before payroll: an absence not reported, a bonus forgotten, an amendment that never arrived. And time spent chasing this information, keeping files and sorting applications is not spent with people."),

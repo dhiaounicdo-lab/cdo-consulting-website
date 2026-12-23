@@ -1911,3 +1911,6 @@ h1 { font-weight: 800; letter-spacing: -.03em; }
 .i-hero h1 .i-tag { display: block; line-height: 1.5; max-width: none; }
 .prose ol { padding-left: 22px; display: grid; gap: 6px; margin-bottom: 1em; list-style: decimal; }
 .prose .article-meta { font-size: .9rem; color: var(--grey-2); margin-bottom: 1.6em; }
+
+/* Home: link line under the outsourced teams */
+.i-more { margin-top: 28px; }

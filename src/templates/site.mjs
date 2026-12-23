@@ -7,7 +7,7 @@ import { config } from "../config.mjs";
 import { icon } from "./icons.mjs";
 import { L } from "../content/i18n.mjs";
 import { EXPERTISES, BPO, OFFER, offerById, NOTE_REGULATED } from "../content/offer.mjs";
-import { METHOD, WHY, SITUATIONS, CLIENTS, MODES, SECTORS, TOPICS, ARTICLES, GLOSSARY, HOME_FAQ } from "../content/site.mjs";
+import { METHOD, WHY, SITUATIONS, TEAMS, CLIENTS, MODES, SECTORS, TOPICS, ARTICLES, GLOSSARY, HOME_FAQ } from "../content/site.mjs";
 import { CATALOG, ITEMS } from "../../shared/catalog.js";
 import { PHOTOS } from "../content/photos.mjs";
 import { SERVICES, SIZES, BUDGETS, COMPANY_TYPES, URGENCIES } from "../../shared/contact-schema.js";
@@ -118,8 +118,8 @@ export function home(lang, v) {
 <section class="hero hero--home x-hero i-hero" aria-labelledby="hero-title">
   <div class="i-hero__media" aria-hidden="true">${photo("hero", lang, { eager: true, decorative: true })}</div>
   <div class="container i-hero__inner">
-    <h1 id="hero-title"><span class="i-tag i-tag--light">${fr ? "Cabinet de conseil financier et stratégique · Tunis" : "Financial & strategic consulting firm · Tunis"}</span> ${fr ? "Des chiffres fiables.<br><em>Des décisions éclairées.</em>" : "Reliable figures.<br><em>Informed decisions.</em>"}</h1>
-    <p class="i-hero__lead">${fr ? "Cabinet de conseil basé près de Tunis, CDO Consulting accompagne les dirigeants, les PME, les ETI et les groupes, en Tunisie et en France, dans leurs décisions financières, stratégiques et organisationnelles." : "Based near Tunis, CDO Consulting supports business leaders, SMEs, mid-sized companies and groups in Tunisia and France with their financial, strategic and organisational decisions."}</p>
+    <h1 id="hero-title"><span class="i-tag i-tag--light">${fr ? "Externalisation et conseil financier · Tunis" : "Outsourcing & financial consulting · Tunis"}</span> ${fr ? "Votre équipe finance et RH,<br><em>sans recruter.</em>" : "Your finance and HR team,<br><em>without hiring.</em>"}</h1>
+    <p class="i-hero__lead">${fr ? "Basée près de Tunis, notre équipe épaule les PME, les ETI et les groupes, en Tunisie et en France : suivi financier, administration RH et, quand il le faut, une direction financière à temps partagé." : "Based near Tunis, our team backs up SMEs, mid-sized companies and groups in Tunisia and France: finance support, HR administration and, when you need it, a part-time CFO."}</p>
     <div class="i-hero__actions">
       <a class="btn btn--gold btn--lg" href="${contactUrl(lang)}">${fr ? "Demander un accompagnement" : "Request support"} ${icon("arrowRight")}</a>
       <a class="h-link h-link--light" href="${url("expertises", lang)}">${fr ? "Découvrir nos expertises" : "Explore our expertise"}</a>
@@ -128,6 +128,27 @@ export function home(lang, v) {
   <nav class="i-hero__poles" aria-label="${fr ? "Nos cinq pôles" : "Our five service areas"}">
     <ol class="container">${EXPERTISES.map((s, n) => `<li><a href="${offerUrl(s, lang)}"><span>${pad(n + 1)}</span>${t(s.name)}</a></li>`).join("")}</ol>
   </nav>
+</section>
+
+<section class="section section--light" aria-labelledby="home-bpo">
+  <div class="container">
+    <div class="x-headrow">
+      <div><p class="i-tag">${fr ? "Vos équipes externalisées" : "Your outsourced teams"}</p>
+      ${head(fr ? "Une équipe finance, une équipe RH, sans recruter" : "A finance team and an HR team, without hiring", fr ? "Notre équipe prend le relais de tâches précises. Le périmètre et les responsabilités sont écrits ; chaque livrable est relu ; les décisions restent les vôtres." : "Our team takes over specific tasks. Scope and responsibilities are in writing; every deliverable is reviewed; decisions stay with you.", "home-bpo")}</div>
+      ${arrow(url("bpo", lang), fr ? "L’externalisation en détail" : "Outsourcing in detail")}
+    </div>
+    <ul class="i-cards i-cards--3">${TEAMS.map(x => { const s = offerById[x.to]; return `<li class="i-card">
+      <a href="${offerUrl(s, lang)}">
+        <figure class="i-card__media">${photo(s.photo, lang, { sizes: "(max-width: 699px) 100vw, 33vw", decorative: true })}</figure>
+        <div class="i-card__body">
+          <p class="i-tag">${t(x.k)}</p>
+          <h3>${t(x.t)}</h3>
+          <p>${t(x.d)}</p>
+          <span class="i-card__more">${fr ? "En savoir plus" : "Learn more"} ${icon("arrowRight")}</span>
+        </div>
+      </a></li>`; }).join("")}</ul>
+    <p class="i-more">${fr ? "Nous prenons aussi en charge" : "We also handle"} ${BPO.filter(s => s.id !== "rh").map(s => `<a class="h-link" href="${offerUrl(s, lang)}">${t(s.name)}</a>`).join(fr ? " et " : " and ")}.</p>
+  </div>
 </section>
 
 <section class="section section--white" aria-labelledby="home-help">
@@ -177,26 +198,6 @@ export function home(lang, v) {
     <li><strong>${BPO.length}</strong><span>${fr ? "fonctions support que vous pouvez externaliser" : "support functions you can outsource"}</span></li>
     <li><strong>1</strong><span>${fr ? "interlocuteur : chaque demande est lue par Dhia Ouni" : "point of contact: every request is read by Dhia Ouni"}</span></li>
   </ul>
-</section>
-
-<section class="section section--white" aria-labelledby="home-bpo">
-  <div class="container">
-    <div class="x-headrow">
-      <div><p class="i-tag">${fr ? "Externalisation" : "Outsourcing"}</p>
-      ${head(fr ? "Externaliser vos fonctions support, sans perdre la main" : "Outsource support functions without losing control", fr ? "Une équipe dédiée prend le relais de tâches précises. Le périmètre et les responsabilités sont écrits ; chaque livrable est relu ; les décisions restent les vôtres." : "A dedicated team takes over specific tasks. Scope and responsibilities are in writing; every deliverable is reviewed; decisions stay with you.", "home-bpo")}</div>
-      ${arrow(url("bpo", lang), fr ? "L’externalisation en détail" : "Outsourcing in detail")}
-    </div>
-    <ul class="i-cards i-cards--3">${BPO.map(s => `<li class="i-card">
-      <a href="${offerUrl(s, lang)}">
-        <figure class="i-card__media">${photo(s.photo, lang, { sizes: "(max-width: 699px) 100vw, 33vw", decorative: true })}</figure>
-        <div class="i-card__body">
-          <p class="i-tag">${fr ? "Externalisation" : "Outsourcing"}</p>
-          <h3>${t(s.name)}</h3>
-          <p>${t(s.short)}</p>
-          <span class="i-card__more">${fr ? "En savoir plus" : "Learn more"} ${icon("arrowRight")}</span>
-        </div>
-      </a></li>`).join("")}</ul>
-  </div>
 </section>
 
 <section class="i-founder" aria-labelledby="home-founder">
@@ -273,8 +274,8 @@ export function home(lang, v) {
 ${contactTiles(lang)}`;
   return page(lang, {
     key: "home", v, path: url("home", lang), alt: ROUTES.home, navKey: "home", bodyClass: "is-home",
-    title: fr ? "Cabinet de conseil financier à Tunis | CDO Consulting" : "Financial consulting firm in Tunis | CDO Consulting",
-    description: fr ? "Cabinet de conseil financier près de Tunis : business plan, contrôle de gestion, DAF externalisée, trésorerie, Power BI. Pour PME et groupes, Tunisie et France." : "Financial consulting firm near Tunis: business plans, management control, part-time CFO, cash, Power BI. For SMEs and groups in Tunisia and France.",
+    title: fr ? "Équipe financière et RH externalisée | CDO Consulting" : "Outsourced finance & HR team, Tunis | CDO Consulting",
+    description: fr ? "Équipe financière externalisée et équipe RH dédiée, près de Tunis. DAF à temps partagé, business plan, Power BI. Pour PME et groupes, Tunisie et France." : "Outsourced finance team and dedicated HR team near Tunis. Part-time CFO, business plans, Power BI. For SMEs and groups in Tunisia and France.",
     ld: [orgLd(lang), { "@context": "https://schema.org", "@type": "WebSite", name: "CDO Consulting", url: abs(url("home", lang)), inLanguage: lang }, faqLd(lang, HOME_FAQ)],
     body,
   });
